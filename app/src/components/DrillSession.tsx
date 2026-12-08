@@ -7,6 +7,7 @@ import {
   type ExerciseResult,
 } from "@/components/LessonContent"
 import { getTimeableExercises, type LessonContent } from "@/content"
+import type { DrillSummary } from "@/lib/progress"
 
 type Counts = Record<ExerciseResult, number>
 
@@ -52,9 +53,11 @@ function Summary({
 export function DrillSession({
   content,
   onExit,
+  onFinish,
 }: {
   content: LessonContent
   onExit: () => void
+  onFinish?: (summary: DrillSummary) => void
 }) {
   const questions = getTimeableExercises(content)
   const [index, setIndex] = useState(0)
@@ -77,6 +80,7 @@ export function DrillSession({
 
   const next = () => {
     if (isLast) {
+      onFinish?.({ ...counts, total: questions.length })
       setFinished(true)
       return
     }

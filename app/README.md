@@ -50,3 +50,13 @@ Com o mesmo `make coach`, o catálogo mostra a entrada **Role-play** (só quando
 - No fim, aparece o **debrief**: impressão geral, até 3 correções com explicação em português, versões C1 e um foco para a próxima sessão.
 - O transcript fica só na memória da página. Recarregar ou sair apaga a sessão e volta para a escolha de cenário; nada é gravado.
 - O role-play também precisa de `OPENCODE_API_KEY`; sem a chave, a tela mostra como configurar. O build estático (`make build`) não inclui a entrada nem chama o servidor.
+
+## Progresso local
+
+O catálogo lembra, apenas neste navegador:
+
+- a última aula aberta (cartão **Continuar**);
+- quais aulas foram visitadas e quais você marcou como concluídas;
+- o resultado do último drill de cada aula prática.
+
+Os dados ficam no `localStorage` com a chave `estudo-ingles:progress:v1`. Nada é enviado ao servidor, e as respostas do coach continuam sem persistência. Para zerar o progresso, abra o DevTools → Application → Local Storage e remova essa chave, ou limpe os dados do site. O progresso não sincroniza entre navegadores ou dispositivos.

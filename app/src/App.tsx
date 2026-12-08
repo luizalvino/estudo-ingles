@@ -9,7 +9,7 @@ function App() {
   const [route] = useRoute()
 
   return (
-    <Shell>
+    <Shell wide={route.name === "catalog"}>
       {route.name === "lesson" ? (
         <Lesson id={route.id} />
       ) : route.name === "roleplay" ? (

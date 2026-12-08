@@ -1,0 +1,76 @@
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import type { DrillResult, LessonProgress } from "@/lib/progress"
+import { routeHref } from "@/lib/router"
+import {
+  getUnitStatus,
+  type StudyUnit,
+  type UnitStatus,
+} from "@/tracks"
+
+const STATUS_LABEL: Record<UnitStatus, string> = {
+  "not-started": "Não iniciada",
+  "in-progress": "Em andamento",
+  completed: "Concluída",
+}
+
+const STATUS_CLASS: Record<UnitStatus, string> = {
+  "not-started": "border-muted-foreground/30 text-muted-foreground",
+  "in-progress":
+    "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+  completed:
+    "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+}
+
+export function StudyUnitCard({
+  unit,
+  lessons,
+}: {
+  unit: StudyUnit
+  lessons: Record<string, LessonProgress>
+}) {
+  const status = getUnitStatus(unit, lessons)
+  const drills = [lessons[unit.theoryId]?.lastDrill, lessons[unit.practiceId]?.lastDrill]
+    .filter((item): item is DrillResult => Boolean(item))
+    .sort((a, b) => b.at - a.at)
+  const drill = drills[0]
+
+  return (
+    <Card className="flex h-full flex-col">
+      <CardHeader className="gap-2 p-4 pb-2">
+        <div className="flex items-start justify-between gap-2">
+          <CardTitle className="text-base">{unit.title}</CardTitle>
+          <span
+            className={`shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-medium ${STATUS_CLASS[status]}`}
+          >
+            {STATUS_LABEL[status]}
+          </span>
+        </div>
+        <CardDescription>{unit.description}</CardDescription>
+      </CardHeader>
+      <CardContent className="mt-auto flex flex-col gap-3 p-4 pt-2">
+        {drill && drill.total > 0 && (
+          <p className="text-xs text-muted-foreground">
+            Último drill: {drill.correct}/{drill.total}
+          </p>
+        )}
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline" size="sm">
+            <a href={routeHref({ name: "lesson", id: unit.theoryId })}>Teoria</a>
+          </Button>
+          <Button asChild size="sm">
+            <a href={routeHref({ name: "lesson", id: unit.practiceId })}>
+              Praticar
+            </a>
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}

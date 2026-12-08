@@ -1,18 +1,30 @@
 import { useEffect, useState } from "react"
 
+import { TrackSection } from "@/components/TrackSection"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { checkCoach } from "@/lib/coach"
-import { lessons } from "@/lessons"
+import { getLesson } from "@/lessons"
+import { progress, type DrillResult, type ProgressState } from "@/lib/progress"
 import { routeHref } from "@/lib/router"
+import { studyTracks, trackedLessonIds } from "@/tracks"
+
+function getLatestDrill(
+  state: ProgressState,
+): { id: string; drill: DrillResult } | null {
+  let latest: { id: string; drill: DrillResult } | null = null
+  for (const [id, lesson] of Object.entries(state.lessons)) {
+    if (!lesson.lastDrill) continue
+    if (!trackedLessonIds.includes(id)) continue
+    if (!latest || lesson.lastDrill.at > latest.drill.at) {
+      latest = { id, drill: lesson.lastDrill }
+    }
+  }
+  return latest
+}
 
 export function Catalog() {
+  const [state] = useState<ProgressState>(() => progress.read())
   const [roleplayAvailable, setRoleplayAvailable] = useState(false)
 
   useEffect(() => {
@@ -25,47 +37,101 @@ export function Catalog() {
     }
   }, [])
 
+  const totalLessons = trackedLessonIds.length
+  const completedLessons = trackedLessonIds.filter(
+    (id) => state.lessons[id]?.completed,
+  ).length
+  const percent = totalLessons
+    ? Math.round((completedLessons / totalLessons) * 100)
+    : 0
+
+  const lastLessonId =
+    state.lastLessonId && trackedLessonIds.includes(state.lastLessonId)
+      ? state.lastLessonId
+      : null
+  const lastLesson = lastLessonId ? getLesson(lastLessonId) : undefined
+  const firstUnit = studyTracks[0]?.units[0]
+  const fallbackLesson = firstUnit ? getLesson(firstUnit.theoryId) : undefined
+  const continueLesson = lastLesson ?? fallbackLesson
+  const continueId = lastLesson?.id ?? firstUnit?.theoryId
+  const latestDrill = getLatestDrill(state)
+
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-2xl font-bold">Aulas</h1>
+        <h1 className="text-3xl font-bold tracking-tight">
+          Seu caminho para o C1
+        </h1>
         <p className="text-sm text-muted-foreground">
-          Escolha uma aula para começar a estudar
+          Trilhas curtas de teoria, prática e fala. O progresso fica só neste
+          navegador.
         </p>
       </div>
 
-      {roleplayAvailable && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Role-play</CardTitle>
-            <CardDescription>
-              Converse por 6 turnos com um personagem e receba o feedback no
-              final. Nada é salvo.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+      {continueLesson && continueId && (
+        <Card className="border-primary/30 bg-primary/5">
+          <CardContent className="flex flex-col gap-4 p-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide text-primary">
+                {lastLesson ? "Continuar de onde parei" : "Comece por aqui"}
+              </p>
+              <h2 className="text-lg font-semibold">{continueLesson.title}</h2>
+              <p className="text-sm text-muted-foreground">
+                {continueLesson.description}
+              </p>
+            </div>
             <Button asChild>
-              <a href={routeHref({ name: "roleplay" })}>Abrir role-play</a>
+              <a href={routeHref({ name: "lesson", id: continueId })}>
+                {lastLesson ? "Continuar" : "Começar"}
+              </a>
             </Button>
           </CardContent>
         </Card>
       )}
 
-      {lessons.map((lesson) => (
-        <Card key={lesson.id}>
-          <CardHeader>
-            <CardTitle>{lesson.title}</CardTitle>
-            <CardDescription>{lesson.description}</CardDescription>
-          </CardHeader>
-          <div className="px-6 pb-6">
-            <Button asChild>
-              <a href={routeHref({ name: "lesson", id: lesson.id })}>
-                Estudar agora
-              </a>
-            </Button>
+      <Card>
+        <CardContent className="flex flex-col gap-2 p-4">
+          <div className="flex items-center justify-between gap-2 text-sm">
+            <p>
+              <span className="font-semibold">{completedLessons}</span> de{" "}
+              {totalLessons} aulas concluídas
+            </p>
+            <p className="text-muted-foreground">{percent}%</p>
           </div>
-        </Card>
-      ))}
+          <div
+            role="progressbar"
+            aria-label="Aulas concluídas"
+            aria-valuemin={0}
+            aria-valuemax={totalLessons}
+            aria-valuenow={completedLessons}
+            className="h-2 overflow-hidden rounded-full bg-muted"
+          >
+            <div
+              className="h-full rounded-full bg-primary transition-[width] duration-300"
+              style={{ width: `${percent}%` }}
+            />
+          </div>
+          {latestDrill && (
+            <p className="text-xs text-muted-foreground">
+              Último treino: {latestDrill.drill.correct}/
+              {latestDrill.drill.total} em{" "}
+              {getLesson(latestDrill.id)?.title ?? latestDrill.id}
+            </p>
+          )}
+        </CardContent>
+      </Card>
+
+      <div className="flex flex-col gap-8">
+        {studyTracks.map((track, index) => (
+          <TrackSection
+            key={track.id}
+            track={track}
+            index={index}
+            lessons={state.lessons}
+            roleplayAvailable={roleplayAvailable}
+          />
+        ))}
+      </div>
     </div>
   )
 }

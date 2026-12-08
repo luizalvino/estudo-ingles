@@ -11,6 +11,7 @@ import {
 } from "@/content"
 import { getLesson, getNeighborLessons } from "@/lessons"
 import { checkCoach, type CoachHealth } from "@/lib/coach"
+import { progress } from "@/lib/progress"
 import { routeHref } from "@/lib/router"
 
 export function Lesson({ id }: { id: string }) {
@@ -18,6 +19,7 @@ export function Lesson({ id }: { id: string }) {
   const [drill, setDrill] = useState(false)
   const [coach, setCoach] = useState<CoachHealth | null>(null)
   const [coachOpen, setCoachOpen] = useState(false)
+  const [completed, setCompleted] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -32,6 +34,9 @@ export function Lesson({ id }: { id: string }) {
   useEffect(() => {
     setDrill(false)
     setCoachOpen(false)
+    if (!getLesson(id)) return
+    progress.recordVisit(id)
+    setCompleted(progress.getLesson(id)?.completed ?? false)
   }, [id])
 
   if (!lesson) {
@@ -54,6 +59,12 @@ export function Lesson({ id }: { id: string }) {
     coach?.ok && coach?.lessons.includes(id) && hasSpeaking,
   )
 
+  const toggleCompleted = () => {
+    const next = !completed
+    progress.setCompleted(id, next)
+    setCompleted(next)
+  }
+
   return (
     <article className="flex flex-col gap-6">
       <div className="flex items-start justify-between gap-4">
@@ -62,6 +73,15 @@ export function Lesson({ id }: { id: string }) {
           <p className="text-sm text-muted-foreground">{lesson.description}</p>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
+          <Button
+            type="button"
+            size="sm"
+            variant={completed ? "secondary" : "outline"}
+            aria-pressed={completed}
+            onClick={toggleCompleted}
+          >
+            {completed ? "Concluída ✓" : "Marcar como concluída"}
+          </Button>
           {hasDrill && !drill && !coachOpen && (
             <Button type="button" size="sm" onClick={() => setDrill(true)}>
               Iniciar treino rápido
@@ -81,7 +101,11 @@ export function Lesson({ id }: { id: string }) {
       </div>
       {content ? (
         drill && hasDrill ? (
-          <DrillSession content={content} onExit={() => setDrill(false)} />
+          <DrillSession
+            content={content}
+            onExit={() => setDrill(false)}
+            onFinish={(summary) => progress.recordDrill(id, summary)}
+          />
         ) : coachOpen && coachAvailable ? (
           <CoachPanel
             content={content}

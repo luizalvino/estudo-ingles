@@ -3,11 +3,18 @@ import type { ReactNode } from "react"
 import { ThemeToggle } from "@/components/ThemeToggle"
 import { routeHref } from "@/lib/router"
 
-export function Shell({ children }: { children: ReactNode }) {
+export function Shell({
+  children,
+  wide = false,
+}: {
+  children: ReactNode
+  wide?: boolean
+}) {
+  const width = wide ? "max-w-5xl" : "max-w-3xl"
   return (
     <div className="min-h-svh bg-background text-foreground">
       <header className="border-b">
-        <div className="mx-auto flex max-w-3xl items-center justify-between p-4">
+        <div className={`mx-auto flex ${width} items-center justify-between p-4`}>
           <a href={routeHref({ name: "catalog" })} className="font-semibold">
             Estudo de Inglês
           </a>
@@ -17,7 +24,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl p-4 pb-16">{children}</main>
+      <main className={`mx-auto ${width} p-4 pb-16`}>{children}</main>
     </div>
   )
 }
