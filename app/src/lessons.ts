@@ -45,6 +45,26 @@ export const lessons: LessonMeta[] = [
     title: "Unreal Time na prática",
     description: "Aquecimento, quiz e bloco de fala para treinar hipóteses e polidez",
   },
+  {
+    id: "modals",
+    title: "Modals",
+    description: "Habilidade, permissão, obrigação e certeza: nuance para falar",
+  },
+  {
+    id: "modals-pratica",
+    title: "Modals na prática",
+    description: "Aquecimento, quiz e bloco de fala com modais e semi-modais",
+  },
+  {
+    id: "speaking-functions",
+    title: "Fala funcional",
+    description: "Hedging, discordância educada, ganhar tempo e reformular",
+  },
+  {
+    id: "speaking-functions-pratica",
+    title: "Fala funcional na prática",
+    description: "Quiz de adequação e bloco de fala para conversar em C1",
+  },
 ]
 
 export function getLesson(id: string): LessonMeta | undefined {
