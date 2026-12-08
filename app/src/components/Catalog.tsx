@@ -1,14 +1,30 @@
+import { useEffect, useState } from "react"
+
 import { Button } from "@/components/ui/button"
 import {
   Card,
+  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { checkCoach } from "@/lib/coach"
 import { lessons } from "@/lessons"
 import { routeHref } from "@/lib/router"
 
 export function Catalog() {
+  const [roleplayAvailable, setRoleplayAvailable] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    void checkCoach().then((health) => {
+      if (active) setRoleplayAvailable(health?.roleplay === true)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
   return (
     <div className="flex flex-col gap-4">
       <div>
@@ -17,6 +33,24 @@ export function Catalog() {
           Escolha uma aula para começar a estudar
         </p>
       </div>
+
+      {roleplayAvailable && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Role-play</CardTitle>
+            <CardDescription>
+              Converse por 6 turnos com um personagem e receba o feedback no
+              final. Nada é salvo.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button asChild>
+              <a href={routeHref({ name: "roleplay" })}>Abrir role-play</a>
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+
       {lessons.map((lesson) => (
         <Card key={lesson.id}>
           <CardHeader>

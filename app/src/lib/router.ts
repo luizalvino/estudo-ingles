@@ -1,15 +1,26 @@
 import { useCallback, useEffect, useState } from "react"
 
-export type Route = { name: "catalog" } | { name: "lesson"; id: string }
+export type Route =
+  | { name: "catalog" }
+  | { name: "lesson"; id: string }
+  | { name: "roleplay" }
+  | { name: "roleplay-session"; id: string }
 
 export function parseHash(hash: string): Route {
-  const match = /^#\/aula\/([\w-]+)\/?$/.exec(hash)
-  if (match) return { name: "lesson", id: match[1] }
+  const lesson = /^#\/aula\/([\w-]+)\/?$/.exec(hash)
+  if (lesson) return { name: "lesson", id: lesson[1] }
+  const roleplaySession = /^#\/roleplay\/([\w-]+)\/?$/.exec(hash)
+  if (roleplaySession) {
+    return { name: "roleplay-session", id: roleplaySession[1] }
+  }
+  if (/^#\/roleplay\/?$/.test(hash)) return { name: "roleplay" }
   return { name: "catalog" }
 }
 
 export function routeHref(route: Route): string {
   if (route.name === "lesson") return `#/aula/${route.id}`
+  if (route.name === "roleplay-session") return `#/roleplay/${route.id}`
+  if (route.name === "roleplay") return "#/roleplay"
   return "#/"
 }
 

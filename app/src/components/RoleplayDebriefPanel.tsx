@@ -1,0 +1,76 @@
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import type { RoleplayDebrief } from "@/lib/roleplay"
+import { routeHref } from "@/lib/router"
+
+export function RoleplayDebriefPanel({
+  debrief,
+}: {
+  debrief: RoleplayDebrief
+}) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Debrief da sessão</CardTitle>
+        <CardDescription>
+          Feedback consolidado dos 6 turnos. Nada foi salvo.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-5">
+        {debrief.summary && <p className="text-sm">{debrief.summary}</p>}
+
+        {debrief.corrections.length > 0 && (
+          <section className="flex flex-col gap-2">
+            <h3 className="text-sm font-semibold">Correções</h3>
+            {debrief.corrections.map((correction, index) => (
+              <div key={index} className="rounded-md border p-3 text-sm">
+                <p>
+                  <span className="text-muted-foreground line-through">
+                    {correction.original}
+                  </span>{" "}
+                  → <span className="font-medium">{correction.corrected}</span>
+                </p>
+                {correction.why && (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {correction.why}
+                  </p>
+                )}
+              </div>
+            ))}
+          </section>
+        )}
+
+        {debrief.rewrites.length > 0 && (
+          <section className="flex flex-col gap-2">
+            <h3 className="text-sm font-semibold">Versões C1</h3>
+            {debrief.rewrites.map((rewrite, index) => (
+              <div key={index} className="rounded-md border p-3 text-sm">
+                <p className="text-muted-foreground">{rewrite.original}</p>
+                <p className="mt-1 font-medium">{rewrite.c1}</p>
+              </div>
+            ))}
+          </section>
+        )}
+
+        {debrief.nextFocus && (
+          <div className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
+            <span className="font-medium">Próximo foco: </span>
+            {debrief.nextFocus}
+          </div>
+        )}
+
+        <div>
+          <Button asChild>
+            <a href={routeHref({ name: "roleplay" })}>Novo role-play</a>
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}

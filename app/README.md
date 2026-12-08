@@ -40,3 +40,13 @@ O coach de fala usa o OpenCode Go através de um proxy local. A chave fica no `.
 3. Abra `http://127.0.0.1:8790/estudo-ingles/` e use **Coach de fala** nas aulas práticas que têm o bloco "Fale em voz alta".
 
 Variáveis: `COACH_PORT` (padrão 8790, mude se estiver ocupada) e `OPENCODE_MODEL` (padrão `deepseek-v4.1-flash`). O coach é one-shot, não grava respostas e não substitui o drill; se o servidor não estiver rodando, o app continua funcionando sem o botão.
+
+## Role-play (fase 2)
+
+Com o mesmo `make coach`, o catálogo mostra a entrada **Role-play** (só quando o servidor local responde).
+
+- Escolha um dos 4 cenários curados: entrevista, reunião, problema com atendimento ou small talk.
+- A conversa tem **6 turnos** seus, em texto; o coach responde em personagem e **não corrige no meio**.
+- No fim, aparece o **debrief**: impressão geral, até 3 correções com explicação em português, versões C1 e um foco para a próxima sessão.
+- O transcript fica só na memória da página. Recarregar ou sair apaga a sessão e volta para a escolha de cenário; nada é gravado.
+- O role-play também precisa de `OPENCODE_API_KEY`; sem a chave, a tela mostra como configurar. O build estático (`make build`) não inclui a entrada nem chama o servidor.

@@ -1,4 +1,11 @@
-function extractBalancedObject(text) {
+export function cleanJsonResponse(text) {
+  return String(text ?? "")
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim()
+}
+
+export function extractBalancedObject(text) {
   const start = text.indexOf("{")
   if (start === -1) return null
   let depth = 0
@@ -22,7 +29,7 @@ function extractBalancedObject(text) {
   return null
 }
 
-function parseJson(candidate) {
+export function parseJsonLoose(candidate) {
   try {
     return JSON.parse(candidate)
   } catch {
@@ -54,12 +61,9 @@ export function looksLikeJson(text) {
 }
 
 export function parseFeedback(text) {
-  const cleaned = String(text ?? "")
-    .replace(/^```(?:json)?\s*/i, "")
-    .replace(/\s*```$/i, "")
-    .trim()
+  const cleaned = cleanJsonResponse(text)
   const candidate = extractBalancedObject(cleaned) ?? cleaned
-  const parsed = parseJson(candidate)
+  const parsed = parseJsonLoose(candidate)
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
     return null
   }

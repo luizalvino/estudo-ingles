@@ -1,0 +1,310 @@
+import { useEffect, useRef, useState } from "react"
+
+import { RoleplayDebriefPanel } from "@/components/RoleplayDebriefPanel"
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
+  fetchRoleplayScenarios,
+  isRoleplayStarted,
+  requestRoleplayDebrief,
+  requestRoleplayTurn,
+  type RoleplayDebrief,
+  type RoleplayScenario,
+  type RoleplayTurn,
+} from "@/lib/roleplay"
+import { routeHref } from "@/lib/router"
+
+const TEXTAREA_CLASS =
+  "min-h-24 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
+
+const MAX_TURNS = 6
+
+export function RoleplaySession({ id }: { id: string }) {
+  const [scenario, setScenario] = useState<RoleplayScenario | null>(null)
+  const [transcript, setTranscript] = useState<RoleplayTurn[]>([])
+  const [draft, setDraft] = useState("")
+  const [pending, setPending] = useState(false)
+  const [pendingMessage, setPendingMessage] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [debrief, setDebrief] = useState<RoleplayDebrief | null>(null)
+  const [debriefLoading, setDebriefLoading] = useState(false)
+  const [debriefError, setDebriefError] = useState<string | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState<string | null>(null)
+  const bottomRef = useRef<HTMLDivElement>(null)
+
+  const load = async () => {
+    setLoading(true)
+    setLoadError(null)
+    try {
+      const scenarios = await fetchRoleplayScenarios()
+      const found = scenarios.find((item) => item.id === id)
+      if (!found) throw new Error("Cenário não encontrado.")
+      setScenario(found)
+      setTranscript([{ role: "coach", content: found.openingLine }])
+      setDraft("")
+      setError(null)
+      setDebrief(null)
+      setDebriefError(null)
+    } catch (err) {
+      setLoadError(
+        err instanceof Error
+          ? err.message
+          : "Não foi possível abrir o cenário.",
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    if (import.meta.env.VITE_COACH !== "1") {
+      setLoadError(
+        "O role-play está disponível apenas com o coach local. Rode make coach para usar.",
+      )
+      setLoading(false)
+      return
+    }
+    if (!isRoleplayStarted(id)) {
+      window.location.replace("#/roleplay")
+      return
+    }
+    void load()
+    // Recarrega quando o cenário da rota muda.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id])
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" })
+  }, [transcript, pendingMessage, debrief, debriefLoading, debriefError])
+
+  const studentCount = transcript.filter(
+    (turn) => turn.role === "student",
+  ).length
+  const ended = studentCount >= MAX_TURNS
+  const busy = pending || debriefLoading
+  const canSend =
+    Boolean(scenario) && !busy && !ended && draft.trim().length > 0
+
+  const runDebrief = async (history: RoleplayTurn[]) => {
+    if (!scenario) return
+    setDebriefLoading(true)
+    setDebriefError(null)
+    try {
+      setDebrief(
+        await requestRoleplayDebrief({
+          scenarioId: scenario.id,
+          transcript: history,
+        }),
+      )
+    } catch (err) {
+      setDebriefError(
+        err instanceof Error ? err.message : "Não foi possível gerar o debrief.",
+      )
+    } finally {
+      setDebriefLoading(false)
+    }
+  }
+
+  const submit = async () => {
+    if (!scenario || !canSend) return
+    const message = draft.trim()
+    setPending(true)
+    setPendingMessage(message)
+    setDraft("")
+    setError(null)
+    try {
+      const reply = await requestRoleplayTurn({
+        scenarioId: scenario.id,
+        transcript,
+        message,
+      })
+      const next: RoleplayTurn[] = [
+        ...transcript,
+        { role: "student", content: message },
+        { role: "coach", content: reply },
+      ]
+      setTranscript(next)
+      setPendingMessage(null)
+      if (next.filter((turn) => turn.role === "student").length >= MAX_TURNS) {
+        await runDebrief(next)
+      }
+    } catch (err) {
+      setPendingMessage(null)
+      setDraft(message)
+      setError(
+        err instanceof Error ? err.message : "Não foi possível enviar a resposta.",
+      )
+    } finally {
+      setPending(false)
+    }
+  }
+
+  if (loading) {
+    return (
+      <p className="text-sm text-muted-foreground">Carregando cenário...</p>
+    )
+  }
+
+  if (loadError || !scenario) {
+    return (
+      <Card>
+        <CardContent className="flex flex-col gap-3 pt-6">
+          <p role="alert" className="text-sm">
+            {loadError ?? "Cenário não encontrado."}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" onClick={() => void load()}>
+              Tentar de novo
+            </Button>
+            <Button type="button" variant="outline" asChild>
+              <a href={routeHref({ name: "roleplay" })}>Voltar aos cenários</a>
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    )
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Card>
+        <CardHeader>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <CardTitle>{scenario.title}</CardTitle>
+              <CardDescription>{scenario.description}</CardDescription>
+            </div>
+            <span className="rounded-md border px-3 py-1 text-xs font-medium">
+              Turno {studentCount} de {MAX_TURNS}
+            </span>
+          </div>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-2 text-sm">
+          <p>
+            <span className="font-medium">Personagem: </span>
+            {scenario.persona}
+          </p>
+          <p>
+            <span className="font-medium">Objetivo: </span>
+            {scenario.goal}
+          </p>
+        </CardContent>
+      </Card>
+
+      <div
+        aria-live="polite"
+        className="flex flex-col gap-3 rounded-lg border p-4"
+      >
+        {transcript.map((turn, index) => (
+          <div
+            key={index}
+            className={
+              turn.role === "coach"
+                ? "mr-8 rounded-lg bg-muted p-3 text-sm"
+                : "ml-8 rounded-lg bg-primary p-3 text-sm text-primary-foreground"
+            }
+          >
+            <p className="mb-1 text-xs font-medium opacity-70">
+              {turn.role === "coach" ? "Coach" : "Você"}
+            </p>
+            <p className="whitespace-pre-wrap">{turn.content}</p>
+          </div>
+        ))}
+
+        {pendingMessage && (
+          <div className="ml-8 rounded-lg bg-primary p-3 text-sm text-primary-foreground">
+            <p className="mb-1 text-xs font-medium opacity-70">Você</p>
+            <p className="whitespace-pre-wrap">{pendingMessage}</p>
+          </div>
+        )}
+
+        {pending && (
+          <p className="text-xs text-muted-foreground">
+            Coach está respondendo...
+          </p>
+        )}
+
+        <div ref={bottomRef} />
+      </div>
+
+      {error && (
+        <p
+          role="alert"
+          className="rounded-md border border-red-500/40 bg-red-500/10 p-3 text-sm"
+        >
+          {error}
+        </p>
+      )}
+
+      {!ended && (
+        <Card>
+          <CardContent className="flex flex-col gap-3 pt-6">
+            <label className="flex flex-col gap-1 text-sm">
+              <span className="font-medium">Sua resposta em inglês</span>
+              <textarea
+                className={TEXTAREA_CLASS}
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" && !event.shiftKey) {
+                    event.preventDefault()
+                    void submit()
+                  }
+                }}
+                placeholder="Escreva como você falaria em voz alta."
+                rows={3}
+                maxLength={2000}
+                disabled={busy}
+              />
+            </label>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs text-muted-foreground">
+                Enter envia · Shift+Enter quebra linha
+              </p>
+              <Button
+                type="button"
+                onClick={() => void submit()}
+                disabled={!canSend}
+              >
+                {pending ? "Coach respondendo..." : "Enviar"}
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {debriefLoading && (
+        <p className="text-sm text-muted-foreground">
+          Preparando o debrief dos 6 turnos...
+        </p>
+      )}
+
+      {debriefError && (
+        <Card>
+          <CardContent className="flex flex-col gap-3 pt-6">
+            <p role="alert" className="text-sm">
+              {debriefError}
+            </p>
+            <div>
+              <Button
+                type="button"
+                onClick={() => void runDebrief(transcript)}
+              >
+                Tentar debrief de novo
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {debrief && <RoleplayDebriefPanel debrief={debrief} />}
+    </div>
+  )
+}

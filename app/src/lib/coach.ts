@@ -15,12 +15,13 @@ export interface CoachHealth {
   hasKey: boolean
   model: string
   lessons: string[]
+  roleplay?: boolean
 }
 
 const HEALTH_TIMEOUT_MS = 1500
 const REQUEST_TIMEOUT_MS = 35_000
 
-function sessionId(): string {
+export function coachSessionId(): string {
   const key = "coach-session-id"
   try {
     const existing = sessionStorage.getItem(key)
@@ -62,7 +63,7 @@ export async function requestCoach(input: {
     const response = await fetch("/api/coach", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ ...input, sessionId: sessionId() }),
+      body: JSON.stringify({ ...input, sessionId: coachSessionId() }),
       signal: controller.signal,
     })
     const data = await response.json().catch(() => null)
