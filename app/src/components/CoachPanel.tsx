@@ -14,6 +14,11 @@ const TEXTAREA_CLASS =
 const SELECT_CLASS =
   "h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
 
+function looksLikeJson(text: string): boolean {
+  const trimmed = text.trim()
+  return trimmed.startsWith("{") || trimmed.startsWith("[")
+}
+
 export function CoachPanel({
   content,
   lessonId,
@@ -144,7 +149,11 @@ export function CoachPanel({
               <p className="text-xs font-medium text-muted-foreground">
                 Versão C1 sugerida
               </p>
-              <p className="text-sm">{feedback.modelAnswer}</p>
+              <p className="text-sm">
+                {looksLikeJson(feedback.modelAnswer)
+                  ? "O coach retornou um formato inesperado. Tente de novo."
+                  : feedback.modelAnswer}
+              </p>
             </div>
 
             {feedback.corrections.length > 0 && (

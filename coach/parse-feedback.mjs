@@ -1,0 +1,84 @@
+function extractBalancedObject(text) {
+  const start = text.indexOf("{")
+  if (start === -1) return null
+  let depth = 0
+  let inString = false
+  let escaped = false
+  for (let index = start; index < text.length; index += 1) {
+    const char = text[index]
+    if (inString) {
+      if (escaped) escaped = false
+      else if (char === "\\") escaped = true
+      else if (char === '"') inString = false
+      continue
+    }
+    if (char === '"') inString = true
+    else if (char === "{") depth += 1
+    else if (char === "}") {
+      depth -= 1
+      if (depth === 0) return text.slice(start, index + 1)
+    }
+  }
+  return null
+}
+
+function parseJson(candidate) {
+  try {
+    return JSON.parse(candidate)
+  } catch {
+    // Alguns modelos deixam vírgula antes de } ou ].
+    try {
+      return JSON.parse(candidate.replace(/,\s*([}\]])/g, "$1"))
+    } catch {
+      return null
+    }
+  }
+}
+
+function normalizeCorrections(value) {
+  if (!Array.isArray(value)) return []
+  return value
+    .filter((item) => item && typeof item === "object")
+    .slice(0, 2)
+    .map((item) => ({
+      original: String(item.original ?? item.from ?? "").trim(),
+      corrected: String(item.corrected ?? item.to ?? "").trim(),
+      why: String(item.why_pt ?? item.why ?? item.explanation ?? "").trim(),
+    }))
+    .filter((item) => item.original && item.corrected)
+}
+
+export function looksLikeJson(text) {
+  const trimmed = String(text ?? "").trim()
+  return trimmed.startsWith("{") || trimmed.startsWith("[")
+}
+
+export function parseFeedback(text) {
+  const cleaned = String(text ?? "")
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim()
+  const candidate = extractBalancedObject(cleaned) ?? cleaned
+  const parsed = parseJson(candidate)
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return null
+  }
+
+  const root =
+    parsed.feedback && typeof parsed.feedback === "object"
+      ? parsed.feedback
+      : parsed
+  const modelAnswerRaw =
+    root.model_answer ?? root.modelAnswer ?? root.answer ?? ""
+  const followUpRaw = root.follow_up ?? root.followUp ?? root.followup ?? ""
+  const modelAnswer =
+    typeof modelAnswerRaw === "string" ? modelAnswerRaw.trim() : ""
+  const followUp =
+    typeof followUpRaw === "string" ? followUpRaw.trim() : ""
+  const corrections = normalizeCorrections(
+    root.corrections ?? root.correction ?? [],
+  )
+
+  if (!modelAnswer && corrections.length === 0) return null
+  return { modelAnswer, corrections, followUp }
+}

@@ -21,3 +21,4 @@
 
 - [x] 4.1 Rodar `make build` + `make coach` e verificar health, coach com chave ausente, fallback de erro e ausência da chave no bundle
 - [x] 4.2 Revisar no navegador (375px/dark, zero erros de console) e documentar o uso no `app/README.md`
+- [x] 4.3 Blindar o parser (objeto balanceado, cercas, vírgulas sobrando, camelCase) e testar com provedor mock: JSON válido, cercado e inválido não vaza JSON cru na tela
