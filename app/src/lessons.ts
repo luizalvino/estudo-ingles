@@ -35,6 +35,16 @@ export const lessons: LessonMeta[] = [
     title: "Past Time na prática",
     description: "Treino pesado com correção imediata: aquecimento, quiz e completions",
   },
+  {
+    id: "unreal-time",
+    title: "Unreal Time",
+    description: "Hipóteses, arrependimentos e pedidos educados: wish, it's time e as if",
+  },
+  {
+    id: "unreal-time-pratica",
+    title: "Unreal Time na prática",
+    description: "Aquecimento, quiz e bloco de fala para treinar hipóteses e polidez",
+  },
 ]
 
 export function getLesson(id: string): LessonMeta | undefined {
