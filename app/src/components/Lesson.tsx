@@ -1,6 +1,7 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { Button } from "@/components/ui/button"
+import { CoachPanel } from "@/components/CoachPanel"
 import { DrillSession } from "@/components/DrillSession"
 import { LessonContentView } from "@/components/LessonContent"
 import {
@@ -9,11 +10,29 @@ import {
   type LessonContent,
 } from "@/content"
 import { getLesson, getNeighborLessons } from "@/lessons"
+import { checkCoach, type CoachHealth } from "@/lib/coach"
 import { routeHref } from "@/lib/router"
 
 export function Lesson({ id }: { id: string }) {
   const lesson = getLesson(id)
   const [drill, setDrill] = useState(false)
+  const [coach, setCoach] = useState<CoachHealth | null>(null)
+  const [coachOpen, setCoachOpen] = useState(false)
+
+  useEffect(() => {
+    let alive = true
+    checkCoach().then((health) => {
+      if (alive) setCoach(health)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  useEffect(() => {
+    setDrill(false)
+    setCoachOpen(false)
+  }, [id])
 
   if (!lesson) {
     return (
@@ -29,6 +48,11 @@ export function Lesson({ id }: { id: string }) {
   const { prev, next } = getNeighborLessons(id)
   const content = lessonContents[id] as LessonContent | undefined
   const hasDrill = content ? getTimeableExercises(content).length > 0 : false
+  const hasSpeaking =
+    content?.sections.some((section) => section.id === "fala") ?? false
+  const coachAvailable = Boolean(
+    coach?.ok && coach?.lessons.includes(id) && hasSpeaking,
+  )
 
   return (
     <article className="flex flex-col gap-6">
@@ -37,15 +61,34 @@ export function Lesson({ id }: { id: string }) {
           <h1 className="text-2xl font-bold">{lesson.title}</h1>
           <p className="text-sm text-muted-foreground">{lesson.description}</p>
         </div>
-        {hasDrill && !drill && (
-          <Button type="button" size="sm" onClick={() => setDrill(true)}>
-            Iniciar treino rápido
-          </Button>
-        )}
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          {hasDrill && !drill && !coachOpen && (
+            <Button type="button" size="sm" onClick={() => setDrill(true)}>
+              Iniciar treino rápido
+            </Button>
+          )}
+          {coachAvailable && !drill && !coachOpen && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => setCoachOpen(true)}
+            >
+              Coach de fala
+            </Button>
+          )}
+        </div>
       </div>
       {content ? (
         drill && hasDrill ? (
           <DrillSession content={content} onExit={() => setDrill(false)} />
+        ) : coachOpen && coachAvailable ? (
+          <CoachPanel
+            content={content}
+            lessonId={id}
+            hasKey={coach?.hasKey ?? false}
+            onClose={() => setCoachOpen(false)}
+          />
         ) : (
           <LessonContentView content={content} />
         )

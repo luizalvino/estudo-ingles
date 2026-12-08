@@ -1,0 +1,184 @@
+import { useState } from "react"
+
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import type { LessonContent } from "@/content"
+import {
+  requestCoach,
+  type CoachFeedback,
+} from "@/lib/coach"
+
+const TEXTAREA_CLASS =
+  "min-h-24 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
+
+const SELECT_CLASS =
+  "h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
+
+export function CoachPanel({
+  content,
+  lessonId,
+  hasKey,
+  onClose,
+}: {
+  content: LessonContent
+  lessonId: string
+  hasKey: boolean
+  onClose: () => void
+}) {
+  const speaking = content.sections.find((section) => section.id === "fala")
+  const prompts = speaking?.exercises ?? []
+  const [selected, setSelected] = useState(0)
+  const [answer, setAnswer] = useState("")
+  const [feedback, setFeedback] = useState<CoachFeedback | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+
+  if (prompts.length === 0) return null
+
+  const prompt = prompts[selected]?.prompt ?? ""
+  const canSubmit = hasKey && answer.trim().length > 0 && !loading
+
+  const submit = async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const result = await requestCoach({
+        lessonId,
+        prompt,
+        answer: answer.trim(),
+      })
+      setFeedback(result)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Erro inesperado.")
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <Card>
+      <CardContent className="flex flex-col gap-4 pt-6">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-semibold">Coach de fala</h2>
+            <p className="text-xs text-muted-foreground">
+              Sugestão de IA — não é um gabarito. Seu texto não é salvo.
+            </p>
+          </div>
+          <Button type="button" variant="outline" size="sm" onClick={onClose}>
+            Fechar coach
+          </Button>
+        </div>
+
+        {!hasKey && (
+          <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
+            Configure <code>OPENCODE_API_KEY</code> no <code>.env</code> e
+            reinicie o <code>make coach</code> para usar o coach.
+          </p>
+        )}
+
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-medium">Situação</span>
+          <select
+            className={SELECT_CLASS}
+            value={selected}
+            onChange={(event) => {
+              setSelected(Number(event.target.value))
+              setFeedback(null)
+              setError(null)
+            }}
+            disabled={loading}
+          >
+            {prompts.map((item, index) => (
+              <option key={index} value={index}>
+                {item.prompt}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-medium">O que você diria em voz alta?</span>
+          <textarea
+            className={TEXTAREA_CLASS}
+            value={answer}
+            onChange={(event) => {
+              setAnswer(event.target.value)
+              setFeedback(null)
+              setError(null)
+            }}
+            placeholder="Escreva sua resposta em inglês, como você falaria."
+            rows={4}
+            disabled={loading || !hasKey}
+          />
+        </label>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="button" onClick={submit} disabled={!canSubmit}>
+            {loading ? "Pedindo feedback..." : "Pedir feedback"}
+          </Button>
+          {answer.length > 0 && !loading && (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setAnswer("")
+                setFeedback(null)
+                setError(null)
+              }}
+            >
+              Limpar
+            </Button>
+          )}
+        </div>
+
+        {error && (
+          <p className="rounded-md border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-700 dark:text-red-300">
+            {error}
+          </p>
+        )}
+
+        {feedback && (
+          <div className="flex flex-col gap-3" aria-live="polite">
+            <div className="rounded-md border p-3">
+              <p className="text-xs font-medium text-muted-foreground">
+                Versão C1 sugerida
+              </p>
+              <p className="text-sm">{feedback.modelAnswer}</p>
+            </div>
+
+            {feedback.corrections.length > 0 && (
+              <div className="rounded-md border p-3">
+                <p className="text-xs font-medium text-muted-foreground">
+                  Correções
+                </p>
+                <ul className="mt-2 flex flex-col gap-2">
+                  {feedback.corrections.map((item, index) => (
+                    <li key={index} className="text-sm">
+                      <p>
+                        <span className="text-red-600 line-through">
+                          {item.original}
+                        </span>{" "}
+                        → <span className="text-green-700">{item.corrected}</span>
+                      </p>
+                      <p className="text-xs text-muted-foreground">{item.why}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {feedback.followUp && (
+              <div className="rounded-md border p-3">
+                <p className="text-xs font-medium text-muted-foreground">
+                  Continue a conversa
+                </p>
+                <p className="text-sm">{feedback.followUp}</p>
+              </div>
+            )}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  )
+}

@@ -6,3 +6,6 @@ dist/
 *.pdf
 # Metadados locais das sessões do navegador (Playwright MCP)
 .playwright-mcp/
+
+# Segredos locais do coach (nunca comitar)
+.env
