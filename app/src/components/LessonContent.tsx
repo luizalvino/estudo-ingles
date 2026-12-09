@@ -4,14 +4,23 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import type { LessonContent, LessonExercise } from "@/content"
+import {
+  isTimeableExercise,
+  type LessonContent,
+  type LessonExercise,
+} from "@/content"
 import { isAcceptedAnswer } from "@/lib/answers"
+import {
+  exerciseKey,
+  progress,
+  type ExerciseAttemptDetail,
+  type ExerciseProgress,
+  type ExerciseResult,
+} from "@/lib/progress"
 import { useCountdown } from "@/lib/useCountdown"
 
 const DEFAULT_TYPED_LIMIT_SEC = 20
 const DEFAULT_QUIZ_LIMIT_SEC = 15
-
-export type ExerciseResult = "correct" | "incorrect" | "timeout"
 
 function TimerLabel({ seconds }: { seconds: number }) {
   return (
@@ -24,8 +33,18 @@ function TimerLabel({ seconds }: { seconds: number }) {
   )
 }
 
-function RevealItem({ exercise }: { exercise: LessonExercise }) {
-  const [open, setOpen] = useState(false)
+function RevealItem({
+  exercise,
+  initialProgress,
+  onReveal,
+}: {
+  exercise: LessonExercise
+  initialProgress?: ExerciseProgress
+  onReveal?: (open: boolean) => void
+}) {
+  const [open, setOpen] = useState(
+    initialProgress?.open ?? Boolean(initialProgress?.revealed),
+  )
 
   return (
     <Card>
@@ -41,7 +60,10 @@ function RevealItem({ exercise }: { exercise: LessonExercise }) {
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false)
+                onReveal?.(false)
+              }}
             >
               Ocultar resposta
             </Button>
@@ -51,7 +73,10 @@ function RevealItem({ exercise }: { exercise: LessonExercise }) {
             type="button"
             variant="outline"
             size="sm"
-            onClick={() => setOpen(true)}
+            onClick={() => {
+              setOpen(true)
+              onReveal?.(true)
+            }}
           >
             Ver resposta
           </Button>
@@ -65,16 +90,26 @@ function TypedExerciseItem({
   exercise,
   timed = false,
   oneShot = false,
+  initialProgress,
   onResult,
 }: {
   exercise: LessonExercise
   timed?: boolean
   oneShot?: boolean
-  onResult?: (result: ExerciseResult) => void
+  initialProgress?: ExerciseProgress
+  onResult?: (result: ExerciseResult, detail?: ExerciseAttemptDetail) => void
 }) {
-  const [value, setValue] = useState("")
-  const [result, setResult] = useState<"correct" | "incorrect" | null>(null)
-  const [timedOut, setTimedOut] = useState(false)
+  const [value, setValue] = useState(initialProgress?.value ?? "")
+  const [result, setResult] = useState<"correct" | "incorrect" | null>(
+    initialProgress?.result === "correct"
+      ? "correct"
+      : initialProgress?.result === "incorrect"
+        ? "incorrect"
+        : null,
+  )
+  const [timedOut, setTimedOut] = useState(
+    initialProgress?.result === "timeout",
+  )
   const accepted = exercise.acceptedAnswers ?? []
   const limitSec = exercise.timeLimitSec ?? DEFAULT_TYPED_LIMIT_SEC
 
@@ -83,7 +118,7 @@ function TypedExerciseItem({
     limitSec,
     onExpire: () => {
       setTimedOut(true)
-      onResult?.("timeout")
+      onResult?.("timeout", { value })
     },
     resetKey: timed ? "on" : "off",
   })
@@ -93,7 +128,7 @@ function TypedExerciseItem({
   const check = () => {
     const outcome = isAcceptedAnswer(value, accepted) ? "correct" : "incorrect"
     setResult(outcome)
-    onResult?.(outcome)
+    onResult?.(outcome, { value })
   }
 
   return (
@@ -168,16 +203,24 @@ function QuizItem({
   exercise,
   timed = false,
   oneShot = false,
+  initialProgress,
   onResult,
 }: {
   exercise: LessonExercise
   timed?: boolean
   oneShot?: boolean
-  onResult?: (result: ExerciseResult) => void
+  initialProgress?: ExerciseProgress
+  onResult?: (result: ExerciseResult, detail?: ExerciseAttemptDetail) => void
 }) {
   const options = exercise.options ?? []
-  const [selected, setSelected] = useState<number | null>(null)
-  const [timedOut, setTimedOut] = useState(false)
+  const [selected, setSelected] = useState<number | null>(
+    typeof initialProgress?.selected === "number"
+      ? initialProgress.selected
+      : null,
+  )
+  const [timedOut, setTimedOut] = useState(
+    initialProgress?.result === "timeout",
+  )
   const baseId = useId()
   const correct = selected !== null && selected === exercise.correctIndex
   const limitSec = exercise.timeLimitSec ?? DEFAULT_QUIZ_LIMIT_SEC
@@ -191,12 +234,14 @@ function QuizItem({
     },
     resetKey: timed ? "on" : "off",
   })
-  const locked = selected !== null || timedOut
+  const locked = timedOut || (selected !== null && (correct || oneShot))
 
   const select = (value: string) => {
     const index = Number(value)
     setSelected(index)
-    onResult?.(index === exercise.correctIndex ? "correct" : "incorrect")
+    onResult?.(index === exercise.correctIndex ? "correct" : "incorrect", {
+      selected: index,
+    })
   }
 
   return (
@@ -259,12 +304,16 @@ export function ExerciseRunner({
   exercise,
   timed,
   oneShot,
+  initialProgress,
   onResult,
+  onReveal,
 }: {
   exercise: LessonExercise
   timed?: boolean
   oneShot?: boolean
-  onResult?: (result: ExerciseResult) => void
+  initialProgress?: ExerciseProgress
+  onResult?: (result: ExerciseResult, detail?: ExerciseAttemptDetail) => void
+  onReveal?: (open: boolean) => void
 }) {
   if (
     exercise.options &&
@@ -276,6 +325,7 @@ export function ExerciseRunner({
         exercise={exercise}
         timed={timed}
         oneShot={oneShot}
+        initialProgress={initialProgress}
         onResult={onResult}
       />
     )
@@ -286,17 +336,70 @@ export function ExerciseRunner({
         exercise={exercise}
         timed={timed}
         oneShot={oneShot}
+        initialProgress={initialProgress}
         onResult={onResult}
       />
     )
   }
-  return <RevealItem exercise={exercise} />
+  return (
+    <RevealItem
+      exercise={exercise}
+      initialProgress={initialProgress}
+      onReveal={onReveal}
+    />
+  )
 }
 
-export function LessonContentView({ content }: { content: LessonContent }) {
+export function LessonContentView({
+  content,
+  lessonId,
+}: {
+  content: LessonContent
+  lessonId: string
+}) {
+  const [answers, setAnswers] = useState<Record<string, ExerciseProgress>>(
+    () => progress.getLesson(lessonId)?.exercises ?? {},
+  )
+  const exerciseKeys = content.sections.flatMap((section) =>
+    (section.exercises ?? []).map((exercise) =>
+      exerciseKey(section.id, exercise.prompt),
+    ),
+  )
+  const gradedCount = content.sections.flatMap((section) =>
+    (section.exercises ?? []).filter(isTimeableExercise),
+  ).length
+  const completed = exerciseKeys.filter((key) => answers[key]).length
+  const correct = exerciseKeys.filter(
+    (key) => answers[key]?.result === "correct",
+  ).length
+
+  const record = (
+    key: string,
+    result: ExerciseResult,
+    detail?: ExerciseAttemptDetail,
+  ) => {
+    progress.recordExercise(lessonId, key, { result, ...detail })
+    setAnswers(progress.getLesson(lessonId)?.exercises ?? {})
+  }
+
+  const recordReveal = (key: string, open: boolean) => {
+    progress.recordReveal(lessonId, key, open)
+    setAnswers(progress.getLesson(lessonId)?.exercises ?? {})
+  }
+
   return (
     <div className="flex flex-col gap-8">
-      <p className="text-muted-foreground">{content.intro}</p>
+      <div className="flex flex-col gap-2">
+        <p className="text-muted-foreground">{content.intro}</p>
+        {exerciseKeys.length > 0 && (
+          <p className="text-sm text-muted-foreground" role="status">
+            Exercícios: {completed} de {exerciseKeys.length} concluídos
+            {gradedCount > 0 && completed > 0
+              ? ` · ${correct} ${correct === 1 ? "correto" : "corretos"}`
+              : ""}
+          </p>
+        )}
+      </div>
       {content.sections.map((section) => (
         <section key={section.id} className="flex flex-col gap-3">
           <h2 className="text-xl font-semibold">{section.title}</h2>
@@ -325,9 +428,18 @@ export function LessonContentView({ content }: { content: LessonContent }) {
           )}
           {section.exercises && (
             <div className="flex flex-col gap-2">
-              {section.exercises.map((exercise, index) => (
-                <ExerciseRunner key={index} exercise={exercise} />
-              ))}
+              {section.exercises.map((exercise, index) => {
+                const key = exerciseKey(section.id, exercise.prompt)
+                return (
+                  <ExerciseRunner
+                    key={`${key}-${index}`}
+                    exercise={exercise}
+                    initialProgress={answers[key]}
+                    onResult={(result, detail) => record(key, result, detail)}
+                    onReveal={(open) => recordReveal(key, open)}
+                  />
+                )
+              })}
             </div>
           )}
         </section>

@@ -2,12 +2,9 @@ import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import {
-  ExerciseRunner,
-  type ExerciseResult,
-} from "@/components/LessonContent"
+import { ExerciseRunner } from "@/components/LessonContent"
 import { getTimeableExercises, type LessonContent } from "@/content"
-import type { DrillSummary } from "@/lib/progress"
+import type { DrillSummary, ExerciseResult } from "@/lib/progress"
 
 type Counts = Record<ExerciseResult, number>
 

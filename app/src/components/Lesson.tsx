@@ -114,7 +114,7 @@ export function Lesson({ id }: { id: string }) {
             onClose={() => setCoachOpen(false)}
           />
         ) : (
-          <LessonContentView content={content} />
+          <LessonContentView key={id} lessonId={id} content={content} />
         )
       ) : (
         <p className="text-sm text-muted-foreground">Conteúdo em breve.</p>

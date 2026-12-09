@@ -53,10 +53,12 @@ Com o mesmo `make coach`, o catálogo mostra a entrada **Role-play** (só quando
 
 ## Progresso local
 
-O catálogo lembra, apenas neste navegador:
+O catálogo e as aulas lembram, apenas neste navegador:
 
 - a última aula aberta (cartão **Continuar**);
 - quais aulas foram visitadas e quais você marcou como concluídas;
-- o resultado do último drill de cada aula prática.
+- o resultado do último drill de cada aula prática;
+- a última resposta e a correção de cada exercício corrigível, incluindo o valor digitado ou a opção escolhida;
+- o estado dos exercícios de “Ver resposta”: se já foram revelados e se estão abertos ou ocultos.
 
-Os dados ficam no `localStorage` com a chave `estudo-ingles:progress:v1`. Nada é enviado ao servidor, e as respostas do coach continuam sem persistência. Para zerar o progresso, abra o DevTools → Application → Local Storage e remova essa chave, ou limpe os dados do site. O progresso não sincroniza entre navegadores ou dispositivos.
+Os dados ficam no `localStorage` com a chave `estudo-ingles:progress:v1`. Nada é enviado ao servidor, e as respostas do coach continuam sem persistência. Ocultar uma resposta não apaga o progresso: ela volta oculta na próxima visita. Para zerar o progresso, abra o DevTools → Application → Local Storage e remova essa chave, ou limpe os dados do site. O progresso não sincroniza entre navegadores ou dispositivos.

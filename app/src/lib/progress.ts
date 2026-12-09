@@ -9,10 +9,30 @@ export interface DrillResult extends DrillSummary {
   at: number
 }
 
+export type ExerciseResult = "correct" | "incorrect" | "timeout"
+
+export interface ExerciseAttempt {
+  result: ExerciseResult
+  value?: string
+  selected?: number
+}
+
+export type ExerciseAttemptDetail = Omit<ExerciseAttempt, "result">
+
+export interface ExerciseProgress {
+  result?: ExerciseResult
+  value?: string
+  selected?: number
+  revealed?: boolean
+  open?: boolean
+  at: number
+}
+
 export interface LessonProgress {
   visited: boolean
   completed: boolean
   lastDrill?: DrillResult
+  exercises?: Record<string, ExerciseProgress>
 }
 
 export interface ProgressState {
@@ -29,6 +49,8 @@ export interface StorageLike {
 export const PROGRESS_STORAGE_KEY = "estudo-ingles:progress:v1"
 
 const VERSION = 1
+const MAX_EXERCISE_KEY_LENGTH = 200
+const MAX_EXERCISE_VALUE_LENGTH = 500
 
 export function emptyProgress(): ProgressState {
   return { version: VERSION, lastLessonId: null, lessons: {} }
@@ -36,6 +58,46 @@ export function emptyProgress(): ProgressState {
 
 function isCount(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value >= 0
+}
+
+function isExerciseResult(value: unknown): value is ExerciseResult {
+  return value === "correct" || value === "incorrect" || value === "timeout"
+}
+
+function sanitizeExercise(value: unknown): ExerciseProgress | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null
+  const item = value as Record<string, unknown>
+  if (!isCount(item.at)) return null
+  const result = isExerciseResult(item.result) ? item.result : undefined
+  const revealed = item.revealed === true
+  if (!result && !revealed) return null
+  return {
+    ...(result ? { result } : {}),
+    ...(typeof item.value === "string"
+      ? { value: item.value.slice(0, MAX_EXERCISE_VALUE_LENGTH) }
+      : {}),
+    ...(Number.isInteger(item.selected) && (item.selected as number) >= 0
+      ? { selected: item.selected as number }
+      : {}),
+    ...(revealed ? { revealed: true } : {}),
+    ...(typeof item.open === "boolean" ? { open: item.open } : {}),
+    at: item.at,
+  }
+}
+
+function sanitizeExercises(
+  value: unknown,
+): Record<string, ExerciseProgress> | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return undefined
+  }
+  const exercises: Record<string, ExerciseProgress> = {}
+  for (const [key, entry] of Object.entries(value)) {
+    if (!key || key.length > MAX_EXERCISE_KEY_LENGTH) continue
+    const exercise = sanitizeExercise(entry)
+    if (exercise) exercises[key] = exercise
+  }
+  return Object.keys(exercises).length > 0 ? exercises : undefined
 }
 
 function sanitizeDrill(value: unknown): DrillResult | undefined {
@@ -72,12 +134,27 @@ function sanitizeLesson(value: unknown): LessonProgress | null {
   const completed = item.completed === true
   const visited = item.visited === true || completed
   const lastDrill = sanitizeDrill(item.lastDrill)
-  if (!visited && !completed && !lastDrill) return null
+  const exercises = sanitizeExercises(item.exercises)
+  if (!visited && !completed && !lastDrill && !exercises) return null
   return {
     visited,
     completed,
     ...(lastDrill ? { lastDrill } : {}),
+    ...(exercises ? { exercises } : {}),
   }
+}
+
+function hashText(text: string): string {
+  let hash = 0x811c9dc5
+  for (let index = 0; index < text.length; index += 1) {
+    hash ^= text.charCodeAt(index)
+    hash = Math.imul(hash, 0x01000193)
+  }
+  return (hash >>> 0).toString(36)
+}
+
+export function exerciseKey(sectionId: string, prompt: string): string {
+  return `${sectionId}:${hashText(prompt.trim().replace(/\s+/g, " "))}`
 }
 
 function parseProgress(raw: string | null): ProgressState {
@@ -163,11 +240,77 @@ export function createProgressStore(storage: StorageLike | null) {
     return state
   }
 
+  const recordExercise = (
+    id: string,
+    key: string,
+    attempt: ExerciseAttempt,
+  ): ProgressState => {
+    if (
+      !key ||
+      key.length > MAX_EXERCISE_KEY_LENGTH ||
+      !isExerciseResult(attempt.result)
+    ) {
+      return read()
+    }
+    const state = read()
+    const previous = state.lessons[id] ?? { visited: false, completed: false }
+    state.lessons[id] = {
+      ...previous,
+      visited: true,
+      exercises: {
+        ...previous.exercises,
+        [key]: {
+          result: attempt.result,
+          ...(typeof attempt.value === "string"
+            ? { value: attempt.value.slice(0, MAX_EXERCISE_VALUE_LENGTH) }
+            : {}),
+          ...(typeof attempt.selected === "number" &&
+          Number.isInteger(attempt.selected) &&
+          attempt.selected >= 0
+            ? { selected: attempt.selected }
+            : {}),
+          at: Date.now(),
+        },
+      },
+    }
+    write(state)
+    return state
+  }
+
+  const recordReveal = (
+    id: string,
+    key: string,
+    open: boolean,
+  ): ProgressState => {
+    if (!key || key.length > MAX_EXERCISE_KEY_LENGTH) return read()
+    const state = read()
+    const previous = state.lessons[id] ?? { visited: false, completed: false }
+    state.lessons[id] = {
+      ...previous,
+      visited: true,
+      exercises: {
+        ...previous.exercises,
+        [key]: { revealed: true, open, at: Date.now() },
+      },
+    }
+    write(state)
+    return state
+  }
+
   const lastLesson = (): string | null => read().lastLessonId
   const getLesson = (id: string): LessonProgress | null =>
     read().lessons[id] ?? null
 
-  return { read, recordVisit, setCompleted, recordDrill, lastLesson, getLesson }
+  return {
+    read,
+    recordVisit,
+    setCompleted,
+    recordDrill,
+    recordExercise,
+    recordReveal,
+    lastLesson,
+    getLesson,
+  }
 }
 
 export type ProgressStore = ReturnType<typeof createProgressStore>
