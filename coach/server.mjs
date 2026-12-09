@@ -322,7 +322,8 @@ async function requestRoleplayDebrief({ scenario, transcript, sessionId }) {
   const result = await callProvider({
     messages,
     temperature: 0.2,
-    maxTokens: 900,
+    // O modelo de raciocínio consome max_tokens com reasoning; 900 truncava o JSON.
+    maxTokens: 3000,
     sessionId,
   })
   if (!result.ok) return result
