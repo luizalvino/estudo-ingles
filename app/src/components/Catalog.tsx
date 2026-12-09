@@ -5,9 +5,11 @@ import { AnimatedProgress } from "@/components/effects/AnimatedProgress"
 import { NumberTicker } from "@/components/effects/NumberTicker"
 import { ShineBorder } from "@/components/effects/ShineBorder"
 import { ShimmerLink } from "@/components/effects/ShimmerLink"
+import { FocusCard } from "@/components/FocusCard"
 import { TrackSection } from "@/components/TrackSection"
 import { Card, CardContent } from "@/components/ui/card"
 import { checkCoach } from "@/lib/coach"
+import { focus, type StudyFocus } from "@/lib/focus"
 import { getLesson } from "@/lessons"
 import { progress, type DrillResult, type ProgressState } from "@/lib/progress"
 import { routeHref } from "@/lib/router"
@@ -29,6 +31,9 @@ function getLatestDrill(
 
 export function Catalog() {
   const [state] = useState<ProgressState>(() => progress.read())
+  const [currentFocus, setCurrentFocus] = useState<StudyFocus | null>(() =>
+    focus.read(),
+  )
   const [roleplayAvailable, setRoleplayAvailable] = useState(false)
 
   useEffect(() => {
@@ -94,6 +99,17 @@ export function Catalog() {
             </CardContent>
           </Card>
         </ShineBorder>
+      )}
+
+      {currentFocus && (
+        <FocusCard
+          focus={currentFocus}
+          roleplayAvailable={roleplayAvailable}
+          onClear={() => {
+            focus.clear()
+            setCurrentFocus(null)
+          }}
+        />
       )}
 
       <Card>

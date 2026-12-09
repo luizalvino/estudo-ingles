@@ -11,6 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { checkCoach } from "@/lib/coach"
+import { consumeFocusPractice, focus } from "@/lib/focus"
 import {
   fetchRoleplayScenarios,
   isRoleplayStarted,
@@ -41,6 +42,8 @@ export function RoleplaySession({ id }: { id: string }) {
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [dictationAvailable, setDictationAvailable] = useState(false)
+  const [sessionFocus, setSessionFocus] = useState<string | null>(null)
+  const [focusSaved, setFocusSaved] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
   const draftId = useId()
   const dictation = useDictation({
@@ -88,6 +91,14 @@ export function RoleplaySession({ id }: { id: string }) {
       window.location.replace("#/roleplay")
       return
     }
+    const savedFocus = focus.read()
+    const shouldPractice = consumeFocusPractice(id)
+    setSessionFocus(
+      savedFocus && savedFocus.scenarioId === id && shouldPractice
+        ? savedFocus.text
+        : null,
+    )
+    setFocusSaved(false)
     let alive = true
     setDictationAvailable(false)
     checkCoach().then((health) => {
@@ -123,11 +134,13 @@ export function RoleplaySession({ id }: { id: string }) {
     if (!scenario) return
     setDebriefLoading(true)
     setDebriefError(null)
+    setFocusSaved(false)
     try {
       setDebrief(
         await requestRoleplayDebrief({
           scenarioId: scenario.id,
           transcript: history,
+          focus: sessionFocus ?? undefined,
         }),
       )
     } catch (err) {
@@ -137,6 +150,20 @@ export function RoleplaySession({ id }: { id: string }) {
     } finally {
       setDebriefLoading(false)
     }
+  }
+
+  const saveFocus = () => {
+    if (!scenario || !debrief?.nextFocus) return
+    const saved = focus.save({
+      text: debrief.nextFocus,
+      scenarioId: scenario.id,
+      scenarioTitle: scenario.title,
+    })
+    if (!saved) {
+      setError("Não foi possível salvar o foco neste navegador.")
+      return
+    }
+    setFocusSaved(true)
   }
 
   const submit = async () => {
@@ -151,6 +178,7 @@ export function RoleplaySession({ id }: { id: string }) {
         scenarioId: scenario.id,
         transcript,
         message,
+        focus: sessionFocus ?? undefined,
       })
       const next: RoleplayTurn[] = [
         ...transcript,
@@ -224,6 +252,21 @@ export function RoleplaySession({ id }: { id: string }) {
           </p>
         </CardContent>
       </Card>
+
+      {sessionFocus && (
+        <Card className="border-amber-500/40 bg-amber-500/10">
+          <CardContent className="flex flex-col gap-1 p-3 text-sm">
+            <p>
+              <span className="font-medium">Foco desta sessão: </span>
+              {sessionFocus}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              A persona vai criar oportunidades para praticar isso; as
+              correções continuam no debrief.
+            </p>
+          </CardContent>
+        </Card>
+      )}
 
       <div
         aria-live="polite"
@@ -361,7 +404,13 @@ export function RoleplaySession({ id }: { id: string }) {
         </Card>
       )}
 
-      {debrief && <RoleplayDebriefPanel debrief={debrief} />}
+      {debrief && (
+        <RoleplayDebriefPanel
+          debrief={debrief}
+          onSaveFocus={debrief.nextFocus ? saveFocus : undefined}
+          focusSaved={focusSaved}
+        />
+      )}
     </div>
   )
 }

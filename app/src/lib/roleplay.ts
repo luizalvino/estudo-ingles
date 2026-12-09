@@ -116,6 +116,7 @@ export async function requestRoleplayTurn(input: {
   scenarioId: string
   transcript: RoleplayTurn[]
   message: string
+  focus?: string
 }): Promise<string> {
   const data = await postRoleplay<{ reply?: string }>(
     "/api/roleplay/turn",
@@ -132,6 +133,7 @@ export async function requestRoleplayTurn(input: {
 export async function requestRoleplayDebrief(input: {
   scenarioId: string
   transcript: RoleplayTurn[]
+  focus?: string
 }): Promise<RoleplayDebrief> {
   const data = await postRoleplay<{ debrief?: RoleplayDebrief }>(
     "/api/roleplay/debrief",

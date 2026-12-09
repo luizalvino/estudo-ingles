@@ -11,15 +11,20 @@ import { routeHref } from "@/lib/router"
 
 export function RoleplayDebriefPanel({
   debrief,
+  onSaveFocus,
+  focusSaved = false,
 }: {
   debrief: RoleplayDebrief
+  onSaveFocus?: () => void
+  focusSaved?: boolean
 }) {
   return (
     <Card>
       <CardHeader>
         <CardTitle>Debrief da sessão</CardTitle>
         <CardDescription>
-          Feedback consolidado dos 6 turnos. Nada foi salvo.
+          Feedback consolidado dos 6 turnos. Transcript e debrief não são
+          salvos; você pode salvar apenas o próximo foco.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
@@ -60,8 +65,22 @@ export function RoleplayDebriefPanel({
 
         {debrief.nextFocus && (
           <div className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
-            <span className="font-medium">Próximo foco: </span>
-            {debrief.nextFocus}
+            <p>
+              <span className="font-medium">Próximo foco: </span>
+              {debrief.nextFocus}
+            </p>
+            {onSaveFocus && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="mt-2"
+                onClick={onSaveFocus}
+                disabled={focusSaved}
+              >
+                {focusSaved ? "Foco salvo ✓" : "Salvar como foco atual"}
+              </Button>
+            )}
           </div>
         )}
 

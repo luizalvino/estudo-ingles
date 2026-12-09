@@ -51,6 +51,16 @@ Com o mesmo `make coach`, o catálogo mostra a entrada **Role-play** (só quando
 - O transcript fica só na memória da página. Recarregar ou sair apaga a sessão e volta para a escolha de cenário; nada é gravado.
 - O role-play também precisa de `OPENCODE_API_KEY`; sem a chave, a tela mostra como configurar. O build estático (`make build`) não inclui a entrada nem chama o servidor.
 
+## Foco atual
+
+No fim do role-play, o debrief sugere um **próximo foco**. Você pode salvá-lo explicitamente com **“Salvar como foco atual”**.
+
+- Só o texto do foco, o cenário de origem e a data são salvos, na chave `estudo-ingles:focus:v1`.
+- O transcript, o resumo, as correções e os rewrites continuam apenas na memória da página.
+- O catálogo mostra um cartão **“Foco atual”** com **“Praticar com foco”** e **“Limpar foco”**.
+- “Praticar com foco” abre o mesmo cenário de role-play; a persona usa o foco para criar oportunidades de prática, sem corrigir no meio da conversa.
+- Para remover, use o botão do cartão ou apague a chave no DevTools → Application → Local Storage.
+
 ## Ditado por voz
 
 O botão **Ditar** aparece no **Coach de fala** e no **role-play** quando o servidor local tem transcrição configurada. Ele funciona no Ungoogled Chromium/Chromium: o navegador grava com `MediaRecorder` e envia o áudio para `POST /api/transcribe`. Não usa a Web Speech API nem o serviço de fala do Google.
