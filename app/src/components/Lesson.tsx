@@ -111,6 +111,7 @@ export function Lesson({ id }: { id: string }) {
             content={content}
             lessonId={id}
             hasKey={coach?.hasKey ?? false}
+            dictationAvailable={Boolean(coach?.dictation)}
             onClose={() => setCoachOpen(false)}
           />
         ) : (

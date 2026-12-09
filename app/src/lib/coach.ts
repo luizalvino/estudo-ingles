@@ -16,6 +16,7 @@ export interface CoachHealth {
   model: string
   lessons: string[]
   roleplay?: boolean
+  dictation?: boolean
 }
 
 const HEALTH_TIMEOUT_MS = 1500

@@ -51,6 +51,56 @@ Com o mesmo `make coach`, o catálogo mostra a entrada **Role-play** (só quando
 - O transcript fica só na memória da página. Recarregar ou sair apaga a sessão e volta para a escolha de cenário; nada é gravado.
 - O role-play também precisa de `OPENCODE_API_KEY`; sem a chave, a tela mostra como configurar. O build estático (`make build`) não inclui a entrada nem chama o servidor.
 
+## Ditado por voz
+
+O botão **Ditar** aparece no **Coach de fala** e no **role-play** quando o servidor local tem transcrição configurada. Ele funciona no Ungoogled Chromium/Chromium: o navegador grava com `MediaRecorder` e envia o áudio para `POST /api/transcribe`. Não usa a Web Speech API nem o serviço de fala do Google.
+
+### Configuração local (whisper.cpp)
+
+O áudio é convertido com `ffmpeg` e transcrito localmente pelo whisper.cpp:
+
+```bash
+git clone --depth 1 https://github.com/ggml-org/whisper.cpp ~/.local/share/whisper.cpp
+cd ~/.local/share/whisper.cpp
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j"$(nproc)"
+bash ./models/download-ggml-model.sh base.en
+```
+
+No `.env` da raiz:
+
+```env
+WHISPER_BIN=/home/SEU_USUARIO/.local/share/whisper.cpp/build/bin/whisper-cli
+WHISPER_MODEL=/home/SEU_USUARIO/.local/share/whisper.cpp/models/ggml-base.en.bin
+FFMPEG_BIN=ffmpeg
+```
+
+Reinicie `make coach`. O `/api/health` deve mostrar `"dictation": true`. Se o binário ou o modelo não existirem, o botão fica desabilitado e a digitação continua normal.
+
+**Privacidade:** o áudio vai apenas para o servidor local, é convertido em um arquivo temporário e apagado depois da transcrição. O app não grava áudio no navegador nem no storage. Se `VITE_TRANSCRIBE_URL` apontar para um Worker, o áudio passa a ir para esse endpoint.
+
+### Caminho para Cloudflare Worker
+
+O contrato é o mesmo: `POST /api/transcribe` com o áudio no corpo e resposta `{ "text": "..." }`. Um Worker pode usar Workers AI:
+
+```js
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url)
+    if (url.pathname !== "/api/transcribe") {
+      return new Response("Not found", { status: 404 })
+    }
+    const audio = [...new Uint8Array(await request.arrayBuffer())]
+    const result = await env.AI.run("@cf/openai/whisper-large-v3-turbo", {
+      audio,
+    })
+    return Response.json({ ok: true, text: result.text })
+  },
+}
+```
+
+Para usar o Worker no app, gere o build com `VITE_TRANSCRIBE_URL=https://SEU_WORKER.workers.dev/api/transcribe`. CORS e autenticação devem ser definidos no deploy do Worker.
+
 ## Progresso local
 
 O catálogo e as aulas lembram, apenas neste navegador:

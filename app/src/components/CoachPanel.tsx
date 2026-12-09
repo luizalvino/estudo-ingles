@@ -1,5 +1,6 @@
-import { useState } from "react"
+import { useId, useState } from "react"
 
+import { DictationButton } from "@/components/DictationButton"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import type { LessonContent } from "@/content"
@@ -7,6 +8,7 @@ import {
   requestCoach,
   type CoachFeedback,
 } from "@/lib/coach"
+import { appendDictationText, useDictation } from "@/lib/useDictation"
 
 const TEXTAREA_CLASS =
   "min-h-24 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
@@ -23,11 +25,13 @@ export function CoachPanel({
   content,
   lessonId,
   hasKey,
+  dictationAvailable,
   onClose,
 }: {
   content: LessonContent
   lessonId: string
   hasKey: boolean
+  dictationAvailable: boolean
   onClose: () => void
 }) {
   const speaking = content.sections.find((section) => section.id === "fala")
@@ -37,11 +41,24 @@ export function CoachPanel({
   const [feedback, setFeedback] = useState<CoachFeedback | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const answerId = useId()
+  const dictation = useDictation({
+    onFinal: (text) => {
+      setAnswer((current) =>
+        appendDictationText(current, text).slice(0, 2000),
+      )
+      setFeedback(null)
+      setError(null)
+    },
+  })
 
   if (prompts.length === 0) return null
 
   const prompt = prompts[selected]?.prompt ?? ""
-  const canSubmit = hasKey && answer.trim().length > 0 && !loading
+  const dictationBusy =
+    dictation.starting || dictation.recording || dictation.transcribing
+  const canSubmit =
+    hasKey && answer.trim().length > 0 && !loading && !dictationBusy
 
   const submit = async () => {
     setLoading(true)
@@ -102,9 +119,23 @@ export function CoachPanel({
           </select>
         </label>
 
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="font-medium">O que você diria em voz alta?</span>
+        <div className="flex flex-col gap-1 text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label htmlFor={answerId} className="font-medium">
+              O que você diria em voz alta?
+            </label>
+            <DictationButton
+              supported={dictation.supported}
+              available={dictationAvailable}
+              starting={dictation.starting}
+              recording={dictation.recording}
+              transcribing={dictation.transcribing}
+              disabled={loading || !hasKey}
+              onToggle={dictation.toggle}
+            />
+          </div>
           <textarea
+            id={answerId}
             className={TEXTAREA_CLASS}
             value={answer}
             onChange={(event) => {
@@ -116,7 +147,23 @@ export function CoachPanel({
             rows={4}
             disabled={loading || !hasKey}
           />
-        </label>
+          {(dictation.starting ||
+            dictation.recording ||
+            dictation.transcribing) && (
+            <p className="text-xs text-muted-foreground" role="status">
+              {dictation.starting
+                ? "Abrindo microfone..."
+                : dictation.recording
+                  ? "Gravando... clique em Parar quando terminar."
+                  : "Transcrevendo..."}
+            </p>
+          )}
+          {dictation.error && (
+            <p className="text-xs text-red-600" role="alert">
+              {dictation.error}
+            </p>
+          )}
+        </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <Button type="button" onClick={submit} disabled={!canSubmit}>

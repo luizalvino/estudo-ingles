@@ -5,6 +5,11 @@ import { extname, join, resolve, sep } from "node:path"
 import { looksLikeJson, parseFeedback } from "./parse-feedback.mjs"
 import { parseDebrief } from "./parse-debrief.mjs"
 import { getRoleplayScenario, ROLEPLAY_SCENARIOS } from "./roleplay-scenarios.mjs"
+import {
+  DictationError,
+  isDictationConfigured,
+  transcribeAudio,
+} from "./transcribe.mjs"
 
 // Carrega .env local, se existir (Node 20.12+).
 try {
@@ -81,6 +86,24 @@ function readBody(req, limit = 20_000) {
       chunks.push(chunk)
     })
     req.on("end", () => resolveBody(Buffer.concat(chunks).toString("utf8")))
+    req.on("error", reject)
+  })
+}
+
+function readBuffer(req, limit) {
+  return new Promise((resolveBody, reject) => {
+    let size = 0
+    const chunks = []
+    req.on("data", (chunk) => {
+      size += chunk.length
+      if (size > limit) {
+        reject(new Error("body_too_large"))
+        req.destroy()
+        return
+      }
+      chunks.push(chunk)
+    })
+    req.on("end", () => resolveBody(Buffer.concat(chunks)))
     req.on("error", reject)
   })
 }
@@ -428,12 +451,58 @@ const server = createServer(async (req, res) => {
       model: MODEL,
       lessons: Object.keys(LESSON_TARGETS),
       roleplay: true,
+      dictation: isDictationConfigured(),
     })
     return
   }
 
   if (url.pathname === "/api/roleplay/scenarios" && req.method === "GET") {
     sendJson(res, 200, { ok: true, scenarios: ROLEPLAY_SCENARIOS })
+    return
+  }
+
+  if (url.pathname === "/api/transcribe") {
+    if (req.method !== "POST") {
+      sendJson(res, 405, { error: "method_not_allowed" })
+      return
+    }
+    if (rateLimited(ip)) {
+      sendJson(res, 429, {
+        error: "rate_limited",
+        message: "Muitas tentativas seguidas. Espere um minuto.",
+      })
+      return
+    }
+
+    let audio
+    try {
+      audio = await readBuffer(req, 10 * 1024 * 1024)
+    } catch {
+      sendJson(res, 413, {
+        error: "audio_too_large",
+        message: "O áudio ficou grande demais. Tente uma resposta mais curta.",
+      })
+      return
+    }
+
+    try {
+      const text = await transcribeAudio(audio, req.headers["content-type"])
+      console.log(`POST /api/transcribe 200 (${audio.length} bytes)`)
+      sendJson(res, 200, { ok: true, text })
+    } catch (error) {
+      const status = error instanceof DictationError ? error.status : 502
+      console.log(`POST /api/transcribe ${status}`)
+      sendJson(res, status, {
+        error:
+          error instanceof DictationError
+            ? error.code
+            : "transcription_failed",
+        message:
+          error instanceof DictationError
+            ? error.message
+            : "Não foi possível transcrever o áudio. Tente de novo.",
+      })
+    }
     return
   }
 

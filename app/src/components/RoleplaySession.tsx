@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 
+import { DictationButton } from "@/components/DictationButton"
 import { RoleplayDebriefPanel } from "@/components/RoleplayDebriefPanel"
 import { Button } from "@/components/ui/button"
 import {
@@ -9,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { checkCoach } from "@/lib/coach"
 import {
   fetchRoleplayScenarios,
   isRoleplayStarted,
@@ -19,6 +21,7 @@ import {
   type RoleplayTurn,
 } from "@/lib/roleplay"
 import { routeHref } from "@/lib/router"
+import { appendDictationText, useDictation } from "@/lib/useDictation"
 
 const TEXTAREA_CLASS =
   "min-h-24 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
@@ -37,7 +40,17 @@ export function RoleplaySession({ id }: { id: string }) {
   const [debriefError, setDebriefError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
+  const [dictationAvailable, setDictationAvailable] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
+  const draftId = useId()
+  const dictation = useDictation({
+    onFinal: (text) => {
+      setDraft((current) =>
+        appendDictationText(current, text).slice(0, 2000),
+      )
+      setError(null)
+    },
+  })
 
   const load = async () => {
     setLoading(true)
@@ -75,7 +88,15 @@ export function RoleplaySession({ id }: { id: string }) {
       window.location.replace("#/roleplay")
       return
     }
+    let alive = true
+    setDictationAvailable(false)
+    checkCoach().then((health) => {
+      if (alive) setDictationAvailable(Boolean(health?.dictation))
+    })
     void load()
+    return () => {
+      alive = false
+    }
     // Recarrega quando o cenário da rota muda.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id])
@@ -89,8 +110,14 @@ export function RoleplaySession({ id }: { id: string }) {
   ).length
   const ended = studentCount >= MAX_TURNS
   const busy = pending || debriefLoading
+  const dictationBusy =
+    dictation.starting || dictation.recording || dictation.transcribing
   const canSend =
-    Boolean(scenario) && !busy && !ended && draft.trim().length > 0
+    Boolean(scenario) &&
+    !busy &&
+    !ended &&
+    !dictationBusy &&
+    draft.trim().length > 0
 
   const runDebrief = async (history: RoleplayTurn[]) => {
     if (!scenario) return
@@ -246,9 +273,23 @@ export function RoleplaySession({ id }: { id: string }) {
       {!ended && (
         <Card>
           <CardContent className="flex flex-col gap-3 pt-6">
-            <label className="flex flex-col gap-1 text-sm">
-              <span className="font-medium">Sua resposta em inglês</span>
+            <div className="flex flex-col gap-1 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label htmlFor={draftId} className="font-medium">
+                  Sua resposta em inglês
+                </label>
+                <DictationButton
+                  supported={dictation.supported}
+                  available={dictationAvailable}
+                  starting={dictation.starting}
+                  recording={dictation.recording}
+                  transcribing={dictation.transcribing}
+                  disabled={busy || ended}
+                  onToggle={dictation.toggle}
+                />
+              </div>
               <textarea
+                id={draftId}
                 className={TEXTAREA_CLASS}
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
@@ -263,7 +304,23 @@ export function RoleplaySession({ id }: { id: string }) {
                 maxLength={2000}
                 disabled={busy}
               />
-            </label>
+              {(dictation.starting ||
+                dictation.recording ||
+                dictation.transcribing) && (
+                <p className="text-xs text-muted-foreground" role="status">
+                  {dictation.starting
+                    ? "Abrindo microfone..."
+                    : dictation.recording
+                      ? "Gravando... clique em Parar quando terminar."
+                      : "Transcrevendo..."}
+                </p>
+              )}
+              {dictation.error && (
+                <p className="text-xs text-red-600" role="alert">
+                  {dictation.error}
+                </p>
+              )}
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs text-muted-foreground">
                 Enter envia · Shift+Enter quebra linha
