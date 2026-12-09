@@ -28,3 +28,11 @@
 - [x] 5.1 Rodar E2E headless com storage limpo: catálogo 0/12 → abrir teoria → “Continuar” aponta para ela → marcar concluída → reload mantém → drill grava último resultado → desmarcar reduz a contagem
 - [x] 5.2 Verificar o build estático: catálogo funciona, role-play ausente, nenhuma chamada `/api` e progresso local continua funcionando
 - [x] 5.3 Rodar `make build`, `npm run lint` e os testes de progresso, sem regressão nas aulas, no drill ou no coach
+
+## 6. Timeline e efeitos visuais
+
+- [x] 6.1 Adicionar `motion` e criar os componentes de efeito (ShineBorder, SpotlightCard, NumberTicker, ShimmerButton, AnimatedGradientText, AnimatedProgress), verificando o build e o comportamento com `prefers-reduced-motion`
+- [x] 6.2 Adicionar `accent` e `icon` por trilha em `tracks.ts`, mapear os ícones Lucide na UI e atualizar os testes de trilhas
+- [x] 6.3 Transformar cada trilha em timeline: horizontal no desktop com nós numerados e linha de progresso, vertical no mobile, com estados concluído/atual/não iniciado
+- [x] 6.4 Aplicar os efeitos nos pontos focais (hero, Continuar, role-play, cartões de unidade e resumo), com dark mode, foco visível e motion reduzido
+- [x] 6.5 Verificar screenshots em 1280px/390px light/dark, emular reduced motion, rodar E2E headless, `make build`, lint e detector de design

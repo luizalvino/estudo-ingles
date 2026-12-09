@@ -14,6 +14,8 @@ export interface StudyTrack {
   description: string
   units: StudyUnit[]
   roleplay?: boolean
+  accent: "sky" | "amber" | "emerald"
+  icon: "layers" | "target" | "mic"
 }
 
 export const studyTracks: StudyTrack[] = [
@@ -22,6 +24,8 @@ export const studyTracks: StudyTrack[] = [
     title: "Base sólida",
     description:
       "As estruturas que você usa o tempo todo — e que precisam sair sem pensar.",
+    accent: "sky",
+    icon: "layers",
     units: [
       {
         id: "second-conditional",
@@ -54,6 +58,8 @@ export const studyTracks: StudyTrack[] = [
     title: "Precisão C1",
     description:
       "Nuance e registro para sair do B2: hipóteses irreais, modais e escolhas de tom.",
+    accent: "amber",
+    icon: "target",
     units: [
       {
         id: "unreal-time",
@@ -79,6 +85,8 @@ export const studyTracks: StudyTrack[] = [
     description:
       "Transforme estrutura em fala natural — e pratique com o coach.",
     roleplay: true,
+    accent: "emerald",
+    icon: "mic",
     units: [
       {
         id: "speaking-functions",

@@ -95,6 +95,31 @@ Criar `app/src/lib/progress.ts`:
 - Barra de progresso com `role="progressbar"` e valores acessíveis.
 - Estados de storage indisponível: catálogo mostra o progresso zerado, sem erro bloqueante.
 
+## Visual upgrade: timeline e efeitos
+
+A apresentação funcional acima foi aprovada. Esta etapa adiciona uma camada visual mais chamativa, sem mudar o comportamento das specs.
+
+### Timeline por trilha
+
+- Desktop: cada trilha vira um passo horizontal; os cartões ficam alinhados e uma linha conecta nós numerados acima deles. A linha de progresso preenche até a última unidade concluída.
+- Mobile: a mesma trilha vira vertical, com rail à esquerda e cartões à direita.
+- Estados do nó: concluído (preenchido com glow), atual (anel pulsante) e não iniciado (apagado).
+- O role-play entra como nó especial no fim da trilha Conversação.
+
+### Efeitos e bibliotecas
+
+- Adicionar **`motion`** (`motion/react`) para entrada escalonada, linha de progresso e contador animado.
+- Magic UI/Aceternity entram como **componentes copiados e adaptados** em `app/src/components/effects/`, não como pacote de runtime:
+  - `ShineBorder` no cartão Continuar e no role-play.
+  - `SpotlightCard` nos cartões de unidade, no hover.
+  - `NumberTicker` no resumo de aulas concluídas.
+  - `ShimmerButton` no CTA Continuar.
+  - `AnimatedGradientText` apenas em “C1” no hero.
+  - `AnimatedProgress` nas barras de progresso.
+- Cores de acento por trilha: Base = sky, Precisão C1 = amber, Conversação = emerald. `tracks.ts` guarda `accent` e `icon` como dados; a UI mapeia ícones Lucide (`Layers`, `Target`, `Mic`).
+- `prefers-reduced-motion` desliga loops/transforms; informação e status nunca dependem de animação.
+- Limite de intensidade: um elemento “barulhento” por viewport (Continuar/role-play); cartões de unidade usam spotlight só no hover.
+
 ## Risks / Trade-offs
 
 - **localStorage bloqueado** → store com try/catch; catálogo funciona sem progresso.
@@ -103,6 +128,9 @@ Criar `app/src/lib/progress.ts`:
 - **Trilhas ficarem rígidas** → configuração central permite reordenar/adicionar sem tocar no catálogo.
 - **Role-play indisponível** → módulo some; a trilha Conversação continua com Fala funcional.
 - **Duas fontes de título** → unidade referencia ids; títulos vêm de `lessons.ts`.
+- **Excesso de movimento** → efeitos concentrados em Continuar/role-play, spotlight só no hover e `prefers-reduced-motion` respeitado.
+- **Bundle maior** → `motion` adiciona ~40 kB; componentes de efeito são poucos e locais.
+- **Timeline em larguras médias** → desktop horizontal a partir de `md`; abaixo disso, rail vertical.
 
 ## Migration Plan
 

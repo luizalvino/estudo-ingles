@@ -125,6 +125,45 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --animate-shine-border: shine-border 6s linear infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+  --animate-gradient-text: gradient-text 6s ease infinite;
+}
+
+@keyframes shine-border {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes gradient-text {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shine-border,
+  .animate-shimmer,
+  .animate-gradient-text {
+    animation: none !important;
+  }
 }
 
 @layer base {

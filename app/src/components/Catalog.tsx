@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react"
 
+import { AnimatedGradientText } from "@/components/effects/AnimatedGradientText"
+import { AnimatedProgress } from "@/components/effects/AnimatedProgress"
+import { NumberTicker } from "@/components/effects/NumberTicker"
+import { ShineBorder } from "@/components/effects/ShineBorder"
+import { ShimmerLink } from "@/components/effects/ShimmerLink"
 import { TrackSection } from "@/components/TrackSection"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { checkCoach } from "@/lib/coach"
 import { getLesson } from "@/lessons"
@@ -60,7 +64,8 @@ export function Catalog() {
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">
-          Seu caminho para o C1
+          Seu caminho para o{" "}
+          <AnimatedGradientText>C1</AnimatedGradientText>
         </h1>
         <p className="text-sm text-muted-foreground">
           Trilhas curtas de teoria, prática e fala. O progresso fica só neste
@@ -69,48 +74,47 @@ export function Catalog() {
       </div>
 
       {continueLesson && continueId && (
-        <Card className="border-primary/30 bg-primary/5">
-          <CardContent className="flex flex-col gap-4 p-4 md:flex-row md:items-center md:justify-between">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-primary">
-                {lastLesson ? "Continuar de onde parei" : "Comece por aqui"}
-              </p>
-              <h2 className="text-lg font-semibold">{continueLesson.title}</h2>
-              <p className="text-sm text-muted-foreground">
-                {continueLesson.description}
-              </p>
-            </div>
-            <Button asChild>
-              <a href={routeHref({ name: "lesson", id: continueId })}>
+        <ShineBorder className="rounded-xl" color="var(--primary)">
+          <Card className="rounded-xl border-0 bg-primary/5 shadow-none">
+            <CardContent className="flex flex-col gap-4 p-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-primary">
+                  {lastLesson ? "Continuar de onde parei" : "Comece por aqui"}
+                </p>
+                <h2 className="text-lg font-semibold">{continueLesson.title}</h2>
+                <p className="text-sm text-muted-foreground">
+                  {continueLesson.description}
+                </p>
+              </div>
+              <ShimmerLink
+                href={routeHref({ name: "lesson", id: continueId })}
+              >
                 {lastLesson ? "Continuar" : "Começar"}
-              </a>
-            </Button>
-          </CardContent>
-        </Card>
+              </ShimmerLink>
+            </CardContent>
+          </Card>
+        </ShineBorder>
       )}
 
       <Card>
         <CardContent className="flex flex-col gap-2 p-4">
           <div className="flex items-center justify-between gap-2 text-sm">
             <p>
-              <span className="font-semibold">{completedLessons}</span> de{" "}
-              {totalLessons} aulas concluídas
+              <NumberTicker
+                value={completedLessons}
+                className="font-semibold"
+              />{" "}
+              de {totalLessons} aulas concluídas
             </p>
-            <p className="text-muted-foreground">{percent}%</p>
+            <p className="text-muted-foreground">
+              <NumberTicker value={percent} />%
+            </p>
           </div>
-          <div
-            role="progressbar"
-            aria-label="Aulas concluídas"
-            aria-valuemin={0}
-            aria-valuemax={totalLessons}
-            aria-valuenow={completedLessons}
-            className="h-2 overflow-hidden rounded-full bg-muted"
-          >
-            <div
-              className="h-full rounded-full bg-primary transition-[width] duration-300"
-              style={{ width: `${percent}%` }}
-            />
-          </div>
+          <AnimatedProgress
+            value={completedLessons}
+            max={totalLessons}
+            label="Aulas concluídas"
+          />
           {latestDrill && (
             <p className="text-xs text-muted-foreground">
               Último treino: {latestDrill.drill.correct}/

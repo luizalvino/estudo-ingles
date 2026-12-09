@@ -48,3 +48,12 @@ test("role-play belongs to the conversation track", () => {
     withRoleplay[0].units.some((unit) => unit.id === "speaking-functions"),
   )
 })
+
+test("each track has a distinct accent and icon", () => {
+  const accents = new Set(studyTracks.map((track) => track.accent))
+  assert.equal(accents.size, studyTracks.length)
+  for (const track of studyTracks) {
+    assert.ok(["sky", "amber", "emerald"].includes(track.accent))
+    assert.ok(["layers", "target", "mic"].includes(track.icon))
+  }
+})

@@ -6,13 +6,16 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { SpotlightCard } from "@/components/effects/SpotlightCard"
 import type { DrillResult, LessonProgress } from "@/lib/progress"
 import { routeHref } from "@/lib/router"
 import {
   getUnitStatus,
+  type StudyTrack,
   type StudyUnit,
   type UnitStatus,
 } from "@/tracks"
+import { TRACK_ACCENTS } from "@/tracks-ui"
 
 const STATUS_LABEL: Record<UnitStatus, string> = {
   "not-started": "Não iniciada",
@@ -31,46 +34,56 @@ const STATUS_CLASS: Record<UnitStatus, string> = {
 export function StudyUnitCard({
   unit,
   lessons,
+  accent,
 }: {
   unit: StudyUnit
   lessons: Record<string, LessonProgress>
+  accent: StudyTrack["accent"]
 }) {
   const status = getUnitStatus(unit, lessons)
   const drills = [lessons[unit.theoryId]?.lastDrill, lessons[unit.practiceId]?.lastDrill]
     .filter((item): item is DrillResult => Boolean(item))
     .sort((a, b) => b.at - a.at)
   const drill = drills[0]
+  const palette = TRACK_ACCENTS[accent]
 
   return (
-    <Card className="flex h-full flex-col">
-      <CardHeader className="gap-2 p-4 pb-2">
-        <div className="flex items-start justify-between gap-2">
-          <CardTitle className="text-base">{unit.title}</CardTitle>
-          <span
-            className={`shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-medium ${STATUS_CLASS[status]}`}
-          >
-            {STATUS_LABEL[status]}
-          </span>
-        </div>
-        <CardDescription>{unit.description}</CardDescription>
-      </CardHeader>
-      <CardContent className="mt-auto flex flex-col gap-3 p-4 pt-2">
-        {drill && drill.total > 0 && (
-          <p className="text-xs text-muted-foreground">
-            Último drill: {drill.correct}/{drill.total}
-          </p>
-        )}
-        <div className="flex flex-wrap gap-2">
-          <Button asChild variant="outline" size="sm">
-            <a href={routeHref({ name: "lesson", id: unit.theoryId })}>Teoria</a>
-          </Button>
-          <Button asChild size="sm">
-            <a href={routeHref({ name: "lesson", id: unit.practiceId })}>
-              Praticar
-            </a>
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
+    <SpotlightCard
+      color={palette.spotlight}
+      className="h-full rounded-lg border bg-card shadow-sm"
+    >
+      <Card className="flex h-full flex-col border-0 bg-transparent shadow-none">
+        <CardHeader className="gap-2 p-4 pb-2">
+          <div className="flex items-start justify-between gap-2">
+            <CardTitle className="text-base">{unit.title}</CardTitle>
+            <span
+              className={`shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-medium ${STATUS_CLASS[status]}`}
+            >
+              {STATUS_LABEL[status]}
+            </span>
+          </div>
+          <CardDescription>{unit.description}</CardDescription>
+        </CardHeader>
+        <CardContent className="mt-auto flex flex-col gap-3 p-4 pt-2">
+          {drill && drill.total > 0 && (
+            <p className="text-xs text-muted-foreground">
+              Último drill: {drill.correct}/{drill.total}
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline" size="sm">
+              <a href={routeHref({ name: "lesson", id: unit.theoryId })}>
+                Teoria
+              </a>
+            </Button>
+            <Button asChild size="sm">
+              <a href={routeHref({ name: "lesson", id: unit.practiceId })}>
+                Praticar
+              </a>
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </SpotlightCard>
   )
 }
