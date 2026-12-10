@@ -2,7 +2,6 @@ import { Check, Mic } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
 import type { ReactNode } from "react"
 
-import { AnimatedProgress } from "@/components/effects/AnimatedProgress"
 import { ShineBorder } from "@/components/effects/ShineBorder"
 import { StudyUnitCard } from "@/components/StudyUnitCard"
 import { Button } from "@/components/ui/button"
@@ -141,12 +140,10 @@ function UnitStep({
 
 export function TrackSection({
   track,
-  index,
   lessons,
   roleplayAvailable,
 }: {
   track: StudyTrack
-  index: number
   lessons: Record<string, LessonProgress>
   roleplayAvailable: boolean
 }) {
@@ -178,14 +175,6 @@ export function TrackSection({
             <Icon className="size-5" />
           </span>
           <div>
-            <p
-              className={cn(
-                "text-xs font-medium uppercase tracking-wide",
-                palette.text,
-              )}
-            >
-              Trilha {String(index + 1).padStart(2, "0")}
-            </p>
             <h2 id={`track-${track.id}`} className="text-xl font-semibold">
               {track.title}
             </h2>
@@ -194,17 +183,9 @@ export function TrackSection({
             </p>
           </div>
         </div>
-        <div className="flex w-36 flex-col gap-1">
-          <p className="text-right text-xs text-muted-foreground">
-            {completedUnits} de {track.units.length} unidades
-          </p>
-          <AnimatedProgress
-            value={completedUnits}
-            max={track.units.length}
-            label={`Progresso da trilha ${track.title}`}
-            barClassName={palette.line}
-          />
-        </div>
+        <p className="text-xs text-muted-foreground">
+          {completedUnits} de {track.units.length} unidades
+        </p>
       </div>
 
       <div className="relative">

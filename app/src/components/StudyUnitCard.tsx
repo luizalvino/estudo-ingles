@@ -50,7 +50,7 @@ export function StudyUnitCard({
   return (
     <SpotlightCard
       color={palette.spotlight}
-      className="h-full rounded-lg border bg-card shadow-sm"
+      className="h-full rounded-lg border bg-card"
     >
       <Card className="flex h-full flex-col border-0 bg-transparent shadow-none">
         <CardHeader className="gap-2 p-4 pb-2">
@@ -70,13 +70,13 @@ export function StudyUnitCard({
               Último drill: {drill.correct}/{drill.total}
             </p>
           )}
-          <div className="flex flex-wrap gap-2">
-            <Button asChild variant="outline" size="sm">
+          <div className="grid grid-cols-2 gap-2">
+            <Button asChild variant="outline" size="sm" className="w-full">
               <a href={routeHref({ name: "lesson", id: unit.theoryId })}>
                 Teoria
               </a>
             </Button>
-            <Button asChild size="sm">
+            <Button asChild size="sm" className="w-full">
               <a href={routeHref({ name: "lesson", id: unit.practiceId })}>
                 Praticar
               </a>

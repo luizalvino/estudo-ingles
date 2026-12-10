@@ -66,7 +66,7 @@ export function Catalog() {
   const latestDrill = getLatestDrill(state)
 
   return (
-    <div className="flex flex-col gap-8 lg:gap-10">
+    <div className="flex flex-col gap-10 lg:gap-14">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start">
         <div className="flex flex-col gap-6">
           <div>
@@ -154,12 +154,11 @@ export function Catalog() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-8 lg:gap-10">
-        {studyTracks.map((track, index) => (
+      <div className="flex flex-col gap-10 lg:gap-12">
+        {studyTracks.map((track) => (
           <TrackSection
             key={track.id}
             track={track}
-            index={index}
             lessons={state.lessons}
             roleplayAvailable={roleplayAvailable}
           />
