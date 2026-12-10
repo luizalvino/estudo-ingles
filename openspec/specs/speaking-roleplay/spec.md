@@ -69,6 +69,17 @@ The system SHALL generate, after the sixth turn, a debrief with an overall impre
 - **WHEN** the provider fails or returns malformed debrief data
 - **THEN** the system shows a friendly error, keeps the full transcript, and lets the student retry the debrief without repeating the conversation
 
+### Requirement: Role-play debrief estimates the CEFR level of the session
+The system SHALL include an estimated CEFR level (A1–C2) and a short Portuguese rationale for the six-turn role-play session, labeled as an estimate for that session rather than an official proficiency assessment.
+
+#### Scenario: Session debrief includes a valid level
+- **WHEN** the debrief is generated with a valid level
+- **THEN** the panel shows the level, the rationale, and the estimate disclaimer
+
+#### Scenario: Invalid or missing level
+- **WHEN** the model omits the level or returns a value outside A1–C2
+- **THEN** the rest of the debrief remains visible and no level is shown
+
 ### Requirement: Transcript lives only in the page session
 The system SHALL keep the transcript and full debrief in page memory only, SHALL NOT persist them to storage, and SHALL NOT require server-side session state. The student MAY explicitly save only the next focus as a local study focus.
 
