@@ -4,6 +4,8 @@ import { test } from "node:test"
 import { parseDebrief } from "./parse-debrief.mjs"
 
 const valid = JSON.stringify({
+  level: "B2",
+  level_reason: "Boa fluência e coesão, com alguns deslizes de vocabulário.",
   summary: "Você manteve o tom profissional e respondeu bem às perguntas.",
   corrections: [
     {
@@ -23,6 +25,11 @@ const valid = JSON.stringify({
 
 test("parses a complete debrief", () => {
   const debrief = parseDebrief(valid)
+  assert.equal(debrief.level, "B2")
+  assert.equal(
+    debrief.levelReason,
+    "Boa fluência e coesão, com alguns deslizes de vocabulário.",
+  )
   assert.equal(
     debrief.summary,
     "Você manteve o tom profissional e respondeu bem às perguntas.",
@@ -89,4 +96,22 @@ test("rejects invalid JSON, plain text, and empty objects", () => {
   assert.equal(parseDebrief("Nice session."), null)
   assert.equal(parseDebrief(""), null)
   assert.equal(parseDebrief('{"summary":"","corrections":[],"rewrites":[]}'), null)
+})
+
+test("normalizes the debrief level and ignores invalid values", () => {
+  const lower = parseDebrief(
+    '{"level":"c1","level_reason":"Natural e preciso.","summary":"Ok.","corrections":[],"rewrites":[]}',
+  )
+  assert.equal(lower.level, "C1")
+  assert.equal(lower.levelReason, "Natural e preciso.")
+
+  const invalid = parseDebrief(
+    '{"level":"B9","summary":"Ok.","corrections":[],"rewrites":[]}',
+  )
+  assert.equal(invalid.level, "")
+
+  const missing = parseDebrief(
+    '{"summary":"Ok.","corrections":[],"rewrites":[]}',
+  )
+  assert.equal(missing.level, "")
 })

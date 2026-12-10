@@ -59,6 +59,8 @@ export function CoachPanel({
     dictation.starting || dictation.recording || dictation.transcribing
   const canSubmit =
     hasKey && answer.trim().length > 0 && !loading && !dictationBusy
+  const wordCount = answer.trim() ? answer.trim().split(/\s+/).length : 0
+  const shortSample = wordCount > 0 && wordCount < 30
 
   const submit = async () => {
     setLoading(true)
@@ -192,6 +194,31 @@ export function CoachPanel({
 
         {feedback && (
           <div className="flex flex-col gap-3" aria-live="polite">
+            {feedback.level && (
+              <div className="rounded-md border p-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+                    {feedback.level}
+                  </span>
+                  <p className="text-xs font-medium text-muted-foreground">
+                    Nível estimado desta resposta
+                  </p>
+                </div>
+                {feedback.levelReason && (
+                  <p className="mt-2 text-sm">{feedback.levelReason}</p>
+                )}
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Estimativa para este texto, não uma avaliação oficial de
+                  proficiência.
+                </p>
+                {shortSample && (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Amostra curta: a estimativa é menos precisa.
+                  </p>
+                )}
+              </div>
+            )}
+
             <div className="rounded-md border p-3">
               <p className="text-xs font-medium text-muted-foreground">
                 Versão C1 sugerida

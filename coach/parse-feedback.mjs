@@ -42,6 +42,13 @@ export function parseJsonLoose(candidate) {
   }
 }
 
+const LEVELS = new Set(["A1", "A2", "B1", "B2", "C1", "C2"])
+
+export function normalizeLevel(value) {
+  const level = String(value ?? "").trim().toUpperCase()
+  return LEVELS.has(level) ? level : ""
+}
+
 function normalizeCorrections(value) {
   if (!Array.isArray(value)) return []
   return value
@@ -82,7 +89,14 @@ export function parseFeedback(text) {
   const corrections = normalizeCorrections(
     root.corrections ?? root.correction ?? [],
   )
+  const level = normalizeLevel(
+    root.level ?? root.cefr ?? root.cefr_level ?? root.cefrLevel,
+  )
+  const levelReasonRaw =
+    root.level_reason ?? root.levelReason ?? root.level_why ?? root.levelWhy
+  const levelReason =
+    typeof levelReasonRaw === "string" ? levelReasonRaw.trim() : ""
 
   if (!modelAnswer && corrections.length === 0) return null
-  return { modelAnswer, corrections, followUp }
+  return { level, levelReason, modelAnswer, corrections, followUp }
 }

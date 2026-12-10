@@ -1,4 +1,4 @@
-import { coachSessionId } from "@/lib/coach"
+import { coachSessionId, type CoachLevel } from "@/lib/coach"
 
 export interface RoleplayScenario {
   id: string
@@ -26,6 +26,8 @@ export interface RoleplayRewrite {
 }
 
 export interface RoleplayDebrief {
+  level?: CoachLevel
+  levelReason?: string
   summary: string
   corrections: RoleplayCorrection[]
   rewrites: RoleplayRewrite[]

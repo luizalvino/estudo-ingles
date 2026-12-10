@@ -28,6 +28,26 @@ export function RoleplayDebriefPanel({
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
+        {debrief.level && (
+          <div className="rounded-md border p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+                {debrief.level}
+              </span>
+              <p className="text-xs font-medium text-muted-foreground">
+                Nível estimado desta sessão
+              </p>
+            </div>
+            {debrief.levelReason && (
+              <p className="mt-2 text-sm">{debrief.levelReason}</p>
+            )}
+            <p className="mt-2 text-xs text-muted-foreground">
+              Estimativa para esta sessão, não uma avaliação oficial de
+              proficiência.
+            </p>
+          </div>
+        )}
+
         {debrief.summary && <p className="text-sm">{debrief.summary}</p>}
 
         {debrief.corrections.length > 0 && (

@@ -1,6 +1,7 @@
 import {
   cleanJsonResponse,
   extractBalancedObject,
+  normalizeLevel,
   parseJsonLoose,
 } from "./parse-feedback.mjs"
 
@@ -53,9 +54,16 @@ export function parseDebrief(modelText) {
     root.corrections ?? root.correction ?? [],
   )
   const rewrites = normalizeRewrites(root.rewrites ?? root.rewrite ?? [])
+  const level = normalizeLevel(
+    root.level ?? root.cefr ?? root.cefr_level ?? root.cefrLevel,
+  )
+  const levelReasonRaw =
+    root.level_reason ?? root.levelReason ?? root.level_why ?? root.levelWhy
+  const levelReason =
+    typeof levelReasonRaw === "string" ? levelReasonRaw.trim() : ""
 
   if (!summary && !nextFocus && corrections.length === 0 && rewrites.length === 0) {
     return null
   }
-  return { summary, corrections, rewrites, nextFocus }
+  return { level, levelReason, summary, corrections, rewrites, nextFocus }
 }
