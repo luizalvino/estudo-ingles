@@ -18,6 +18,7 @@ import {
   type ExerciseResult,
 } from "@/lib/progress"
 import { useCountdown } from "@/lib/useCountdown"
+import { cn } from "@/lib/utils"
 
 const DEFAULT_TYPED_LIMIT_SEC = 20
 const DEFAULT_QUIZ_LIMIT_SEC = 15
@@ -263,7 +264,13 @@ function QuizItem({
               className="flex items-center space-x-2 rounded-md border p-3"
             >
               <RadioGroupItem value={String(index)} id={`${baseId}-${index}`} />
-              <label htmlFor={`${baseId}-${index}`} className="flex-1 text-sm">
+              <label
+                htmlFor={`${baseId}-${index}`}
+                className={cn(
+                  "flex-1 text-sm",
+                  locked ? "cursor-not-allowed" : "cursor-pointer",
+                )}
+              >
                 {option}
               </label>
             </div>
