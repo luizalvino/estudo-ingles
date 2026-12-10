@@ -58,6 +58,11 @@ export function Lesson({ id }: { id: string }) {
   const coachAvailable = Boolean(
     coach?.ok && coach?.lessons.includes(id) && hasSpeaking,
   )
+  const exerciseCount =
+    content?.sections.reduce(
+      (total, section) => total + (section.exercises?.length ?? 0),
+      0,
+    ) ?? 0
 
   const toggleCompleted = () => {
     const next = !completed
@@ -66,39 +71,54 @@ export function Lesson({ id }: { id: string }) {
   }
 
   return (
-    <article className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold">{lesson.title}</h1>
-          <p className="text-sm text-muted-foreground">{lesson.description}</p>
-        </div>
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          <Button
-            type="button"
-            size="sm"
-            variant={completed ? "secondary" : "outline"}
-            aria-pressed={completed}
-            onClick={toggleCompleted}
-          >
-            {completed ? "Concluída ✓" : "Marcar como concluída"}
-          </Button>
-          {hasDrill && !drill && !coachOpen && (
-            <Button type="button" size="sm" onClick={() => setDrill(true)}>
-              Iniciar treino rápido
-            </Button>
-          )}
-          {coachAvailable && !drill && !coachOpen && (
+    <article className="flex flex-col gap-8">
+      <header className="flex flex-col gap-4 border-b pb-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-primary">
+              Aula
+            </p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight">
+              {lesson.title}
+            </h1>
+            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+              {lesson.description}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <Button
               type="button"
               size="sm"
-              variant="outline"
-              onClick={() => setCoachOpen(true)}
+              variant={completed ? "secondary" : "outline"}
+              aria-pressed={completed}
+              onClick={toggleCompleted}
             >
-              Coach de fala
+              {completed ? "Concluída ✓" : "Marcar como concluída"}
             </Button>
-          )}
+            {hasDrill && !drill && !coachOpen && (
+              <Button type="button" size="sm" onClick={() => setDrill(true)}>
+                Iniciar treino rápido
+              </Button>
+            )}
+            {coachAvailable && !drill && !coachOpen && (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => setCoachOpen(true)}
+              >
+                Coach de fala
+              </Button>
+            )}
+          </div>
         </div>
-      </div>
+        {content && (
+          <p className="text-xs text-muted-foreground">
+            {content.sections.length} seções
+            {exerciseCount > 0 ? ` · ${exerciseCount} exercícios` : ""}
+          </p>
+        )}
+      </header>
       {content ? (
         drill && hasDrill ? (
           <DrillSession
@@ -120,7 +140,7 @@ export function Lesson({ id }: { id: string }) {
       ) : (
         <p className="text-sm text-muted-foreground">Conteúdo em breve.</p>
       )}
-      <nav className="flex items-center justify-between border-t pt-4">
+      <nav className="flex items-center justify-between border-t pt-6">
         <div>
           {prev ? (
             <Button asChild variant="outline">

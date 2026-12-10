@@ -78,7 +78,7 @@ export function CoachPanel({
   }
 
   return (
-    <Card>
+    <Card className="shadow-none">
       <CardContent className="flex flex-col gap-4 pt-6">
         <div className="flex items-start justify-between gap-3">
           <div>

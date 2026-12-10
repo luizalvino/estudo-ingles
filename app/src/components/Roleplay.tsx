@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 
+import { SpotlightCard } from "@/components/effects/SpotlightCard"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -14,6 +15,8 @@ import {
   type RoleplayScenario,
 } from "@/lib/roleplay"
 import { routeHref } from "@/lib/router"
+import { cn } from "@/lib/utils"
+import { getScenarioVisual } from "@/roleplay-ui"
 
 export function Roleplay() {
   const [scenarios, setScenarios] = useState<RoleplayScenario[] | null>(null)
@@ -39,13 +42,24 @@ export function Roleplay() {
   }, [])
 
   return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <h1 className="text-2xl font-bold">Role-play</h1>
-        <p className="text-sm text-muted-foreground">
-          Converse por 6 turnos com um personagem. As correções aparecem só no
-          debrief final, e nada é salvo.
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-2">
+        <p className="text-xs font-medium uppercase tracking-wide text-primary">
+          Prática de fala
         </p>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight">Role-play</h1>
+            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+              Converse por 6 turnos com um personagem. As correções aparecem
+              só no debrief final, e nada é salvo.
+            </p>
+          </div>
+          <span className="rounded-md border px-3 py-1 text-xs text-muted-foreground">
+            {scenarios ? `${scenarios.length} cenários · ` : ""}6 turnos ·
+            debrief
+          </span>
+        </div>
       </div>
 
       {loading && (
@@ -53,7 +67,7 @@ export function Roleplay() {
       )}
 
       {error && (
-        <Card>
+        <Card className="shadow-none">
           <CardContent className="flex flex-col gap-3 pt-6">
             <p role="alert" className="text-sm">
               {error}
@@ -70,30 +84,57 @@ export function Roleplay() {
         </Card>
       )}
 
-      {scenarios?.map((scenario) => (
-        <Card key={scenario.id}>
-          <CardHeader>
-            <CardTitle>{scenario.title}</CardTitle>
-            <CardDescription>{scenario.description}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3">
-            <p className="text-sm">
-              <span className="font-medium">Objetivo: </span>
-              {scenario.goal}
-            </p>
-            <div>
-              <Button asChild>
-                <a
-                  href={routeHref({ name: "roleplay-session", id: scenario.id })}
-                  onClick={() => markRoleplayStart(scenario.id)}
-                >
-                  Começar
-                </a>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      ))}
+      <div className="grid gap-4 sm:grid-cols-2">
+        {scenarios?.map((scenario) => {
+          const visual = getScenarioVisual(scenario.id)
+          const Icon = visual.icon
+          return (
+            <SpotlightCard
+              key={scenario.id}
+              color={visual.spotlight}
+              className="rounded-xl border bg-card"
+            >
+              <Card className="flex h-full flex-col border-0 bg-transparent shadow-none">
+                <CardHeader className="gap-3 p-4 pb-2">
+                  <div className="flex items-start gap-3">
+                    <span
+                      className={cn(
+                        "flex size-10 shrink-0 items-center justify-center rounded-xl",
+                        visual.iconBox,
+                      )}
+                    >
+                      <Icon className="size-5" />
+                    </span>
+                    <div>
+                      <CardTitle className="text-base">
+                        {scenario.title}
+                      </CardTitle>
+                      <CardDescription>{scenario.description}</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="mt-auto flex flex-col gap-3 p-4 pt-2">
+                  <p className="text-sm">
+                    <span className="font-medium">Objetivo: </span>
+                    {scenario.goal}
+                  </p>
+                  <Button asChild className="w-full">
+                    <a
+                      href={routeHref({
+                        name: "roleplay-session",
+                        id: scenario.id,
+                      })}
+                      onClick={() => markRoleplayStart(scenario.id)}
+                    >
+                      Começar
+                    </a>
+                  </Button>
+                </CardContent>
+              </Card>
+            </SpotlightCard>
+          )
+        })}
+      </div>
     </div>
   )
 }

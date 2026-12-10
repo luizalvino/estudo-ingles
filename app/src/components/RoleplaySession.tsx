@@ -23,6 +23,8 @@ import {
 } from "@/lib/roleplay"
 import { routeHref } from "@/lib/router"
 import { appendDictationText, useDictation } from "@/lib/useDictation"
+import { cn } from "@/lib/utils"
+import { getScenarioVisual } from "@/roleplay-ui"
 
 const TEXTAREA_CLASS =
   "min-h-24 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
@@ -209,7 +211,7 @@ export function RoleplaySession({ id }: { id: string }) {
 
   if (loadError || !scenario) {
     return (
-      <Card>
+      <Card className="shadow-none">
         <CardContent className="flex flex-col gap-3 pt-6">
           <p role="alert" className="text-sm">
             {loadError ?? "Cenário não encontrado."}
@@ -227,34 +229,67 @@ export function RoleplaySession({ id }: { id: string }) {
     )
   }
 
+  const visual = getScenarioVisual(scenario.id)
+  const Icon = visual.icon
+
   return (
-    <div className="flex flex-col gap-4">
-      <Card>
-        <CardHeader>
+    <div className="flex flex-col gap-6">
+      <Card className="shadow-none">
+        <CardHeader className="p-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <CardTitle>{scenario.title}</CardTitle>
-              <CardDescription>{scenario.description}</CardDescription>
+            <div className="flex items-start gap-3">
+              <span
+                className={cn(
+                  "flex size-10 shrink-0 items-center justify-center rounded-xl",
+                  visual.iconBox,
+                )}
+              >
+                <Icon className="size-5" />
+              </span>
+              <div>
+                <CardTitle>{scenario.title}</CardTitle>
+                <CardDescription>{scenario.description}</CardDescription>
+              </div>
             </div>
             <span className="rounded-md border px-3 py-1 text-xs font-medium">
               Turno {studentCount} de {MAX_TURNS}
             </span>
           </div>
         </CardHeader>
-        <CardContent className="flex flex-col gap-2 text-sm">
-          <p>
-            <span className="font-medium">Personagem: </span>
-            {scenario.persona}
-          </p>
-          <p>
-            <span className="font-medium">Objetivo: </span>
-            {scenario.goal}
-          </p>
+        <CardContent className="flex flex-col gap-4 p-4 pt-0 text-sm">
+          <div
+            className="flex gap-1"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={MAX_TURNS}
+            aria-valuenow={studentCount}
+            aria-label="Turnos concluídos"
+          >
+            {Array.from({ length: MAX_TURNS }).map((_, index) => (
+              <span
+                key={index}
+                className={cn(
+                  "h-1.5 flex-1 rounded-full",
+                  index < studentCount ? visual.line : "bg-border",
+                )}
+              />
+            ))}
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <p>
+              <span className="font-medium">Personagem: </span>
+              {scenario.persona}
+            </p>
+            <p>
+              <span className="font-medium">Objetivo: </span>
+              {scenario.goal}
+            </p>
+          </div>
         </CardContent>
       </Card>
 
       {sessionFocus && (
-        <Card className="border-amber-500/40 bg-amber-500/10">
+        <Card className="border-amber-500/40 bg-amber-500/10 shadow-none">
           <CardContent className="flex flex-col gap-1 p-3 text-sm">
             <p>
               <span className="font-medium">Foco desta sessão: </span>
@@ -270,7 +305,7 @@ export function RoleplaySession({ id }: { id: string }) {
 
       <div
         aria-live="polite"
-        className="flex flex-col gap-3 rounded-lg border p-4"
+        className="flex flex-col gap-3 rounded-xl border bg-card p-4 shadow-none"
       >
         {transcript.map((turn, index) => (
           <div
@@ -314,7 +349,7 @@ export function RoleplaySession({ id }: { id: string }) {
       )}
 
       {!ended && (
-        <Card>
+        <Card className="shadow-none">
           <CardContent className="flex flex-col gap-3 pt-6">
             <div className="flex flex-col gap-1 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -387,7 +422,7 @@ export function RoleplaySession({ id }: { id: string }) {
       )}
 
       {debriefError && (
-        <Card>
+        <Card className="shadow-none">
           <CardContent className="flex flex-col gap-3 pt-6">
             <p role="alert" className="text-sm">
               {debriefError}

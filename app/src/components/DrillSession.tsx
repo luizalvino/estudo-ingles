@@ -24,7 +24,7 @@ function Summary({
   onExit: () => void
 }) {
   return (
-    <Card>
+    <Card className="shadow-none">
       <CardContent className="flex flex-col gap-3 pt-6">
         <h2 className="text-lg font-semibold">Sessão concluída</h2>
         <p className="text-sm">

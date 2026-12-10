@@ -19,7 +19,7 @@ export function RoleplayDebriefPanel({
   focusSaved?: boolean
 }) {
   return (
-    <Card>
+    <Card className="shadow-none">
       <CardHeader>
         <CardTitle>Debrief da sessão</CardTitle>
         <CardDescription>

@@ -47,7 +47,7 @@ function RevealItem({
   )
 
   return (
-    <Card>
+    <Card className="shadow-none">
       <CardContent className="flex flex-col gap-2 pt-6">
         <p className="text-sm font-medium">{exercise.prompt}</p>
         {open ? (
@@ -132,7 +132,7 @@ function TypedExerciseItem({
   }
 
   return (
-    <Card>
+    <Card className="shadow-none">
       <CardContent className="flex flex-col gap-2 pt-6">
         <div className="flex items-center justify-between gap-2">
           <p className="text-sm font-medium">{exercise.prompt}</p>
@@ -245,7 +245,7 @@ function QuizItem({
   }
 
   return (
-    <Card>
+    <Card className="shadow-none">
       <CardContent className="flex flex-col gap-2 pt-6">
         <div className="flex items-center justify-between gap-2">
           <p className="text-sm font-medium">{exercise.prompt}</p>
@@ -401,8 +401,8 @@ export function LessonContentView({
         )}
       </div>
       {content.sections.map((section) => (
-        <section key={section.id} className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold">{section.title}</h2>
+        <section key={section.id} className="flex flex-col gap-4">
+          <h2 className="border-b pb-2 text-xl font-semibold">{section.title}</h2>
           {section.body.map((paragraph, index) => (
             <p key={index} className="text-sm leading-relaxed">
               {paragraph}
@@ -427,7 +427,7 @@ export function LessonContentView({
             </ul>
           )}
           {section.exercises && (
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-3">
               {section.exercises.map((exercise, index) => {
                 const key = exerciseKey(section.id, exercise.prompt)
                 return (
