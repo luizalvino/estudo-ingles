@@ -24,36 +24,39 @@ export const TRACK_ACCENTS: Record<
   }
 > = {
   sky: {
-    text: "text-sky-600 dark:text-sky-400",
-    iconBox: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
-    line: "bg-sky-500",
+    text: "text-[#005c55] dark:text-sky-400",
+    iconBox:
+      "bg-[#005c55]/10 text-[#005c55] dark:bg-sky-500/10 dark:text-sky-400",
+    line: "bg-[#005c55] dark:bg-sky-500",
     nodeCompleted:
-      "border-sky-500 bg-sky-500 text-white ring-4 ring-background",
+      "border-[#005c55] bg-[#005c55] text-white ring-4 ring-background dark:border-sky-500 dark:bg-sky-500",
     nodeCurrent:
-      "border-sky-500 bg-background text-sky-600 ring-4 ring-background shadow-[0_0_24px_rgba(14,165,233,0.12)] dark:text-sky-400",
-    border: "border-sky-500/40",
-    glow: "shadow-[0_0_24px_rgba(14,165,233,0.12)]",
+      "border-[#005c55] bg-background text-[#005c55] ring-4 ring-background shadow-[0_0_24px_rgba(0,92,85,0.12)] dark:border-sky-500 dark:bg-background dark:text-sky-400 dark:shadow-[0_0_24px_rgba(14,165,233,0.12)]",
+    border: "border-[#005c55]/40 dark:border-sky-500/40",
+    glow: "shadow-[0_0_24px_rgba(0,92,85,0.12)] dark:shadow-[0_0_24px_rgba(14,165,233,0.12)]",
   },
   amber: {
-    text: "text-amber-600 dark:text-amber-400",
-    iconBox: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-    line: "bg-amber-500",
+    text: "text-[#904d00] dark:text-amber-400",
+    iconBox:
+      "bg-[#ffe0c2]/60 text-[#904d00] dark:bg-amber-500/10 dark:text-amber-400",
+    line: "bg-[#904d00] dark:bg-amber-500",
     nodeCompleted:
-      "border-amber-500 bg-amber-500 text-white ring-4 ring-background",
+      "border-[#904d00] bg-[#904d00] text-white ring-4 ring-background dark:border-amber-500 dark:bg-amber-500",
     nodeCurrent:
-      "border-amber-500 bg-background text-amber-600 ring-4 ring-background shadow-[0_0_24px_rgba(245,158,11,0.12)] dark:text-amber-400",
-    border: "border-amber-500/40",
-    glow: "shadow-[0_0_24px_rgba(245,158,11,0.12)]",
+      "border-[#904d00] bg-background text-[#904d00] ring-4 ring-background shadow-[0_0_24px_rgba(144,77,0,0.12)] dark:border-amber-500 dark:bg-background dark:text-amber-400 dark:shadow-[0_0_24px_rgba(245,158,11,0.12)]",
+    border: "border-[#904d00]/40 dark:border-amber-500/40",
+    glow: "shadow-[0_0_24px_rgba(144,77,0,0.12)] dark:shadow-[0_0_24px_rgba(245,158,11,0.12)]",
   },
   emerald: {
-    text: "text-emerald-600 dark:text-emerald-400",
-    iconBox: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-    line: "bg-emerald-500",
+    text: "text-[#7510c5] dark:text-emerald-400",
+    iconBox:
+      "bg-[#f2e2ff] text-[#7510c5] dark:bg-emerald-500/10 dark:text-emerald-400",
+    line: "bg-[#7510c5] dark:bg-emerald-500",
     nodeCompleted:
-      "border-emerald-500 bg-emerald-500 text-white ring-4 ring-background",
+      "border-[#7510c5] bg-[#7510c5] text-white ring-4 ring-background dark:border-emerald-500 dark:bg-emerald-500",
     nodeCurrent:
-      "border-emerald-500 bg-background text-emerald-600 ring-4 ring-background shadow-[0_0_24px_rgba(16,185,129,0.12)] dark:text-emerald-400",
-    border: "border-emerald-500/40",
-    glow: "shadow-[0_0_24px_rgba(16,185,129,0.12)]",
+      "border-[#7510c5] bg-background text-[#7510c5] ring-4 ring-background shadow-[0_0_24px_rgba(117,16,197,0.12)] dark:border-emerald-500 dark:bg-background dark:text-emerald-400 dark:shadow-[0_0_24px_rgba(16,185,129,0.12)]",
+    border: "border-[#7510c5]/40 dark:border-emerald-500/40",
+    glow: "shadow-[0_0_24px_rgba(117,16,197,0.12)] dark:shadow-[0_0_24px_rgba(16,185,129,0.12)]",
   },
 }

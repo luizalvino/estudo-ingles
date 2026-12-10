@@ -116,7 +116,7 @@ export function Catalog() {
 
         <div className="flex flex-col gap-4">
           {continueLesson && continueId && (
-            <div className="rounded-xl border border-primary/30 shadow-[0_0_24px_rgba(6,182,212,0.12)] transition-shadow hover:shadow-[0_0_28px_rgba(6,182,212,0.18)]">
+            <div className="rounded-xl border border-primary/30 shadow-[0_0_24px_rgba(0,92,85,0.12)] transition-shadow hover:shadow-[0_0_28px_rgba(0,92,85,0.18)] dark:shadow-[0_0_24px_rgba(6,182,212,0.12)] dark:hover:shadow-[0_0_28px_rgba(6,182,212,0.18)]">
               <Card className="rounded-xl border-0 bg-primary/5 shadow-none">
                 <CardContent className="flex flex-col gap-4 p-4 md:flex-row md:items-center md:justify-between">
                   <div>

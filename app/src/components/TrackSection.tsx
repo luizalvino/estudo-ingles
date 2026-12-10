@@ -78,7 +78,7 @@ function RoleplayCard({ accent }: { accent: StudyTrack["accent"] }) {
 
   return (
     <div className={cn("h-full rounded-xl border", palette.border, palette.glow)}>
-      <Card className="h-full rounded-xl border-0 bg-emerald-500/5 shadow-none">
+      <Card className="h-full rounded-xl border-0 bg-[#f2e2ff]/40 shadow-none dark:bg-emerald-500/5">
         <CardContent className="flex h-full flex-col justify-between gap-3 p-4">
           <div>
             <div className="flex items-center gap-2">
@@ -105,7 +105,11 @@ function RoleplayCard({ accent }: { accent: StudyTrack["accent"] }) {
             </p>
           </div>
           <div>
-            <Button asChild size="sm">
+            <Button
+              asChild
+              size="sm"
+              className="bg-[#7510c5] text-white hover:bg-[#8f39df] dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90"
+            >
               <a href={routeHref({ name: "roleplay" })}>Abrir role-play</a>
             </Button>
           </div>

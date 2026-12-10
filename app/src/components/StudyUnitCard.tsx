@@ -26,9 +26,9 @@ const STATUS_LABEL: Record<UnitStatus, string> = {
 const STATUS_CLASS: Record<UnitStatus, string> = {
   "not-started": "border-muted-foreground/30 text-muted-foreground",
   "in-progress":
-    "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+    "border-[#904d00]/30 bg-[#ffe0c2]/60 text-[#904d00] dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-300",
   completed:
-    "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    "border-[#005c55]/30 bg-[#ccfaf4]/70 text-[#005c55] dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-300",
 }
 
 export function StudyUnitCard({

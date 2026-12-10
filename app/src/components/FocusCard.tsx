@@ -27,10 +27,10 @@ export function FocusCard({
   const date = formatFocusDate(focus.at)
 
   return (
-    <Card className="border-amber-500/40 bg-amber-500/10">
+    <Card className="border-[#904d00]/30 bg-[#ffe0c2]/40 dark:border-amber-500/40 dark:bg-amber-500/10">
       <CardContent className="flex flex-col gap-3 p-4">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-amber-700 dark:text-amber-300">
+          <p className="text-xs font-medium uppercase tracking-wide text-[#904d00] dark:text-amber-300">
             Foco atual
           </p>
           <p className="text-sm">{focus.text}</p>
