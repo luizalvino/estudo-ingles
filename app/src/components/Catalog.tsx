@@ -66,82 +66,95 @@ export function Catalog() {
   const latestDrill = getLatestDrill(state)
 
   return (
-    <div className="flex flex-col gap-8">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">
-          Seu caminho para o{" "}
-          <AnimatedGradientText>C1</AnimatedGradientText>
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Trilhas curtas de teoria, prática e fala. O progresso fica só neste
-          navegador.
-        </p>
-      </div>
-
-      {continueLesson && continueId && (
-        <ShineBorder className="rounded-xl" color="var(--primary)">
-          <Card className="rounded-xl border-0 bg-primary/5 shadow-none">
-            <CardContent className="flex flex-col gap-4 p-4 md:flex-row md:items-center md:justify-between">
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-primary">
-                  {lastLesson ? "Continuar de onde parei" : "Comece por aqui"}
-                </p>
-                <h2 className="text-lg font-semibold">{continueLesson.title}</h2>
-                <p className="text-sm text-muted-foreground">
-                  {continueLesson.description}
-                </p>
-              </div>
-              <ShimmerLink
-                href={routeHref({ name: "lesson", id: continueId })}
-              >
-                {lastLesson ? "Continuar" : "Começar"}
-              </ShimmerLink>
-            </CardContent>
-          </Card>
-        </ShineBorder>
-      )}
-
-      {currentFocus && (
-        <FocusCard
-          focus={currentFocus}
-          roleplayAvailable={roleplayAvailable}
-          onClear={() => {
-            focus.clear()
-            setCurrentFocus(null)
-          }}
-        />
-      )}
-
-      <Card>
-        <CardContent className="flex flex-col gap-2 p-4">
-          <div className="flex items-center justify-between gap-2 text-sm">
-            <p>
-              <NumberTicker
-                value={completedLessons}
-                className="font-semibold"
-              />{" "}
-              de {totalLessons} aulas concluídas
+    <div className="flex flex-col gap-8 lg:gap-10">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start">
+        <div className="flex flex-col gap-6">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-primary">
+              Plano de estudo
             </p>
-            <p className="text-muted-foreground">
-              <NumberTicker value={percent} />%
+            <h1 className="mt-2 text-3xl font-bold tracking-tight">
+              Seu caminho para o{" "}
+              <AnimatedGradientText>C1</AnimatedGradientText>
+            </h1>
+            <p className="mt-2 max-w-md text-sm text-muted-foreground">
+              Trilhas curtas de teoria, prática e fala. O progresso fica só
+              neste navegador.
             </p>
           </div>
-          <AnimatedProgress
-            value={completedLessons}
-            max={totalLessons}
-            label="Aulas concluídas"
-          />
-          {latestDrill && (
-            <p className="text-xs text-muted-foreground">
-              Último treino: {latestDrill.drill.correct}/
-              {latestDrill.drill.total} em{" "}
-              {getLesson(latestDrill.id)?.title ?? latestDrill.id}
-            </p>
-          )}
-        </CardContent>
-      </Card>
 
-      <div className="flex flex-col gap-8">
+          <Card>
+            <CardContent className="flex flex-col gap-2 p-4">
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <p>
+                  <NumberTicker
+                    value={completedLessons}
+                    className="font-semibold"
+                  />{" "}
+                  de {totalLessons} aulas concluídas
+                </p>
+                <p className="text-muted-foreground">
+                  <NumberTicker value={percent} />%
+                </p>
+              </div>
+              <AnimatedProgress
+                value={completedLessons}
+                max={totalLessons}
+                label="Aulas concluídas"
+              />
+              {latestDrill && (
+                <p className="text-xs text-muted-foreground">
+                  Último treino: {latestDrill.drill.correct}/
+                  {latestDrill.drill.total} em{" "}
+                  {getLesson(latestDrill.id)?.title ?? latestDrill.id}
+                </p>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          {continueLesson && continueId && (
+            <ShineBorder className="rounded-xl" color="var(--primary)">
+              <Card className="rounded-xl border-0 bg-primary/5 shadow-none">
+                <CardContent className="flex flex-col gap-4 p-4 md:flex-row md:items-center md:justify-between">
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-wide text-primary">
+                      {lastLesson
+                        ? "Continuar de onde parei"
+                        : "Comece por aqui"}
+                    </p>
+                    <h2 className="text-lg font-semibold">
+                      {continueLesson.title}
+                    </h2>
+                    <p className="text-sm text-muted-foreground">
+                      {continueLesson.description}
+                    </p>
+                  </div>
+                  <ShimmerLink
+                    href={routeHref({ name: "lesson", id: continueId })}
+                  >
+                    {lastLesson ? "Continuar" : "Começar"}
+                  </ShimmerLink>
+                </CardContent>
+              </Card>
+            </ShineBorder>
+          )}
+
+          {currentFocus && (
+            <FocusCard
+              focus={currentFocus}
+              roleplayAvailable={roleplayAvailable}
+              onClear={() => {
+                focus.clear()
+                setCurrentFocus(null)
+              }}
+            />
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-8 lg:gap-10">
         {studyTracks.map((track, index) => (
           <TrackSection
             key={track.id}
