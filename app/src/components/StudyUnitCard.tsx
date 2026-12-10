@@ -6,9 +6,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { SpotlightCard } from "@/components/effects/SpotlightCard"
 import type { DrillResult, LessonProgress } from "@/lib/progress"
 import { routeHref } from "@/lib/router"
+import { cn } from "@/lib/utils"
 import {
   getUnitStatus,
   type StudyTrack,
@@ -48,9 +48,11 @@ export function StudyUnitCard({
   const palette = TRACK_ACCENTS[accent]
 
   return (
-    <SpotlightCard
-      color={palette.spotlight}
-      className="h-full rounded-lg border bg-card"
+    <div
+      className={cn(
+        "h-full rounded-lg border bg-card transition-colors hover:border-foreground/20",
+        status === "in-progress" && palette.glow,
+      )}
     >
       <Card className="flex h-full flex-col border-0 bg-transparent shadow-none">
         <CardHeader className="gap-2 p-4 pb-2">
@@ -84,6 +86,6 @@ export function StudyUnitCard({
           </div>
         </CardContent>
       </Card>
-    </SpotlightCard>
+    </div>
   )
 }

@@ -40,22 +40,22 @@
   --font-sans: Rajdhani, ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --shadow-color: #007c99;
-  --shadow-opacity: 0.16;
-  --shadow-blur: 16px;
+  --shadow-color: #0f172a;
+  --shadow-opacity: 0.08;
+  --shadow-blur: 24px;
   --shadow-spread: 0px;
   --shadow-offset-x: 0px;
   --shadow-offset-y: 8px;
   --letter-spacing: -0.01em;
   --spacing: 0.25rem;
-  --shadow-2xs: 0px 8px 16px 0px hsl(191.3725 100% 30% / 0.08);
-  --shadow-xs: 0px 8px 16px 0px hsl(191.3725 100% 30% / 0.08);
-  --shadow-sm: 0px 8px 16px 0px hsl(191.3725 100% 30% / 0.16), 0px 1px 2px -1px hsl(191.3725 100% 30% / 0.16);
-  --shadow: 0px 8px 16px 0px hsl(191.3725 100% 30% / 0.16), 0px 1px 2px -1px hsl(191.3725 100% 30% / 0.16);
-  --shadow-md: 0px 8px 16px 0px hsl(191.3725 100% 30% / 0.16), 0px 2px 4px -1px hsl(191.3725 100% 30% / 0.16);
-  --shadow-lg: 0px 8px 16px 0px hsl(191.3725 100% 30% / 0.16), 0px 4px 6px -1px hsl(191.3725 100% 30% / 0.16);
-  --shadow-xl: 0px 8px 16px 0px hsl(191.3725 100% 30% / 0.16), 0px 8px 10px -1px hsl(191.3725 100% 30% / 0.16);
-  --shadow-2xl: 0px 8px 16px 0px hsl(191.3725 100% 30% / 0.40);
+  --shadow-2xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.06), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --shadow: 0 1px 2px 0 rgb(15 23 42 / 0.06), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --shadow-md: 0 2px 4px -1px rgb(15 23 42 / 0.08), 0 12px 28px -14px rgb(15 23 42 / 0.16);
+  --shadow-lg: 0 4px 6px -2px rgb(15 23 42 / 0.08), 0 16px 36px -18px rgb(15 23 42 / 0.18);
+  --shadow-xl: 0 8px 10px -4px rgb(15 23 42 / 0.08), 0 24px 48px -20px rgb(15 23 42 / 0.20);
+  --shadow-2xl: 0 24px 64px -24px rgb(15 23 42 / 0.28);
   --tracking-normal: 0em;
 }
 
@@ -125,45 +125,6 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --animate-shine-border: shine-border 6s linear infinite;
-  --animate-shimmer: shimmer 2.5s linear infinite;
-  --animate-gradient-text: gradient-text 6s ease infinite;
-}
-
-@keyframes shine-border {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes gradient-text {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-shine-border,
-  .animate-shimmer,
-  .animate-gradient-text {
-    animation: none !important;
-  }
 }
 
 @layer base {
@@ -218,20 +179,20 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --shadow-color: #00d4ff;
-  --shadow-opacity: 0.28;
-  --shadow-blur: 18px;
+  --shadow-color: #000000;
+  --shadow-opacity: 0.4;
+  --shadow-blur: 24px;
   --shadow-spread: 0px;
   --shadow-offset-x: 0px;
   --shadow-offset-y: 8px;
   --letter-spacing: 0em;
   --spacing: 0.25rem;
-  --shadow-2xs: 0px 8px 18px 0px hsl(190.1176 100% 50% / 0.14);
-  --shadow-xs: 0px 8px 18px 0px hsl(190.1176 100% 50% / 0.14);
-  --shadow-sm: 0px 8px 18px 0px hsl(190.1176 100% 50% / 0.28), 0px 1px 2px -1px hsl(190.1176 100% 50% / 0.28);
-  --shadow: 0px 8px 18px 0px hsl(190.1176 100% 50% / 0.28), 0px 1px 2px -1px hsl(190.1176 100% 50% / 0.28);
-  --shadow-md: 0px 8px 18px 0px hsl(190.1176 100% 50% / 0.28), 0px 2px 4px -1px hsl(190.1176 100% 50% / 0.28);
-  --shadow-lg: 0px 8px 18px 0px hsl(190.1176 100% 50% / 0.28), 0px 4px 6px -1px hsl(190.1176 100% 50% / 0.28);
-  --shadow-xl: 0px 8px 18px 0px hsl(190.1176 100% 50% / 0.28), 0px 8px 10px -1px hsl(190.1176 100% 50% / 0.28);
-  --shadow-2xl: 0px 8px 18px 0px hsl(190.1176 100% 50% / 0.70);
+  --shadow-2xs: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.40);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.40), 0 8px 24px -12px rgb(0 0 0 / 0.50);
+  --shadow: 0 1px 2px 0 rgb(0 0 0 / 0.40), 0 8px 24px -12px rgb(0 0 0 / 0.50);
+  --shadow-md: 0 2px 4px -1px rgb(0 0 0 / 0.45), 0 12px 28px -14px rgb(0 0 0 / 0.55);
+  --shadow-lg: 0 4px 6px -2px rgb(0 0 0 / 0.45), 0 16px 36px -18px rgb(0 0 0 / 0.60);
+  --shadow-xl: 0 8px 10px -4px rgb(0 0 0 / 0.45), 0 24px 48px -20px rgb(0 0 0 / 0.65);
+  --shadow-2xl: 0 24px 64px -24px rgb(0 0 0 / 0.70);
 }

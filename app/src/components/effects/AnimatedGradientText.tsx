@@ -12,7 +12,7 @@ export function AnimatedGradientText({
   return (
     <span
       className={cn(
-        "animate-gradient-text bg-[linear-gradient(90deg,var(--primary),var(--accent),var(--secondary),var(--primary))] bg-[length:200%_auto] bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(34,211,238,0.25)]",
+        "bg-[linear-gradient(90deg,var(--primary),var(--secondary))] bg-clip-text text-transparent",
         className,
       )}
     >

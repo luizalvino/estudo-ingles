@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react"
 
+import { ArrowRight } from "lucide-react"
+
 import { AnimatedGradientText } from "@/components/effects/AnimatedGradientText"
 import { AnimatedProgress } from "@/components/effects/AnimatedProgress"
 import { NumberTicker } from "@/components/effects/NumberTicker"
-import { ShineBorder } from "@/components/effects/ShineBorder"
-import { ShimmerLink } from "@/components/effects/ShimmerLink"
 import { FocusCard } from "@/components/FocusCard"
 import { TrackSection } from "@/components/TrackSection"
+import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { checkCoach } from "@/lib/coach"
 import { focus, type StudyFocus } from "@/lib/focus"
@@ -115,7 +116,7 @@ export function Catalog() {
 
         <div className="flex flex-col gap-4">
           {continueLesson && continueId && (
-            <ShineBorder className="rounded-xl" color="var(--primary)">
+            <div className="rounded-xl border border-primary/30 shadow-[0_0_24px_rgba(6,182,212,0.12)] transition-shadow hover:shadow-[0_0_28px_rgba(6,182,212,0.18)]">
               <Card className="rounded-xl border-0 bg-primary/5 shadow-none">
                 <CardContent className="flex flex-col gap-4 p-4 md:flex-row md:items-center md:justify-between">
                   <div>
@@ -131,14 +132,15 @@ export function Catalog() {
                       {continueLesson.description}
                     </p>
                   </div>
-                  <ShimmerLink
-                    href={routeHref({ name: "lesson", id: continueId })}
-                  >
-                    {lastLesson ? "Continuar" : "Começar"}
-                  </ShimmerLink>
+                  <Button asChild className="shrink-0">
+                    <a href={routeHref({ name: "lesson", id: continueId })}>
+                      {lastLesson ? "Continuar" : "Começar"}
+                      <ArrowRight className="size-4" />
+                    </a>
+                  </Button>
                 </CardContent>
               </Card>
-            </ShineBorder>
+            </div>
           )}
 
           {currentFocus && (

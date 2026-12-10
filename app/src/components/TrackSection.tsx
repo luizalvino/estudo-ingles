@@ -2,7 +2,6 @@ import { Check, Mic } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
 import type { ReactNode } from "react"
 
-import { ShineBorder } from "@/components/effects/ShineBorder"
 import { StudyUnitCard } from "@/components/StudyUnitCard"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -78,7 +77,7 @@ function RoleplayCard({ accent }: { accent: StudyTrack["accent"] }) {
   const palette = TRACK_ACCENTS[accent]
 
   return (
-    <ShineBorder color={palette.shine} className="h-full rounded-xl">
+    <div className={cn("h-full rounded-xl border", palette.border, palette.glow)}>
       <Card className="h-full rounded-xl border-0 bg-emerald-500/5 shadow-none">
         <CardContent className="flex h-full flex-col justify-between gap-3 p-4">
           <div>
@@ -112,7 +111,7 @@ function RoleplayCard({ accent }: { accent: StudyTrack["accent"] }) {
           </div>
         </CardContent>
       </Card>
-    </ShineBorder>
+    </div>
   )
 }
 

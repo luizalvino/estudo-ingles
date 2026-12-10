@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react"
 
-import { SpotlightCard } from "@/components/effects/SpotlightCard"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -89,10 +88,9 @@ export function Roleplay() {
           const visual = getScenarioVisual(scenario.id)
           const Icon = visual.icon
           return (
-            <SpotlightCard
+            <div
               key={scenario.id}
-              color={visual.spotlight}
-              className="rounded-xl border bg-card"
+              className="rounded-xl border bg-card transition-colors hover:border-foreground/20"
             >
               <Card className="flex h-full flex-col border-0 bg-transparent shadow-none">
                 <CardHeader className="gap-3 p-4 pb-2">
@@ -131,7 +129,7 @@ export function Roleplay() {
                   </Button>
                 </CardContent>
               </Card>
-            </SpotlightCard>
+            </div>
           )
         })}
       </div>
