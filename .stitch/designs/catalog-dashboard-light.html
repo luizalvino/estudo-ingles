@@ -1,0 +1,461 @@
+<!DOCTYPE html><html class="light" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lexicon — Dashboard Compacto (Light)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Rajdhani:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#ffffff",
+            "surface-container-high": "#e3e9e6",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#8f39df",
+            "on-tertiary": "#ffffff",
+            "on-background": "#0f1c1a",
+            "on-secondary-fixed-variant": "#663500",
+            "tertiary": "#7510c5",
+            "on-tertiary-fixed": "#ffffff",
+            "secondary-container": "#fe932c",
+            "outline": "#6e7977",
+            "outline-variant": "#bdc9c6",
+            "on-primary-container": "#a3faef",
+            "primary": "#005c55",
+            "on-surface-variant": "#3e4947",
+            "secondary-fixed-dim": "#fe932c",
+            "surface-tint": "#005c55",
+            "on-primary-fixed-variant": "#005c55",
+            "on-error-container": "#93000a",
+            "secondary": "#904d00",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#80d5cb",
+            "surface": "#f5f7f6",
+            "on-tertiary-fixed-variant": "#7510c5",
+            "on-secondary-fixed": "#2e1500",
+            "background": "#f5f7f6",
+            "surface-container": "#edf1ef",
+            "on-secondary-container": "#663500",
+            "on-primary-fixed": "#ffffff",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#80d5cb",
+            "surface-dim": "#d5dedb",
+            "primary-container": "#0f766e",
+            "on-primary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-surface": "#0f1c1a",
+            "surface-variant": "#d9e5e2",
+            "error-container": "#ffdad6",
+            "tertiary-fixed": "#f2e2ff",
+            "primary-fixed": "#ccfaf4",
+            "inverse-surface": "#21312e",
+            "surface-container-highest": "#d6dfdb",
+            "on-tertiary-container": "#f5e4ff",
+            "tertiary-fixed-dim": "#d8b4fe",
+            "inverse-on-surface": "#eaf4f1",
+            "secondary-fixed": "#ffe0c2",
+            "surface-bright": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "display": ["Instrument Serif", "serif"],
+            "mono": ["JetBrains Mono", "monospace"],
+            "body-md": ["Rajdhani"],
+            "headline-sm": ["Rajdhani"],
+            "title-md": ["Rajdhani"],
+            "headline-md": ["Rajdhani"],
+            "headline-lg-mobile": ["Rajdhani"],
+            "body-lg": ["Rajdhani"],
+            "label-sm": ["Rajdhani"],
+            "label-lg": ["Rajdhani"],
+            "label-md": ["Rajdhani"],
+            "body-sm": ["Rajdhani"],
+            "headline-lg": ["Rajdhani"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    .glow-cyan {
+      box-shadow: 0 4px 20px rgba(15, 118, 110, 0.10), 0 1px 3px rgba(15, 28, 26, 0.05);
+    }
+    .glow-cyan-hover:hover {
+      box-shadow: 0 6px 24px rgba(15, 118, 110, 0.24);
+    }
+    .glow-emerald {
+      box-shadow: 0 4px 20px rgba(143, 57, 223, 0.10), 0 1px 3px rgba(15, 28, 26, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-fixed min-h-screen">
+<!-- TopNavBar -->
+<header class="w-full bg-surface-bright/90 backdrop-blur-md border-b border-outline-variant/50 sticky top-0 z-30">
+<div class="flex justify-between items-center w-full max-w-[1160px] mx-auto px-space-lg py-3">
+<div class="flex items-center gap-8">
+<a class="text-title-md font-title-md text-on-surface font-bold tracking-tight flex items-center gap-2" href="#">
+<span class="w-2 h-2 rounded-full bg-primary-container inline-block"></span>
+          Lexicon
+        </a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-label-md font-label-md text-primary border-b-2 border-primary pb-1 transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-200 pb-1" href="#tracks">Tracks</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-200 pb-1" href="#">Vocabulary</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-200 pb-1" href="#roleplay">Role-Play</a>
+</nav>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Notificações" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button aria-label="Configurações" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-label-sm font-mono text-primary ml-1" title="Learner profile avatar">
+          B2→C1
+        </div>
+</div>
+</div>
+</header>
+<!-- Main Compact Dashboard Canvas -->
+<main class="w-full max-w-[1160px] mx-auto px-space-lg pt-5 pb-14 space-y-5">
+<!-- 1. Unified Compact Top Bar: Title + Progress Strip -->
+<section class="bg-surface-container-low border border-outline-variant/60 rounded-xl px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+<div>
+<div class="flex items-center gap-2.5 mb-1">
+<span class="font-mono text-label-sm text-primary uppercase tracking-widest">PLANO DE ESTUDO</span>
+<span class="text-outline-variant">·</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Trilhas curtas de teoria, prática e fala. O progresso fica só neste navegador.</span>
+</div>
+<h1 class="font-headline-md md:font-headline-lg-mobile text-headline-md md:text-headline-lg-mobile text-on-surface">
+          Seu caminho para o <span class="font-display italic font-normal bg-gradient-to-r from-primary to-tertiary bg-clip-text text-transparent">C1</span>
+</h1>
+</div>
+<!-- Compact Progress Strip -->
+<div class="lg:min-w-[360px] bg-surface-container border border-outline-variant/50 rounded-lg px-4 py-2.5">
+<div class="flex items-center justify-between gap-3 mb-1.5">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-md text-label-md text-on-surface font-semibold">4 de 12 aulas concluídas</span>
+<span class="text-outline-variant">·</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Último treino: 12/16 em Unreal Time na prática</span>
+</div>
+<span class="font-mono text-label-lg text-primary font-medium shrink-0">33%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-500" style="width: 33%;"></div>
+</div>
+</div>
+</section>
+<!-- 2. Tight 2-Column Hero & Focus Row -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+<!-- Hero Card: Continuar de onde parei -->
+<div class="lg:col-span-7 bg-surface-container-low border border-outline-variant/60 rounded-xl p-4 sm:p-5 flex flex-col justify-between glow-cyan transition-colors duration-200 hover:border-primary/50">
+<div>
+<div class="flex items-center justify-between gap-3 mb-2.5">
+<span class="font-mono text-label-sm text-primary tracking-wider">CONTINUAR DE ONDE PAREI</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-fixed/50 border border-secondary/30 font-label-sm text-label-sm text-secondary">
+              Precisão C1
+            </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1">
+            Unreal Time na prática
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed max-w-xl">
+            Domine wish, if only e it&#39;s time para expressar hipóteses e situações irreais com naturalidade no nível C1.
+          </p>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-3">
+<span class="font-mono text-body-sm text-on-surface-variant">Unidade 4 · ~8 min restantes</span>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-fixed font-label-md text-label-md font-semibold glow-cyan-hover hover:brightness-105 active:scale-[0.98] transition-all duration-200" type="button">
+<span>Continuar</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Focus Card: Foco atual -->
+<div class="lg:col-span-5 bg-surface-container-low border border-outline-variant/60 rounded-xl p-4 sm:p-5 flex flex-col justify-between shadow-sm transition-colors duration-200 hover:border-outline-variant" id="focus-card">
+<div>
+<div class="flex items-center justify-between gap-2 mb-2.5">
+<span class="font-mono text-label-sm text-on-surface-variant tracking-wider">FOCO ATUAL</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-fixed/50 border border-tertiary/30 font-label-sm text-label-sm text-tertiary" id="focus-tag">
+              Entrevista de emprego
+            </span>
+</div>
+<p class="font-display italic text-headline-sm font-normal text-on-surface leading-relaxed" id="focus-text">
+            Feche exemplos com resultado e impacto em uma frase forte.
+          </p>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/40 flex flex-wrap items-center gap-2.5" id="focus-actions">
+<button class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-surface-container border border-outline-variant/70 text-on-surface font-label-md text-label-md hover:border-primary/60 hover:text-primary active:scale-[0.98] transition-all duration-200" type="button">
+            Praticar com foco
+          </button>
+<button class="px-2.5 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md hover:text-on-surface hover:bg-surface-container transition-colors duration-200" onclick="clearFocus()" type="button">
+            Limpar foco
+          </button>
+</div>
+</div>
+</section>
+<!-- 3. Segmented Track Switcher Bar -->
+<section class="pt-1" id="tracks">
+<div class="flex flex-wrap items-center justify-between gap-3 bg-surface-container-low border border-outline-variant/60 rounded-xl p-1.5 shadow-sm">
+<div aria-label="Filtrar trilhas" class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto" role="tablist">
+<button aria-selected="true" class="track-tab flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg font-label-md text-label-md font-semibold bg-surface-container-high text-on-surface border border-outline-variant/70 transition-all duration-150" data-track="all" onclick="switchTrack(&#39;all&#39;)" role="tab" type="button">
+            Todas as trilhas
+          </button>
+<button aria-selected="false" class="track-tab flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-150 border border-transparent" data-track="base" onclick="switchTrack(&#39;base&#39;)" role="tab" type="button">
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+<span>1. Base sólida</span>
+</button>
+<button aria-selected="false" class="track-tab flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-150 border border-transparent" data-track="precisao" onclick="switchTrack(&#39;precisao&#39;)" role="tab" type="button">
+<span class="w-2 h-2 rounded-full bg-secondary-container shrink-0"></span>
+<span>2. Precisão C1</span>
+</button>
+<button aria-selected="false" class="track-tab flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-150 border border-transparent" data-track="conversacao" onclick="switchTrack(&#39;conversacao&#39;)" role="tab" type="button">
+<span class="w-2 h-2 rounded-full bg-tertiary-container shrink-0"></span>
+<span>3. Conversação</span>
+</button>
+</div>
+<span class="hidden md:inline-block font-label-sm text-label-sm text-on-surface-variant px-3">7 unidades disponíveis</span>
+</div>
+</section>
+<!-- 4. Compact Study Tracks -->
+<section class="space-y-6">
+<!-- Track 1: Base sólida (Teal accent) -->
+<div class="track-section space-y-3" data-track-section="base">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<h3 class="font-title-md text-title-md text-on-surface">Base sólida</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 unidades</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Unit 1.1 -->
+<article class="bg-surface-container-low border border-outline-variant/60 rounded-xl p-4 flex flex-col justify-between shadow-sm hover:border-outline-variant transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-primary">01</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-fixed/50 border border-primary/30 font-label-sm text-label-sm text-primary">
+                  Concluída
+                </span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-1">Second Conditional</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hipóteses no presente e futuro com precisão.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center gap-2">
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-surface-container border border-outline-variant/60 text-on-surface-variant font-label-md text-label-md hover:text-on-surface hover:border-outline-variant transition-colors duration-200" type="button">Teoria</button>
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-surface-container border border-outline-variant/60 text-on-surface font-label-md text-label-md hover:border-primary/60 hover:text-primary transition-colors duration-200" type="button">Praticar</button>
+</div>
+</article>
+<!-- Unit 1.2 -->
+<article class="bg-surface-container-low border border-primary-container/60 rounded-xl p-4 flex flex-col justify-between glow-cyan hover:border-primary transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-primary">02</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-fixed/50 border border-primary/30 font-label-sm text-label-sm text-primary">
+                  Em andamento
+                </span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-1">Present Perfect Continuous</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Duração e ações contínuas até o momento.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center gap-2">
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-surface-container border border-outline-variant/60 text-on-surface-variant font-label-md text-label-md hover:text-on-surface hover:border-outline-variant transition-colors duration-200" type="button">Teoria</button>
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-primary-container text-on-primary-fixed font-label-md text-label-md font-semibold hover:brightness-105 transition-all duration-200" type="button">Praticar</button>
+</div>
+</article>
+<!-- Unit 1.3 -->
+<article class="bg-surface-container-low border border-outline-variant/60 rounded-xl p-4 flex flex-col justify-between shadow-sm hover:border-outline-variant transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">03</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant/60 font-label-sm text-label-sm text-on-surface-variant">
+                  Não iniciada
+                </span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-1">Past Time</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sequência de eventos e hábitos no passado.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center gap-2">
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-surface-container border border-outline-variant/60 text-on-surface-variant font-label-md text-label-md hover:text-on-surface hover:border-outline-variant transition-colors duration-200" type="button">Teoria</button>
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-surface-container border border-outline-variant/60 text-on-surface font-label-md text-label-md hover:border-primary/60 hover:text-primary transition-colors duration-200" type="button">Praticar</button>
+</div>
+</article>
+</div>
+</div>
+<!-- Track 2: Precisão C1 (Ochre accent) -->
+<div class="track-section space-y-3" data-track-section="precisao">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+<h3 class="font-title-md text-title-md text-on-surface">Precisão C1</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 unidades</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Unit 2.1 -->
+<article class="bg-surface-container-low border border-secondary-container/80 rounded-xl p-4 flex flex-col justify-between shadow-sm hover:border-secondary transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-secondary">01</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-fixed/50 border border-secondary/30 font-label-sm text-label-sm text-secondary">
+                  Em andamento
+                </span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-1">Unreal Time</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Estruturas com wish, if only e would rather.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center gap-2">
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-surface-container border border-outline-variant/60 text-on-surface-variant font-label-md text-label-md hover:text-on-surface hover:border-outline-variant transition-colors duration-200" type="button">Teoria</button>
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-secondary-container text-on-secondary-fixed font-label-md text-label-md font-semibold hover:brightness-105 transition-all duration-200" type="button">Praticar</button>
+</div>
+</article>
+<!-- Unit 2.2 -->
+<article class="bg-surface-container-low border border-outline-variant/60 rounded-xl p-4 flex flex-col justify-between shadow-sm hover:border-outline-variant transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">02</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant/60 font-label-sm text-label-sm text-on-surface-variant">
+                  Não iniciada
+                </span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-1">Modals</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dedução, obrigação e nuances de probabilidade.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center gap-2">
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-surface-container border border-outline-variant/60 text-on-surface-variant font-label-md text-label-md hover:text-on-surface hover:border-outline-variant transition-colors duration-200" type="button">Teoria</button>
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-surface-container border border-outline-variant/60 text-on-surface font-label-md text-label-md hover:border-secondary/60 hover:text-secondary transition-colors duration-200" type="button">Praticar</button>
+</div>
+</article>
+</div>
+</div>
+<!-- Track 3: Conversação (Plum accent) -->
+<div class="track-section space-y-3" data-track-section="conversacao" id="roleplay">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container"></span>
+<h3 class="font-title-md text-title-md text-on-surface">Conversação</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 módulos</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Unit 3.1 -->
+<article class="bg-surface-container-low border border-outline-variant/60 rounded-xl p-4 flex flex-col justify-between shadow-sm hover:border-outline-variant transition-colors duration-200">
+<div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">01</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant/60 font-label-sm text-label-sm text-on-surface-variant">
+                  Não iniciada
+                </span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-1">Fala funcional</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Conectores, ênfase e respostas estruturadas.</p>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center gap-2">
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-surface-container border border-outline-variant/60 text-on-surface-variant font-label-md text-label-md hover:text-on-surface hover:border-outline-variant transition-colors duration-200" type="button">Teoria</button>
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-surface-container border border-outline-variant/60 text-on-surface font-label-md text-label-md hover:border-tertiary/60 hover:text-tertiary transition-colors duration-200" type="button">Praticar</button>
+</div>
+</article>
+<!-- Unit 3.2: Special Role-play module card -->
+<article class="bg-surface-container-low border border-tertiary-container/60 rounded-xl p-4 flex flex-col justify-between glow-emerald hover:border-tertiary transition-colors duration-200">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed/50 border border-tertiary/30 flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h4 class="font-title-md text-title-md text-on-surface">Role-play</h4>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed/50 border border-tertiary/30 font-label-sm text-label-sm text-tertiary">
+                    Ao vivo
+                  </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">4 cenários · 6 turnos · debrief</p>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-end">
+<button class="w-full py-1.5 px-4 rounded-lg bg-tertiary-container text-on-tertiary-fixed font-label-md text-label-md font-semibold hover:brightness-105 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2" type="button">
+<span>Iniciar Role-play</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</article>
+</div>
+</div>
+</section>
+</main>
+<script>
+    function clearFocus() {
+      const focusText = document.getElementById('focus-text');
+      const focusTag = document.getElementById('focus-tag');
+      const focusActions = document.getElementById('focus-actions');
+      if (focusText && focusTag && focusActions) {
+        focusTag.classList.add('hidden');
+        focusText.textContent = 'Nenhum foco definido no momento. Escolha uma unidade abaixo para praticar.';
+        focusText.classList.remove('text-on-surface');
+        focusText.classList.add('text-on-surface-variant');
+        focusActions.innerHTML = '<span class="font-body-sm text-body-sm text-on-surface-variant">Foco limpo neste navegador.</span>';
+      }
+    }
+
+    function switchTrack(trackKey) {
+      const tabs = document.querySelectorAll('.track-tab');
+      const sections = document.querySelectorAll('.track-section');
+
+      tabs.forEach((tab) => {
+        const isActive = tab.dataset.track === trackKey;
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          tab.classList.add('bg-surface-container-high', 'text-on-surface', 'border-outline-variant/70', 'font-semibold');
+          tab.classList.remove('text-on-surface-variant', 'border-transparent');
+        } else {
+          tab.classList.remove('bg-surface-container-high', 'text-on-surface', 'border-outline-variant/70', 'font-semibold');
+          tab.classList.add('text-on-surface-variant', 'border-transparent');
+        }
+      });
+
+      sections.forEach((section) => {
+        if (trackKey === 'all' || section.dataset.trackSection === trackKey) {
+          section.classList.remove('hidden');
+        } else {
+          section.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</body></html>

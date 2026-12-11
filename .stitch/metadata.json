@@ -92,7 +92,10 @@
   ],
   "notes": [
     "Telas da fase 2 geradas em desktop/light via MCP v2 (conversation_send_message) com o design system Lexicon Light como contexto.",
-    "Tipografia do DS Lexicon Light atualizada para Rajdhani/Instrument Serif/JetBrains Mono em 2026-12-11 e aplicada às 6 telas novas (Inter removido do HTML delas). As telas de catálogo light ainda usam as fontes antigas.",
+    "Screenshots PNG não baixados nesta fase (somente HTML via file_get).",
+    "Variantes mobile/dark das telas novas ainda não geradas.",
+    "Tipografia aplicada a todas as 14 telas do projeto em 2026-12-11 (DS Lexicon Light e DS dark atualizados; Inter zerado nos HTMLs verificado via file_get).",
+    "Fase 3 (react-components adaptada): tokens extraidos para .stitch/style-guide.json; codigo sincronizado em app/src/index.css (fontes canonicas via @theme) e app/src/aplicacao/Shell.tsx (largura 1120px).",
     "Screenshots PNG não baixados nesta fase (somente HTML via file_get).",
     "Variantes mobile/dark das telas novas ainda não geradas."
   ]

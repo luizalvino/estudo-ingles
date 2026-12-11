@@ -78,9 +78,9 @@
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
   --radius: 0.625rem;
   --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
   --tracking-tight: calc(var(--tracking-normal) - 0.025em);
@@ -167,7 +167,7 @@
   --chart-3: oklch(0.8383 0.1335 82.1563);
   --chart-4: oklch(0.7968 0.1636 159.6887);
   --chart-5: oklch(0.6268 0.2097 356.0894);
-  --radius: 0.625rem;
+  --radius: 0.7rem;
   --sidebar: oklch(0.1707 0.0149 253.2479);
   --sidebar-foreground: oklch(0.9463 0.0103 247.9355);
   --sidebar-primary: oklch(0.8043 0.1459 219.5151);
@@ -176,9 +176,6 @@
   --sidebar-accent-foreground: oklch(0.8383 0.1335 82.1563);
   --sidebar-border: oklch(0.3026 0.0244 243.8360);
   --sidebar-ring: oklch(0.8043 0.1459 219.5151);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --shadow-color: #000000;
   --shadow-opacity: 0.4;
   --shadow-blur: 24px;

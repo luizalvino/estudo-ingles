@@ -84,12 +84,10 @@ Tailwind — papéis equivalentes aos hex do Stitch, valores diferentes (**D2**)
 
 > **D1 — tipografia canônica (decidida em 2026-12-10):** Rajdhani +
 > Instrument Serif + JetBrains Mono são as fontes oficiais do sistema.
-> As telas existentes do Stitch foram geradas com Inter + Plus Jakarta Sans
-> e o CSS compilado hoje cai na pilha system do Tailwind (nenhum componente
-> usa `font-sans/serif/mono` e o `@theme inline` sobrescreve as fontes) —
-> alinhar Stitch e código a esta decisão é trabalho das fases 2–3
-> (regenerar/editar telas com as fontes canônicas; corrigir o `@theme` na
-> fase de sync para o código). Inter está banida (ver seção 8).
+> O alinhamento já foi implementado: o DS Lexicon Light e o DS dark foram
+> atualizados, as fontes aplicadas às 14 telas (Inter zerado) e o `@theme`
+> do código foi corrigido na fase 3 — o CSS compilado agora resolve Rajdhani
+> via `--default-font-family`. Inter está banida (ver seção 8).
 
 ## 4. Component Stylings
 
@@ -187,12 +185,11 @@ Ainda faltam: variantes mobile/dark das telas novas e os estados dedicados
 
 ## 10. Divergências Stitch × código (decisões antes do congelamento)
 
-- **D1 Tipografia:** DECIDIDA e aplicada no Stitch em 2026-12-11 — o design
-  system Lexicon Light foi atualizado para Rajdhani/Instrument
-  Serif/JetBrains Mono e as 6 telas novas da fase 2 já nascem com elas
-  (Inter removido). Pendente: aplicar às telas antigas do catálogo light e
-  corrigir o código na fase 3 (hoje o CSS efetivo cai na pilha system,
-  sem classes `font-*`).
+- **D1 Tipografia:** RESOLVIDA em 2026-12-11 — DS Lexicon Light e DS dark
+  atualizados para Rajdhani/Instrument Serif/JetBrains Mono; fontes aplicadas
+  às 14 telas do projeto (Inter zerado, verificado no HTML); código corrigido
+  na fase 3 (`@theme` referencia as variáveis do `:root`; overrides system do
+  dark removidos; smoke visual confirma Rajdhani no app).
 - **D2 Dark:** papéis idênticos, valores diferentes — Stitch usa hex nomeados
   (#0a0e16, #181c24, #4cd7f6…); o código usa `oklch` próprios e acentos
   Tailwind sky/amber/emerald no dark.
@@ -200,9 +197,9 @@ Ainda faltam: variantes mobile/dark das telas novas e os estados dedicados
   estados não existem como telas — gerar nas fases seguintes.
 - **D4 Design system no Stitch:** `designTheme` vazio; este `DESIGN.md` é a
   primeira especificação (candidato a upload futuro via `upload_design_md`).
-- **D5 Raio:** 0.7rem no `:root` claro vs 0.625rem no `@theme`/dark.
+- **D5 Raio:** RESOLVIDA na fase 3 — dark normalizado para 0.7rem, igual ao claro.
 - **D6 Acento plum:** #7510c5 é saturado para os padrões do `taste-design`
   (máx. 1 acento, saturação <80%); manter apenas no papel de acento da trilha
   Conversação e em fundos matizados, nunca como glow/gradiente.
-- **D7 Largura:** Stitch limita o catálogo a ~1120px; o Shell usa
-  `max-w-5xl` (64rem ≈ 1280px com a base de 20px).
+- **D7 Largura:** RESOLVIDA na fase 3 — Shell `wide` agora usa
+  `max-w-[1120px]`, como no Stitch.

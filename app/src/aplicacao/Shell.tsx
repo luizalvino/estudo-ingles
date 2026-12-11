@@ -10,7 +10,7 @@ export function Shell({
   children: ReactNode
   wide?: boolean
 }) {
-  const width = wide ? "max-w-5xl" : "max-w-3xl"
+  const width = wide ? "max-w-[1120px]" : "max-w-3xl"
   return (
     <div className="min-h-svh bg-background text-foreground">
       <header className="border-b">
