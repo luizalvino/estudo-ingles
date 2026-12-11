@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Estudo de Inglês — Second Conditional na prática</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../design-systems/light-theme/tailwind.config.js"></script>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body text-body-md antialiased min-h-screen flex flex-col">
+
+  <!-- 1. Slim Top Bar -->
+  <header class="w-full bg-surface-bright border-b border-outline-variant sticky top-0 z-30">
+    <div class="w-full max-w-6xl mx-auto px-space-lg py-space-md flex items-center justify-between gap-space-md">
+      <a href="../plano-de-estudo-c1-light-v2/index.html" class="font-title text-title-md text-on-surface flex items-center gap-space-sm hover:text-primary transition-colors duration-state-change">
+        <span class="w-2.5 h-2.5 rounded-full bg-primary-container inline-block"></span>
+        <span data-design-text-token="title-md">Estudo de Inglês</span>
+      </a>
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Alternar tema"
+        onclick="toggleThemeHint()"
+        class="inline-flex items-center gap-space-sm px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md hover:text-on-surface hover:border-primary transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dark_mode</span>
+        <span data-design-text-token="label-md" id="theme-toggle-label">Tema claro</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="w-full max-w-6xl mx-auto px-space-lg pt-space-lg pb-space-xl flex-1 flex flex-col gap-space-xl">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-space-sm font-label text-label-md text-on-surface-variant">
+      <a href="../plano-de-estudo-c1-light-v2/index.html" class="hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Plano de Estudo</a>
+      <span aria-hidden="true">/</span>
+      <a href="../plano-de-estudo-c1-light-v2/index.html#tracks" class="hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Base sólida</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-on-surface" data-design-text-token="label-md">Second Conditional na prática</span>
+    </nav>
+
+    <!-- 2. Lesson Header + Treino Rápido Entry Card -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-stretch">
+      <div class="lg:col-span-8 bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between gap-space-md shadow-sm">
+        <div class="flex flex-col gap-space-sm">
+          <p class="font-mono text-mono-sm text-primary uppercase tracking-widest" data-design-text-token="mono-sm">AULA — PRÁTICA</p>
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Second Conditional na prática</h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+            Pratique hipóteses improváveis com correção imediata e treino guiado de fala.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-space-sm pt-space-sm">
+          <span
+            data-component-id="badge-status"
+            data-component-type="badge"
+            data-component-variant="status"
+            role="status"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed border border-primary/30 text-primary font-label text-label-sm"
+          >
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            <span data-design-text-token="label-sm">Teoria concluída</span>
+          </span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">3 exercícios + prática de fala</span>
+        </div>
+      </div>
+
+      <!-- Treino rápido Entry Card -->
+      <aside class="lg:col-span-4 bg-surface-container-low border border-secondary/40 rounded-xl p-space-lg flex flex-col justify-between gap-space-md shadow-sm">
+        <div class="flex items-start gap-space-md">
+          <div class="w-10 h-10 rounded-xl bg-secondary-fixed border border-secondary/30 flex items-center justify-center text-secondary shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">timer</span>
+          </div>
+          <div class="flex flex-col gap-space-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Treino rápido</h2>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Teste seus reflexos com questões cronometradas de 60 segundos.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="w-full inline-flex items-center justify-center gap-space-sm px-4 py-2.5 rounded-lg bg-secondary-container text-on-secondary-container font-label text-label-lg hover:brightness-105 active:scale-95 transition-all duration-state-change"
+        >
+          <span data-design-text-token="label-lg">Iniciar questões cronometradas</span>
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+        </button>
+      </aside>
+    </section>
+
+    <!-- Main 2-Column Practice Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+
+      <!-- 3. Exercises Column (Main, Wider: 7 cols) -->
+      <section class="lg:col-span-7 flex flex-col gap-space-lg">
+
+        <!-- (a) Multiple-Choice Quiz Card (1 selected incorrect with inline correction & explanation) -->
+        <article class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md shadow-sm">
+          <div class="flex items-center justify-between gap-space-sm">
+            <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">EXERCÍCIO 01 · MÚLTIPLA ESCOLHA</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">
+              Revisar
+            </span>
+          </div>
+
+          <h3 class="font-title text-title-md text-on-surface text-pretty" data-design-text-token="title-md">
+            Qual opção completa a frase corretamente no registro C1?
+          </h3>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            “________, I would gladly take on the regional expansion project.”
+          </p>
+
+          <div class="flex flex-col gap-space-sm" role="radiogroup" aria-label="Opções do exercício 1">
+            <!-- Selected Incorrect Option -->
+            <button
+              type="button"
+              aria-checked="true"
+              role="radio"
+              class="w-full text-left px-4 py-3 rounded-lg bg-error-container border border-error text-on-error-container flex items-center justify-between gap-space-sm"
+            >
+              <span class="font-body text-body-md" data-design-text-token="body-md">A. If I would have more bandwidth</span>
+              <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">cancel</span>
+            </button>
+
+            <!-- Correct Option -->
+            <button
+              type="button"
+              aria-checked="false"
+              role="radio"
+              class="w-full text-left px-4 py-3 rounded-lg bg-primary-fixed border border-primary text-primary flex items-center justify-between gap-space-sm"
+            >
+              <span class="font-body text-body-md" data-design-text-token="body-md">B. If I had more bandwidth</span>
+              <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            </button>
+
+            <!-- Neutral Option -->
+            <button
+              type="button"
+              aria-checked="false"
+              role="radio"
+              class="w-full text-left px-4 py-3 rounded-lg bg-surface-container border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change"
+            >
+              <span class="font-body text-body-md" data-design-text-token="body-md">C. If I will have more bandwidth</span>
+            </button>
+          </div>
+
+          <!-- Inline Correction & Explanation -->
+          <div class="bg-error-container/60 border border-error/30 rounded-lg p-space-md flex flex-col gap-space-xs">
+            <span class="font-label text-label-sm text-on-error-container uppercase tracking-wider" data-design-text-token="label-sm">CORREÇÃO</span>
+            <p class="font-body text-body-sm text-on-error-container text-pretty" data-design-text-token="body-sm">
+              Não use <em>would</em> dentro da oração iniciada por <em>if</em>. A condição hipotética pede o Past Simple (<strong>If I had more bandwidth</strong>), reservando <em>would</em> para a consequência.
+            </p>
+          </div>
+        </article>
+
+        <!-- (b) Typed-Answer Exercise Card (Filled with correct English answer & positive feedback) -->
+        <article class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md shadow-sm">
+          <div class="flex items-center justify-between gap-space-sm">
+            <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">EXERCÍCIO 02 · RESPOSTA ESCRITA</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              Correta
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-space-xs">
+            <h3 class="font-title text-title-md text-on-surface text-pretty" data-design-text-token="title-md">
+              Reescreva em inglês usando a Second Conditional:
+            </h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              “Se automatizássemos o relatório semanal, a equipe economizaria quatro horas.”
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-space-xs">
+            <label for="typed-answer" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sua resposta em inglês</label>
+            <input
+              id="typed-answer"
+              type="text"
+              value="If we automated the weekly report, the team would save four hours."
+              class="w-full px-4 py-2.5 rounded-lg bg-surface-container border border-primary text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary"
+            >
+          </div>
+
+          <!-- Positive Feedback -->
+          <div class="bg-primary-fixed/60 border border-primary/30 rounded-lg p-space-md flex items-start gap-space-sm">
+            <span class="material-symbols-outlined text-primary text-body-lg shrink-0" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">verified</span>
+            <p class="font-body text-body-sm text-primary text-pretty" data-design-text-token="body-sm">
+              Excelente precisão! Você usou <strong>automated</strong> (Past Simple) na condição e <strong>would save</strong> na oração principal, com vocabulário natural para contexto corporativo.
+            </p>
+          </div>
+        </article>
+
+        <!-- (c) Reveal Exercise Card (Model answer open + explanation) -->
+        <article class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md shadow-sm">
+          <div class="flex items-center justify-between gap-space-sm">
+            <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">EXERCÍCIO 03 · REVELAR RESPOSTA</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Registro formal C1</span>
+          </div>
+
+          <h3 class="font-title text-title-md text-on-surface text-pretty" data-design-text-token="title-md">
+            Como expressar conselho ou hipótese com <em>were</em> neste cenário?
+          </h3>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            “Se eu estivesse liderando o lançamento, testaria primeiro com um grupo pequeno.”
+          </p>
+
+          <div class="bg-surface-container border border-primary/30 rounded-lg p-space-md flex flex-col gap-space-xs">
+            <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">RESPOSTA MODELO REVELADA</span>
+            <p class="font-title text-title-md text-on-surface text-pretty" data-design-text-token="title-md">
+              “If I were leading the rollout, I would test it with a small group first.”
+            </p>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            <strong>Explicação:</strong> O uso de <em>If I were leading</em> (em vez de <em>was</em>) eleva o registro para o padrão C1 em apresentações e entrevistas, e o contínuo destaca uma situação em andamento.
+          </p>
+        </article>
+      </section>
+
+      <!-- 4. Speaking Coach Panel (Side Column: 5 cols) -->
+      <aside class="lg:col-span-5 bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-lg shadow-sm lg:sticky lg:top-20">
+        <div class="flex items-center justify-between gap-space-sm pb-space-md border-b border-outline-variant">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-9 h-9 rounded-lg bg-tertiary-fixed border border-tertiary/30 flex items-center justify-center text-tertiary">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">record_voice_over</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Coach de fala</h2>
+          </div>
+          <span
+            data-component-id="badge-success"
+            data-component-type="badge"
+            data-component-variant="success"
+            role="status"
+            class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-fixed border border-tertiary/30 text-tertiary font-label text-label-sm"
+          >
+            <span data-design-text-token="label-sm">Ao vivo</span>
+          </span>
+        </div>
+
+        <!-- Speaking Prompt -->
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-space-md flex flex-col gap-space-xs">
+          <span class="font-label text-label-sm text-tertiary uppercase tracking-wider" data-design-text-token="label-sm">PROPOSTA DE FALA</span>
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            Fale de uma decisão da qual você se arrepende. Use I wish / if only.
+          </p>
+        </div>
+
+        <!-- Learner Answer Textarea + Controls -->
+        <div class="flex flex-col gap-space-sm">
+          <label for="coach-input" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sua resposta (ditada ou digitada)</label>
+          <textarea
+            id="coach-input"
+            rows="4"
+            class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary"
+          >I wish I would have taken the international project last year. If only I had more confidence back then, I would accept the challenge.</textarea>
+
+          <div class="flex items-center gap-space-sm pt-space-xs">
+            <button
+              type="button"
+              onclick="toggleDictate()"
+              id="dictate-btn"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg hover:border-tertiary hover:text-tertiary active:scale-95 transition-all duration-state-change"
+            >
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">mic</span>
+              <span data-design-text-token="label-lg" id="dictate-label">Ditar</span>
+            </button>
+
+            <button
+              type="button"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label text-label-lg hover:brightness-105 active:scale-95 transition-all duration-state-change"
+            >
+              <span data-design-text-token="label-lg">Pedir feedback</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback Preview -->
+        <div class="pt-space-md border-t border-outline-variant flex flex-col gap-space-md">
+          <div class="flex items-center justify-between gap-space-sm">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">FEEDBACK DO COACH</span>
+            <span
+              data-component-id="badge-warning"
+              data-component-type="badge"
+              data-component-variant="warning"
+              role="status"
+              class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-fixed border border-secondary/30 text-secondary font-label text-label-sm"
+            >
+              <span data-design-text-token="label-sm">Nível estimado: B2+</span>
+            </span>
+          </div>
+
+          <!-- Short Corrections List -->
+          <div class="flex flex-col gap-space-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Ajustes rápidos:</span>
+            <ul class="list-disc pl-5 flex flex-col gap-space-xs font-body text-body-sm text-on-surface-variant">
+              <li class="text-pretty">Troque <em>I wish I would have taken</em> por <strong>I wish I had taken</strong> para arrependimento no passado.</li>
+              <li class="text-pretty">Para hipótese passada completa, use <strong>had felt</strong> e <strong>would have accepted</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- Model Answer -->
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-space-md flex flex-col gap-space-xs">
+            <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">VERSÃO MODELO C1</span>
+            <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">
+              “I wish I had taken the international project last year. If only I had felt more confident back then, I would have accepted the challenge.”
+            </p>
+          </div>
+
+          <!-- Follow-up Question -->
+          <div class="bg-tertiary-fixed/50 border border-tertiary/30 rounded-lg p-space-md flex flex-col gap-space-xs">
+            <span class="font-label text-label-sm text-tertiary uppercase tracking-wider" data-design-text-token="label-sm">PERGUNTA DE CONTINUAÇÃO</span>
+            <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">
+              “What would you do differently if a similar opportunity came up this year?”
+            </p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- 5. Footer: Lesson Completion Button + Previous/Next Navigation -->
+    <footer class="pt-space-lg border-t border-outline-variant flex flex-col md:flex-row items-stretch md:items-center justify-between gap-space-md">
+      <a
+        href="../second-conditional-lesson/index.html"
+        class="inline-flex items-center gap-space-sm px-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">arrow_back</span>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Aula anterior</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Second Conditional (Teoria)</span>
+        </div>
+      </a>
+
+      <button
+        id="complete-practice-btn"
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        type="button"
+        onclick="markPracticeComplete()"
+        class="inline-flex items-center justify-center gap-space-sm px-6 py-3 rounded-lg bg-primary-container text-on-primary-container font-label text-label-lg hover:brightness-105 active:scale-95 transition-all duration-state-change"
+      >
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">task_alt</span>
+        <span data-design-text-token="label-lg" id="complete-practice-label">Concluir aula prática</span>
+      </button>
+
+      <a
+        href="../plano-de-estudo-c1-light-v2/index.html#tracks"
+        class="inline-flex items-center justify-between md:justify-end gap-space-sm px-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change"
+      >
+        <div class="flex flex-col md:items-end">
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Próxima aula</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Present Perfect Continuous</span>
+        </div>
+        <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+
+  </main>
+
+  <script>
+    function markPracticeComplete() {
+      const btn = document.getElementById('complete-practice-btn');
+      const label = document.getElementById('complete-practice-label');
+      if (btn && label) {
+        const isDone = btn.dataset.completed === 'true';
+        if (!isDone) {
+          btn.dataset.completed = 'true';
+          label.textContent = 'Prática concluída';
+          btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+          btn.classList.add('bg-primary-fixed', 'text-primary', 'border', 'border-primary/30');
+        } else {
+          btn.dataset.completed = 'false';
+          label.textContent = 'Concluir aula prática';
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+          btn.classList.remove('bg-primary-fixed', 'text-primary', 'border', 'border-primary/30');
+        }
+      }
+    }
+
+    function toggleDictate() {
+      const label = document.getElementById('dictate-label');
+      if (label) {
+        label.textContent = label.textContent === 'Ditar' ? 'Ouvindo...' : 'Ditar';
+      }
+    }
+
+    function toggleThemeHint() {
+      const label = document.getElementById('theme-toggle-label');
+      if (label) {
+        label.textContent = label.textContent === 'Tema claro' ? 'Tema claro ativo' : 'Tema claro';
+      }
+    }
+  </script>
+</body>
+</html>

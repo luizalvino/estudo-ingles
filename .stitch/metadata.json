@@ -1,0 +1,99 @@
+{
+  "projectId": "1643792391817505778",
+  "projectTitle": "MIGRATED COPY of Estudo de Inglês — Catálogo",
+  "projectType": "DESIGN_V2",
+  "canonical": true,
+  "lastSync": "2026-12-11",
+  "designSystems": [
+    {
+      "nodeId": "node_14095176190538592596",
+      "title": "Lexicon Light — Design System",
+      "sourceUri": "design-systems/light-theme/DESIGN.md",
+      "typography": "Rajdhani + Instrument Serif + JetBrains Mono (atualizado em 2026-12-11)"
+    },
+    {
+      "nodeId": "node_assets_99abd89105354be290deab18ac59cf9f",
+      "title": "Design System",
+      "sourceUri": "DESIGN.md",
+      "theme": "dark"
+    }
+  ],
+  "screens": [
+    {
+      "slug": "aula-second-conditional",
+      "nodeId": "node_16827771885225557564",
+      "title": "Estudo de Inglês — Second Conditional (Aula)",
+      "sourceUri": "screens/second-conditional-lesson/index.html",
+      "deviceType": "DESKTOP",
+      "route": "#/aula/second-conditional",
+      "localFile": ".stitch/designs/aula-second-conditional.html",
+      "generatedIn": "fase-2 (2026-12-11)"
+    },
+    {
+      "slug": "aula-second-conditional-pratica-coach",
+      "nodeId": "node_12440647214636632763",
+      "title": "Estudo de Inglês — Second Conditional na prática",
+      "sourceUri": "screens/second-conditional-practice/index.html",
+      "deviceType": "DESKTOP",
+      "route": "#/aula/second-conditional-pratica",
+      "localFile": ".stitch/designs/aula-second-conditional-pratica-coach.html",
+      "generatedIn": "fase-2 (2026-12-11)"
+    },
+    {
+      "slug": "treino-rapido",
+      "nodeId": "node_16087949493132094425",
+      "title": "Estudo de Inglês — Treino rápido",
+      "sourceUri": "screens/treino-rapido-drill/index.html",
+      "deviceType": "DESKTOP",
+      "route": "painel interno da aula (treino cronometrado)",
+      "localFile": ".stitch/designs/treino-rapido.html",
+      "generatedIn": "fase-2 (2026-12-11)"
+    },
+    {
+      "slug": "roleplay-selecao",
+      "nodeId": "node_6963566293664833312",
+      "title": "Estudo de Inglês — Prática de fala",
+      "sourceUri": "screens/roleplay-scenarios/index.html",
+      "deviceType": "DESKTOP",
+      "route": "#/roleplay",
+      "localFile": ".stitch/designs/roleplay-selecao.html",
+      "generatedIn": "fase-2 (2026-12-11)"
+    },
+    {
+      "slug": "roleplay-sessao",
+      "nodeId": "node_4569959100648259013",
+      "title": "Estudo de Inglês — Entrevista de emprego (Conversa)",
+      "sourceUri": "screens/roleplay-conversation/index.html",
+      "deviceType": "DESKTOP",
+      "route": "#/roleplay/job-interview",
+      "localFile": ".stitch/designs/roleplay-sessao.html",
+      "generatedIn": "fase-2 (2026-12-11)"
+    },
+    {
+      "slug": "roleplay-debrief",
+      "nodeId": "node_4870325224951848085",
+      "title": "Estudo de Inglês — Debrief (Entrevista de emprego)",
+      "sourceUri": "screens/roleplay-debrief/index.html",
+      "deviceType": "DESKTOP",
+      "route": "estado final da sessão de role-play",
+      "localFile": ".stitch/designs/roleplay-debrief.html",
+      "generatedIn": "fase-2 (2026-12-11)"
+    }
+  ],
+  "existingCatalogScreens": [
+    "node_5cbd25483d334ed5b512daf819800223",
+    "node_6bb8e5fb2f08487a9ca5180e92cc205b",
+    "node_7f1bdf7a9aa0433d9147da595bc2d471",
+    "node_d2de77802b7448c5ba37ff926e51c192",
+    "node_2443947628755877562",
+    "node_15394601873472521746",
+    "node_5348058338396463390",
+    "node_609160057841818298"
+  ],
+  "notes": [
+    "Telas da fase 2 geradas em desktop/light via MCP v2 (conversation_send_message) com o design system Lexicon Light como contexto.",
+    "Tipografia do DS Lexicon Light atualizada para Rajdhani/Instrument Serif/JetBrains Mono em 2026-12-11 e aplicada às 6 telas novas (Inter removido do HTML delas). As telas de catálogo light ainda usam as fontes antigas.",
+    "Screenshots PNG não baixados nesta fase (somente HTML via file_get).",
+    "Variantes mobile/dark das telas novas ainda não geradas."
+  ]
+}

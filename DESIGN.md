@@ -169,20 +169,30 @@ Novos prompts ao Stitch devem pedir motion restrito, transform/opacity only.
 
 ## 9. Cobertura atual das telas
 
-O projeto migrado contém **somente o catálogo** (8 telas: 3 composições ×
-light/dark + Ritmo de Revista light) e 2 instâncias de design system.
-Fora do Stitch por enquanto: aula (teoria/prática e runners de exercício),
-treino rápido cronometrado, painel do coach, seleção e sessão de role-play,
-debrief, ditado — e todos os estados (loading/erro/vazio/desabilitado/concluído)
-dessas telas. Essa é a lacuna que as fases seguintes (`enhance-prompt` +
-`generate-design`) devem preencher.
+O projeto migrado continha inicialmente **somente o catálogo** (8 telas:
+3 composições × light/dark + Ritmo de Revista light) e 2 instâncias de design
+system. Na fase 2 (2026-12-11, skills `enhance-prompt` + `generate-design`
+via MCP v2) foram geradas as telas que faltavam, em desktop/light:
+
+- Aula (teoria) — `node_16827771885225557564`
+- Aula prática com exercícios + painel do Coach de fala — `node_12440647214636632763`
+- Treino rápido cronometrado — `node_16087949493132094425`
+- Prática de fala (seleção de cenários + card Foco atual) — `node_6963566293664833312`
+- Sessão de role-play (transcrição, banner de foco, ditado gravando) — `node_4569959100648259013`
+- Debrief (nível estimado, correções, próximo foco) — `node_4870325224951848085`
+
+HTMLs salvos em `.stitch/designs/` e inventário em `.stitch/metadata.json`.
+Ainda faltam: variantes mobile/dark das telas novas e os estados dedicados
+(loading/erro/vazio/desabilitado) como telas próprias.
 
 ## 10. Divergências Stitch × código (decisões antes do congelamento)
 
-- **D1 Tipografia:** DECIDIDA — Rajdhani + Instrument Serif + JetBrains Mono
-  são canônicas. Pendente de implementação: telas do Stitch hoje usam
-  Inter/Plus Jakarta Sans e o CSS efetivo cai na pilha system (sem classes
-  `font-*`); alinhar nas fases 2 (telas) e 3 (sync/`@theme`).
+- **D1 Tipografia:** DECIDIDA e aplicada no Stitch em 2026-12-11 — o design
+  system Lexicon Light foi atualizado para Rajdhani/Instrument
+  Serif/JetBrains Mono e as 6 telas novas da fase 2 já nascem com elas
+  (Inter removido). Pendente: aplicar às telas antigas do catálogo light e
+  corrigir o código na fase 3 (hoje o CSS efetivo cai na pilha system,
+  sem classes `font-*`).
 - **D2 Dark:** papéis idênticos, valores diferentes — Stitch usa hex nomeados
   (#0a0e16, #181c24, #4cd7f6…); o código usa `oklch` próprios e acentos
   Tailwind sky/amber/emerald no dark.
