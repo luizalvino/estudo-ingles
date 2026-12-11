@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Estudo de Inglês — Coach de fala — Estados</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../design-systems/light-theme/tailwind.config.js"></script>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body text-body-md antialiased min-h-screen flex flex-col">
+
+  <!-- 1. Page Header -->
+  <header class="w-full bg-surface-bright border-b border-outline-variant">
+    <div class="w-full max-w-3xl mx-auto px-space-lg py-space-lg flex flex-col gap-space-xs">
+      <div class="flex items-center justify-between gap-space-md">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-primary" data-design-text-token="mono-sm">
+          ESPECIFICAÇÃO DE ESTADOS · ESTUDO DE INGLÊS
+        </span>
+        <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+          5 estados
+        </span>
+      </div>
+      <h1 class="font-headline text-headline-lg font-bold text-on-surface tracking-tight" data-design-text-token="headline-lg">
+        Coach de fala — Estados
+      </h1>
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        Galeria de estados de interação do painel Coach de fala para revisão visual de carregamento, erros e ditado por voz.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Gallery Stack -->
+  <main class="w-full max-w-3xl mx-auto px-space-lg py-space-xl flex flex-col gap-space-2xl">
+
+    <!-- 2. State: Carregando feedback -->
+    <section class="flex flex-col gap-space-sm items-center">
+      <div class="w-full max-w-lg flex items-center justify-between gap-space-sm">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="mono-sm">
+          01 · Estado: Carregando feedback
+        </span>
+        <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Aguardando resposta</span>
+      </div>
+
+      <article class="w-full max-w-lg bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-lg shadow-sm">
+        <div class="flex items-center justify-between gap-space-sm pb-space-md border-b border-outline-variant">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-9 h-9 rounded-lg bg-tertiary-fixed border border-tertiary/30 flex items-center justify-center text-tertiary">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">record_voice_over</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Coach de fala</h2>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-fixed border border-tertiary/30 text-tertiary font-label text-label-sm" data-design-text-token="label-sm">
+            Ao vivo
+          </span>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-space-md flex flex-col gap-space-xs">
+          <span class="font-label text-label-sm text-tertiary uppercase tracking-wider" data-design-text-token="label-sm">PROPOSTA DE FALA</span>
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            Fale de uma decisão da qual você se arrepende. Use I wish / if only.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <label for="coach-input-loading" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sua resposta (ditada ou digitada)</label>
+          <textarea
+            id="coach-input-loading"
+            rows="3"
+            class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-body text-body-md"
+          >I wish I would have taken the international project last year. If only I had more confidence back then, I would accept the challenge.</textarea>
+
+          <div class="flex items-center gap-space-sm pt-space-xs">
+            <button
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg"
+            >
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">mic</span>
+              <span data-design-text-token="label-lg">Ditar</span>
+            </button>
+
+            <button
+              type="button"
+              disabled
+              aria-busy="true"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-highest border border-outline-variant text-on-surface-variant font-label text-label-lg cursor-not-allowed"
+            >
+              <span class="material-symbols-outlined text-body-lg animate-spin" aria-hidden="true">progress_activity</span>
+              <span data-design-text-token="label-lg">Pedindo feedback...</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Skeleton Placeholder Bars -->
+        <div class="pt-space-md border-t border-outline-variant flex flex-col gap-space-md" aria-label="Carregando feedback">
+          <div class="flex items-center justify-between gap-space-sm">
+            <div class="h-3.5 w-32 rounded bg-surface-container-highest animate-pulse"></div>
+            <div class="h-5 w-28 rounded-full bg-surface-container-highest animate-pulse"></div>
+          </div>
+          <div class="flex flex-col gap-space-xs">
+            <div class="h-3 w-full rounded bg-surface-container-highest animate-pulse"></div>
+            <div class="h-3 w-5/6 rounded bg-surface-container-highest animate-pulse"></div>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-space-md flex flex-col gap-space-xs">
+            <div class="h-3 w-28 rounded bg-surface-container-highest animate-pulse"></div>
+            <div class="h-3.5 w-full rounded bg-surface-container-highest animate-pulse"></div>
+            <div class="h-3.5 w-4/5 rounded bg-surface-container-highest animate-pulse"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. State: Erro do modelo -->
+    <section class="flex flex-col gap-space-sm items-center">
+      <div class="w-full max-w-lg flex items-center justify-between gap-space-sm">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="mono-sm">
+          02 · Estado: Erro do modelo
+        </span>
+        <span class="font-label text-label-sm text-error" data-design-text-token="label-sm">Falha na resposta</span>
+      </div>
+
+      <article class="w-full max-w-lg bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-lg shadow-sm">
+        <div class="flex items-center justify-between gap-space-sm pb-space-md border-b border-outline-variant">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-9 h-9 rounded-lg bg-tertiary-fixed border border-tertiary/30 flex items-center justify-center text-tertiary">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">record_voice_over</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Coach de fala</h2>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-fixed border border-tertiary/30 text-tertiary font-label text-label-sm" data-design-text-token="label-sm">
+            Ao vivo
+          </span>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-space-md flex flex-col gap-space-xs">
+          <span class="font-label text-label-sm text-tertiary uppercase tracking-wider" data-design-text-token="label-sm">PROPOSTA DE FALA</span>
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            Fale de uma decisão da qual você se arrepende. Use I wish / if only.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <label for="coach-input-error" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sua resposta (ditada ou digitada)</label>
+          <textarea
+            id="coach-input-error"
+            rows="3"
+            class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-body text-body-md"
+          >I wish I would have taken the international project last year. If only I had more confidence back then, I would accept the challenge.</textarea>
+
+          <!-- Inline Error Callout -->
+          <div role="alert" class="bg-error-container border border-error/40 rounded-lg p-space-md flex items-start gap-space-sm">
+            <span class="material-symbols-outlined text-body-lg text-on-error-container shrink-0" aria-hidden="true">error_outline</span>
+            <p class="font-body text-body-sm text-on-error-container text-pretty" data-design-text-token="body-sm">
+              O feedback veio em um formato inesperado. Tente pedir de novo.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+            <button
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg">Tentar novamente</span>
+            </button>
+
+            <button
+              type="button"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label text-label-lg hover:brightness-105 active:scale-95 transition-all duration-state-change"
+            >
+              <span data-design-text-token="label-lg">Pedir feedback</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. State: Ditado gravando -->
+    <section class="flex flex-col gap-space-sm items-center">
+      <div class="w-full max-w-lg flex items-center justify-between gap-space-sm">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="mono-sm">
+          03 · Estado: Ditado gravando
+        </span>
+        <span class="font-label text-label-sm text-error" data-design-text-token="label-sm">Captação de voz ativa</span>
+      </div>
+
+      <article class="w-full max-w-lg bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-lg shadow-sm">
+        <div class="flex items-center justify-between gap-space-sm pb-space-md border-b border-outline-variant">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-9 h-9 rounded-lg bg-tertiary-fixed border border-tertiary/30 flex items-center justify-center text-tertiary">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">record_voice_over</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Coach de fala</h2>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-fixed border border-tertiary/30 text-tertiary font-label text-label-sm" data-design-text-token="label-sm">
+            Ao vivo
+          </span>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-space-md flex flex-col gap-space-xs">
+          <span class="font-label text-label-sm text-tertiary uppercase tracking-wider" data-design-text-token="label-sm">PROPOSTA DE FALA</span>
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            Fale de uma decisão da qual você se arrepende. Use I wish / if only.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <label for="coach-input-recording" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sua resposta (ditada ou digitada)</label>
+          <textarea
+            id="coach-input-recording"
+            rows="3"
+            class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container border border-error text-on-surface font-body text-body-md"
+          >I wish I had joined the exchange program in college, because if I...</textarea>
+
+          <div class="flex items-center gap-space-sm pt-space-xs">
+            <button
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-error-container border border-error text-on-error-container font-label text-label-lg hover:brightness-95 transition-all duration-state-change"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-error animate-pulse shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg">Parar</span>
+            </button>
+
+            <button
+              type="button"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label text-label-lg hover:brightness-105 transition-all duration-state-change"
+            >
+              <span data-design-text-token="label-lg">Pedir feedback</span>
+            </button>
+          </div>
+
+          <p class="font-body text-body-sm text-on-error-container" data-design-text-token="body-sm">
+            Gravando... clique em Parar quando terminar.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. State: Ditado transcrevendo -->
+    <section class="flex flex-col gap-space-sm items-center">
+      <div class="w-full max-w-lg flex items-center justify-between gap-space-sm">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="mono-sm">
+          04 · Estado: Ditado transcrevendo
+        </span>
+        <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Processando áudio</span>
+      </div>
+
+      <article class="w-full max-w-lg bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-lg shadow-sm">
+        <div class="flex items-center justify-between gap-space-sm pb-space-md border-b border-outline-variant">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-9 h-9 rounded-lg bg-tertiary-fixed border border-tertiary/30 flex items-center justify-center text-tertiary">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">record_voice_over</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Coach de fala</h2>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-fixed border border-tertiary/30 text-tertiary font-label text-label-sm" data-design-text-token="label-sm">
+            Ao vivo
+          </span>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-space-md flex flex-col gap-space-xs">
+          <span class="font-label text-label-sm text-tertiary uppercase tracking-wider" data-design-text-token="label-sm">PROPOSTA DE FALA</span>
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            Fale de uma decisão da qual você se arrepende. Use I wish / if only.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <label for="coach-input-transcribing" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sua resposta (ditada ou digitada)</label>
+          <textarea
+            id="coach-input-transcribing"
+            rows="3"
+            placeholder="Sua fala aparecerá aqui em instantes..."
+            class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md"
+          ></textarea>
+
+          <div class="flex items-center gap-space-sm pt-space-xs">
+            <button
+              type="button"
+              disabled
+              aria-busy="true"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-highest border border-outline-variant text-on-surface-variant font-label text-label-lg cursor-not-allowed"
+            >
+              <span class="material-symbols-outlined text-body-lg animate-spin" aria-hidden="true">progress_activity</span>
+              <span data-design-text-token="label-lg">Transcrevendo...</span>
+            </button>
+
+            <button
+              type="button"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label text-label-lg hover:brightness-105 transition-all duration-state-change"
+            >
+              <span data-design-text-token="label-lg">Pedir feedback</span>
+            </button>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Transcrevendo o áudio...
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 6. State: Microfone indisponível -->
+    <section class="flex flex-col gap-space-sm items-center">
+      <div class="w-full max-w-lg flex items-center justify-between gap-space-sm">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="mono-sm">
+          05 · Estado: Microfone indisponível
+        </span>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Fallback de digitação</span>
+      </div>
+
+      <article class="w-full max-w-lg bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-lg shadow-sm">
+        <div class="flex items-center justify-between gap-space-sm pb-space-md border-b border-outline-variant">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-9 h-9 rounded-lg bg-tertiary-fixed border border-tertiary/30 flex items-center justify-center text-tertiary">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">record_voice_over</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Coach de fala</h2>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-fixed border border-tertiary/30 text-tertiary font-label text-label-sm" data-design-text-token="label-sm">
+            Ao vivo
+          </span>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-space-md flex flex-col gap-space-xs">
+          <span class="font-label text-label-sm text-tertiary uppercase tracking-wider" data-design-text-token="label-sm">PROPOSTA DE FALA</span>
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            Fale de uma decisão da qual você se arrepende. Use I wish / if only.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <label for="coach-input-nomic" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sua resposta (digitada)</label>
+          <textarea
+            id="coach-input-nomic"
+            rows="3"
+            placeholder="Digite sua resposta em inglês..."
+            class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary"
+          ></textarea>
+
+          <div class="flex items-center gap-space-sm pt-space-xs">
+            <button
+              type="button"
+              disabled
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-surface-container-highest border border-outline-variant text-on-surface-variant font-label text-label-lg cursor-not-allowed"
+            >
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">mic_off</span>
+              <span data-design-text-token="label-lg">Ditar</span>
+            </button>
+
+            <button
+              type="button"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label text-label-lg hover:brightness-105 active:scale-95 transition-all duration-state-change"
+            >
+              <span data-design-text-token="label-lg">Pedir feedback</span>
+            </button>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Microfone não suportado neste navegador ou permissão negada.
+          </p>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+</body>
+</html>

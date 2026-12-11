@@ -78,7 +78,12 @@ export function CartaoUnidade({
                 Teoria
               </a>
             </Button>
-            <Button asChild size="sm" className="w-full">
+            <Button
+              asChild
+              variant={status === "in-progress" ? "default" : "outline"}
+              size="sm"
+              className="w-full"
+            >
               <a href={routeHref({ name: "lesson", id: unit.practiceId })}>
                 Praticar
               </a>

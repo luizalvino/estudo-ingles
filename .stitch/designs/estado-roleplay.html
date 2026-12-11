@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Estudo de Inglês — Role-play — Estados da sessão e do debrief</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../design-systems/light-theme/tailwind.config.js"></script>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body text-body-md antialiased min-h-screen flex flex-col">
+
+  <!-- 1. Page Header -->
+  <header class="w-full bg-surface-bright border-b border-outline-variant">
+    <div class="w-full max-w-4xl mx-auto px-space-lg py-space-lg flex flex-col gap-space-xs">
+      <div class="flex items-center justify-between gap-space-md">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-primary" data-design-text-token="mono-sm">
+          ESPECIFICAÇÃO DE ESTADOS · PRÁTICA DE FALA
+        </span>
+        <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">
+          4 estados
+        </span>
+      </div>
+      <h1 class="font-headline text-headline-lg font-bold text-on-surface tracking-tight" data-design-text-token="headline-lg">
+        Role-play — Estados da sessão e do debrief
+      </h1>
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        Galeria de estados de interação durante a conversa em turnos, geração do debrief, tratamento de erro e fallback sem microfone.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Gallery Stack -->
+  <main class="w-full max-w-4xl mx-auto px-space-lg py-space-xl flex flex-col gap-space-2xl">
+
+    <!-- 2. State: Enviando turno -->
+    <section class="flex flex-col gap-space-sm">
+      <div class="flex items-center justify-between gap-space-sm">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="mono-sm">
+          01 · Estado: Enviando turno
+        </span>
+        <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Aguardando resposta do parceiro</span>
+      </div>
+
+      <article class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+        <!-- Mini Session Header -->
+        <div class="bg-surface-bright border-b border-outline-variant px-space-lg py-space-sm flex items-center justify-between gap-space-md">
+          <div class="flex items-center gap-space-sm">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">work</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Entrevista de emprego</span>
+          </div>
+          <div class="flex items-center gap-space-sm">
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Turno 3 de 6</span>
+            <div class="flex items-center gap-1" aria-hidden="true">
+              <span class="w-4 h-1.5 rounded-full bg-primary-container"></span>
+              <span class="w-4 h-1.5 rounded-full bg-primary-container"></span>
+              <span class="w-4 h-1.5 rounded-full bg-tertiary-container"></span>
+              <span class="w-4 h-1.5 rounded-full bg-surface-container-highest"></span>
+              <span class="w-4 h-1.5 rounded-full bg-surface-container-highest"></span>
+              <span class="w-4 h-1.5 rounded-full bg-surface-container-highest"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transcript Area -->
+        <div class="p-space-lg flex flex-col gap-space-md bg-surface">
+          <!-- Learner's last message sent -->
+          <div class="flex items-start justify-end gap-space-sm self-end max-w-xl">
+            <div class="flex flex-col items-end gap-space-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Você · Turno 3 (enviado)</span>
+              <div class="bg-primary-fixed border border-primary/30 rounded-xl px-space-md py-space-sm">
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                  I suppose we could start with a pilot migration, though it might sort of delay the Q3 release if we don’t align priorities first.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Partner Typing Indicator (Three Dots) -->
+          <div class="flex items-start gap-space-sm max-w-md" aria-label="Entrevistadora está digitando">
+            <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 font-label text-label-sm" data-design-text-token="label-sm">
+              AI
+            </div>
+            <div class="flex flex-col gap-space-xs">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Entrevistadora · pensando na resposta</span>
+              <div class="bg-surface-container-low border border-outline-variant rounded-xl px-space-md py-space-md shadow-sm inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 0ms;"></span>
+                <span class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 150ms;"></span>
+                <span class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 300ms;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disabled Composer -->
+        <div class="bg-surface-bright border-t border-outline-variant px-space-lg py-space-md flex flex-col gap-space-sm">
+          <textarea
+            rows="2"
+            disabled
+            placeholder="Responda em inglês..."
+            class="w-full px-4 py-2.5 rounded-xl bg-surface-container-highest border border-outline-variant text-on-surface-variant placeholder:text-on-surface-variant font-body text-body-md cursor-not-allowed opacity-70"
+          ></textarea>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+            <button
+              type="button"
+              disabled
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-highest border border-outline-variant text-on-surface-variant font-label text-label-md cursor-not-allowed"
+            >
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">mic</span>
+              <span data-design-text-token="label-md">Ditar</span>
+            </button>
+
+            <button
+              type="button"
+              disabled
+              aria-busy="true"
+              class="inline-flex items-center justify-center gap-2 px-6 py-2 rounded-lg bg-surface-container-highest border border-outline-variant text-on-surface-variant font-label text-label-lg cursor-not-allowed"
+            >
+              <span class="material-symbols-outlined text-body-lg animate-spin" aria-hidden="true">progress_activity</span>
+              <span data-design-text-token="label-lg">Enviando...</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. State: Gerando debrief -->
+    <section class="flex flex-col gap-space-sm">
+      <div class="flex items-center justify-between gap-space-sm">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="mono-sm">
+          02 · Estado: Gerando debrief
+        </span>
+        <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Carregamento da análise final</span>
+      </div>
+
+      <article class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-lg shadow-sm" aria-busy="true">
+        <div class="flex items-center justify-between gap-space-md pb-space-md border-b border-outline-variant">
+          <div class="flex items-center gap-space-sm">
+            <span class="material-symbols-outlined text-primary text-headline-sm animate-spin" aria-hidden="true">progress_activity</span>
+            <h2 class="font-headline text-headline-sm font-semibold text-on-surface" data-design-text-token="headline-sm">
+              Gerando seu debrief...
+            </h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-mono text-mono-sm" data-design-text-token="mono-sm">
+            6 de 6 turnos
+          </span>
+        </div>
+
+        <!-- Skeleton Blocks: Level Estimate + Summary -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+          <!-- Level Estimate Skeleton -->
+          <div class="md:col-span-5 bg-surface-container border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md">
+            <div class="flex items-start justify-between gap-space-sm">
+              <div class="flex flex-col gap-space-xs flex-1">
+                <div class="h-3 w-36 rounded bg-surface-container-highest animate-pulse"></div>
+                <div class="h-6 w-32 rounded bg-surface-container-highest animate-pulse"></div>
+              </div>
+              <div class="w-12 h-10 rounded-lg bg-surface-container-highest animate-pulse shrink-0"></div>
+            </div>
+            <div class="flex flex-col gap-space-xs">
+              <div class="h-3 w-full rounded bg-surface-container-highest animate-pulse"></div>
+              <div class="h-3 w-5/6 rounded bg-surface-container-highest animate-pulse"></div>
+              <div class="h-3 w-4/6 rounded bg-surface-container-highest animate-pulse"></div>
+            </div>
+          </div>
+
+          <!-- Summary Skeleton -->
+          <div class="md:col-span-7 bg-surface-container border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-sm">
+            <div class="h-5 w-44 rounded bg-surface-container-highest animate-pulse"></div>
+            <div class="flex flex-col gap-space-xs">
+              <div class="h-3 w-full rounded bg-surface-container-highest animate-pulse"></div>
+              <div class="h-3 w-full rounded bg-surface-container-highest animate-pulse"></div>
+              <div class="h-3 w-11/12 rounded bg-surface-container-highest animate-pulse"></div>
+              <div class="h-3 w-3/4 rounded bg-surface-container-highest animate-pulse"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Corrections Skeleton -->
+        <div class="bg-surface-container border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-sm">
+          <div class="h-5 w-40 rounded bg-surface-container-highest animate-pulse"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm">
+            <div class="h-10 rounded-lg bg-surface-container-highest animate-pulse"></div>
+            <div class="h-10 rounded-lg bg-surface-container-highest animate-pulse"></div>
+          </div>
+          <div class="h-3 w-2/3 rounded bg-surface-container-highest animate-pulse"></div>
+        </div>
+
+        <!-- Disabled Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-space-sm pt-space-sm border-t border-outline-variant">
+          <button
+            type="button"
+            disabled
+            class="inline-flex items-center justify-center px-space-lg py-2.5 rounded-lg bg-surface-container-highest border border-outline-variant text-on-surface-variant font-label text-label-lg cursor-not-allowed"
+          >
+            Concluir
+          </button>
+          <button
+            type="button"
+            disabled
+            class="inline-flex items-center justify-center gap-1.5 px-space-lg py-2.5 rounded-lg bg-surface-container-highest border border-outline-variant text-on-surface-variant font-label text-label-lg cursor-not-allowed"
+          >
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">replay</span>
+            <span>Salvar foco e praticar novamente</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. State: Erro no debrief -->
+    <section class="flex flex-col gap-space-sm">
+      <div class="flex items-center justify-between gap-space-sm">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="mono-sm">
+          03 · Estado: Erro no debrief
+        </span>
+        <span class="font-label text-label-sm text-error" data-design-text-token="label-sm">Falha ao processar resultado</span>
+      </div>
+
+      <article class="bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md shadow-sm">
+        <div class="flex items-center justify-between gap-space-md">
+          <h2 class="font-headline text-headline-sm font-semibold text-on-surface" data-design-text-token="headline-sm">
+            Debrief — Entrevista de emprego
+          </h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+            6 de 6 turnos concluídos
+          </span>
+        </div>
+
+        <!-- Error Callout -->
+        <div role="alert" class="bg-error-container border border-error/40 rounded-xl p-space-md flex items-start gap-space-sm">
+          <span class="material-symbols-outlined text-headline-sm text-on-error-container shrink-0" aria-hidden="true">error_outline</span>
+          <div class="flex flex-col gap-space-xs">
+            <span class="font-label text-label-md font-semibold text-on-error-container" data-design-text-token="label-md">
+              Não foi possível montar o relatório
+            </span>
+            <p class="font-body text-body-md text-on-error-container text-pretty" data-design-text-token="body-md">
+              O debrief veio em um formato inesperado. Tente gerar de novo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Actions: Primary "Tentar novamente" + Ghost "Voltar" -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-space-sm pt-space-xs">
+          <button
+            type="button"
+            class="inline-flex items-center justify-center px-space-lg py-2.5 rounded-lg bg-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change"
+          >
+            Voltar
+          </button>
+          <button
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-space-lg py-2.5 rounded-lg bg-primary-container text-on-primary-container hover:brightness-105 font-label text-label-lg font-semibold transition-all duration-state-change"
+          >
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">refresh</span>
+            <span>Tentar novamente</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. State: Sessão sem microfone -->
+    <section class="flex flex-col gap-space-sm">
+      <div class="flex items-center justify-between gap-space-sm">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="mono-sm">
+          04 · Estado: Sessão sem microfone
+        </span>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Fallback de digitação ativo</span>
+      </div>
+
+      <article class="bg-surface-bright border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-sm shadow-sm">
+        <label for="composer-no-mic" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          Sua resposta (digitação habilitada)
+        </label>
+        <textarea
+          id="composer-no-mic"
+          rows="3"
+          placeholder="Responda em inglês..."
+          class="w-full px-4 py-3 rounded-xl bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary"
+        ></textarea>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pt-space-xs">
+          <button
+            type="button"
+            disabled
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-surface-container-highest border border-outline-variant text-on-surface-variant font-label text-label-md cursor-not-allowed"
+          >
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">mic_off</span>
+            <span data-design-text-token="label-md">Ditar</span>
+          </button>
+
+          <button
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-lg bg-primary-container text-on-primary-container hover:brightness-105 font-label text-label-lg font-semibold transition-all duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Enviar</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">send</span>
+          </button>
+        </div>
+
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Microfone não suportado neste navegador.
+        </p>
+      </article>
+    </section>
+
+  </main>
+
+</body>
+</html>

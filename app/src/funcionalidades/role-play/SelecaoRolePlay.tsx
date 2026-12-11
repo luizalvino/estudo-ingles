@@ -116,7 +116,7 @@ export function SelecaoRolePlay() {
                     <span className="font-medium">Objetivo: </span>
                     {scenario.goal}
                   </p>
-                  <Button asChild className="w-full">
+                  <Button asChild variant="outline" className="w-full">
                     <a
                       href={routeHref({
                         name: "roleplay-session",

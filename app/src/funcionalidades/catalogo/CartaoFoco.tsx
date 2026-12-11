@@ -33,7 +33,7 @@ export function CartaoFoco({
           <p className="text-xs font-medium uppercase tracking-wide text-[#904d00] dark:text-amber-300">
             Foco atual
           </p>
-          <p className="text-sm">{focus.text}</p>
+          <p className="font-serif text-lg leading-snug italic">{focus.text}</p>
           <p className="mt-1 text-xs text-muted-foreground">
             De {focus.scenarioTitle}
             {date ? ` · ${date}` : ""}

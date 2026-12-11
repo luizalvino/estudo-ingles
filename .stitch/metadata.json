@@ -78,6 +78,61 @@
       "route": "estado final da sessão de role-play",
       "localFile": ".stitch/designs/roleplay-debrief.html",
       "generatedIn": "fase-2 (2026-12-11)"
+    },
+    {
+      "slug": "estado-coach",
+      "nodeId": "node_1553158483059242374",
+      "title": "Estudo de Inglês — Coach de fala — Estados",
+      "sourceUri": "screens/coach-de-fala-estados/index.html",
+      "deviceType": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "localFile": ".stitch/designs/estado-coach.html",
+      "generatedIn": "estados/mobile (2026-12-11)"
+    },
+    {
+      "slug": "estado-roleplay",
+      "nodeId": "node_16418695597276546551",
+      "title": "Estudo de Inglês — Role-play — Estados da sessão e do debrief",
+      "sourceUri": "screens/roleplay-estados/index.html",
+      "deviceType": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "localFile": ".stitch/designs/estado-roleplay.html",
+      "generatedIn": "estados/mobile (2026-12-11)"
+    },
+    {
+      "slug": "treino-resultado",
+      "nodeId": "node_4200884134526499436",
+      "title": "Estudo de Inglês — Treino rápido — Resultado",
+      "sourceUri": "screens/treino-rapido-resultado/index.html",
+      "deviceType": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "localFile": ".stitch/designs/treino-resultado.html",
+      "generatedIn": "estados/mobile (2026-12-11)"
+    },
+    {
+      "slug": "catalogo-zero",
+      "nodeId": "node_17748661831530791093",
+      "title": "Estudo de Inglês — Plano de Estudo C1 (Primeiro Uso)",
+      "sourceUri": "screens/plano-de-estudo-primeiro-uso/index.html",
+      "deviceType": "DESKTOP",
+      "width": 1280,
+      "height": 1024,
+      "localFile": ".stitch/designs/catalogo-zero.html",
+      "generatedIn": "estados/mobile (2026-12-11)"
+    },
+    {
+      "slug": "catalogo-mobile",
+      "nodeId": "node_2842397775453508739",
+      "title": "Estudo de Inglês — Plano de Estudo C1 (Mobile)",
+      "sourceUri": "screens/plano-de-estudo-mobile/index.html",
+      "deviceType": "MOBILE",
+      "width": 390,
+      "height": 884,
+      "localFile": ".stitch/designs/catalogo-mobile.html",
+      "generatedIn": "estados/mobile (2026-12-11)"
     }
   ],
   "existingCatalogScreens": [
@@ -97,7 +152,8 @@
     "Fase 3 (react-components adaptada): tokens extraidos para .stitch/style-guide.json; codigo sincronizado em app/src/index.css (fontes canonicas via @theme) e app/src/aplicacao/Shell.tsx (largura 1120px).",
     "Screenshots PNG não baixados nesta fase (somente HTML via file_get).",
     "Variantes mobile (390px) e dark (desktop) das 6 telas da fase 2 geradas em 2026-12-11 via MCP v2 (12 telas); HTMLs salvos como .stitch/designs/*-mobile.html e *-dark.html; Inter zerado em todas (verificado).",
-    "Ainda pendentes: telas dedicadas de estados (loading/erro/vazio/desabilitado) e comparacao visual PNG Stitch x app."
+    "Telas de estado geradas em 2026-12-11: estado-coach (5 estados do Coach), estado-roleplay (4 estados), treino-resultado, catalogo-zero e catalogo-mobile (390px).",
+    "Comparacao visual Stitch x app (2026-12-11): PNGs renderizados localmente dos HTMLs do Stitch (projeto sem assets PNG) vs app a 1280x1024 light, em .stitch/designs/cmp-*.png. Divergencias corrigidas no codigo: hierarquia de botoes primarios (CartaoUnidade/SelecaoRolePlay) e acentos serif (CartaoFoco/TextoGradiente). Divergencias aceitas: chrome mock do Stitch, breadcrumb nas telas do app, meta de tempo no card Continuar."
   ],
   "variants": [
     {

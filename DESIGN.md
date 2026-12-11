@@ -182,8 +182,14 @@ via MCP v2) foram geradas as telas que faltavam, em desktop/light:
 HTMLs salvos em `.stitch/designs/` e inventário em `.stitch/metadata.json`.
 Na sequência foram geradas as variantes das 6 telas — mobile (390px) e dark
 (desktop), 12 telas com HTMLs `-mobile`/`-dark` em `.stitch/designs/`.
-Ainda faltam: os estados dedicados (loading/erro/vazio/desabilitado) como
-telas próprias e a comparação visual final PNG × app.
+Em 2026-12-11 foram geradas também as telas de estado (galerias do Coach e
+do role-play/debrief, resultado do treino rápido, catálogo em progresso zero)
+e a variante mobile do catálogo (390px). A comparação visual Stitch × app
+(3 pares a 1280×1024 light, PNGs em `.stitch/designs/cmp-*.png`) confirmou o
+alinhamento de tokens e gerou dois ajustes de hierarquia no código: botão
+primário preenchido só na unidade em andamento (cards de unidade e cenários
+de role-play usam outline) e acentos em Instrument Serif itálica no texto do
+foco salvo e no “C1” do hero. Ainda faltam apenas as combinações mobile+dark.
 
 ## 10. Divergências Stitch × código (decisões antes do congelamento)
 
@@ -195,9 +201,9 @@ telas próprias e a comparação visual final PNG × app.
 - **D2 Dark:** papéis idênticos, valores diferentes — Stitch usa hex nomeados
   (#0a0e16, #181c24, #4cd7f6…); o código usa `oklch` próprios e acentos
   Tailwind sky/amber/emerald no dark.
-- **D3 Cobertura:** PARCIAL — telas principais (aula, prática+coach, treino,
-  role-play seleção/sessão/debrief) e variantes mobile/dark já existem no
-  Stitch; faltam telas dedicadas de estados (loading/erro/vazio) e QA visual PNG.
+- **D3 Cobertura:** PARCIAL — telas principais, variantes mobile/dark, telas
+  de estado e mobile do catálogo existem no Stitch e a comparação visual PNG
+  × app foi feita em 2026-12-11; faltam apenas as combinações mobile+dark.
 - **D4 Design system no Stitch:** `designTheme` vazio; este `DESIGN.md` é a
   primeira especificação (candidato a upload futuro via `upload_design_md`).
 - **D5 Raio:** RESOLVIDA na fase 3 — dark normalizado para 0.7rem, igual ao claro.
