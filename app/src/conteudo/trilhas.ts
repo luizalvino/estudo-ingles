@@ -1,3 +1,4 @@
+import { getLesson } from "./catalogo-aulas.ts"
 import type { LessonProgress } from "@/funcionalidades/progresso/progresso"
 
 export interface StudyUnit {
@@ -18,7 +19,11 @@ export interface StudyTrack {
   icon: "layers" | "target" | "mic"
 }
 
-export const studyTracks: StudyTrack[] = [
+type TrilhaBase = Omit<StudyTrack, "units"> & {
+  units: Array<Omit<StudyUnit, "title">>
+}
+
+const trilhasBase: TrilhaBase[] = [
   {
     id: "base",
     title: "Base sólida",
@@ -29,7 +34,6 @@ export const studyTracks: StudyTrack[] = [
     units: [
       {
         id: "second-conditional",
-        title: "Second Conditional",
         description:
           "Hipóteses no presente e no futuro, do entendimento à fala.",
         theoryId: "second-conditional",
@@ -37,7 +41,6 @@ export const studyTracks: StudyTrack[] = [
       },
       {
         id: "present-perfect-continuous",
-        title: "Present Perfect Continuous",
         description:
           "Duração até o presente: forma, since/for e o contraste com o simple.",
         theoryId: "present-perfect-continuous",
@@ -45,7 +48,6 @@ export const studyTracks: StudyTrack[] = [
       },
       {
         id: "past-time",
-        title: "Past Time",
         description:
           "Narrar o que aconteceu antes de agora: simple, continuous e perfect.",
         theoryId: "past-time",
@@ -63,7 +65,6 @@ export const studyTracks: StudyTrack[] = [
     units: [
       {
         id: "unreal-time",
-        title: "Unreal Time",
         description:
           "Hipóteses irreais, arrependimentos e pedidos educados com naturalidade.",
         theoryId: "unreal-time",
@@ -71,7 +72,6 @@ export const studyTracks: StudyTrack[] = [
       },
       {
         id: "modals",
-        title: "Modals",
         description:
           "Habilidade, permissão, obrigação e certeza — com o grau certo de força.",
         theoryId: "modals",
@@ -90,7 +90,6 @@ export const studyTracks: StudyTrack[] = [
     units: [
       {
         id: "speaking-functions",
-        title: "Fala funcional",
         description:
           "Hedging, discordância educada, ganhar tempo e reformular em tempo real.",
         theoryId: "speaking-functions",
@@ -99,6 +98,14 @@ export const studyTracks: StudyTrack[] = [
     ],
   },
 ]
+
+export const studyTracks: StudyTrack[] = trilhasBase.map((track) => ({
+  ...track,
+  units: track.units.map((unit) => ({
+    ...unit,
+    title: getLesson(unit.theoryId)?.title ?? unit.id,
+  })),
+}))
 
 export const studyUnits = studyTracks.flatMap((track) => track.units)
 

@@ -1,7 +1,9 @@
-import { lessonContents, type LessonContent } from "@/conteudo/conteudo"
+import { lessonContents, type LessonContent } from "../conteudo.ts"
 
 const modals: LessonContent = {
   id: "modals",
+  title: "Modals",
+  description: "Habilidade, permissão, obrigação e certeza: nuance para falar",
   intro:
     "Modais e semi-modais dão nuance à fala: habilidade, permissão, obrigação, conselho e graus de certeza. Conteúdo baseado na Unit 9 (Modals and semi-modals) do livro Destination C1–C2.",
   sections: [

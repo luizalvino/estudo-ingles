@@ -1,7 +1,9 @@
-import { lessonContents, type LessonContent } from "@/conteudo/conteudo"
+import { lessonContents, type LessonContent } from "../conteudo.ts"
 
 const speakingFunctions: LessonContent = {
   id: "speaking-functions",
+  title: "Fala funcional",
+  description: "Hedging, discordância educada, ganhar tempo e reformular",
   intro:
     "As funções de fala que sustentam uma conversa C1: suavizar opiniões, discordar com educação, ganhar tempo, reformular e conectar ideias. Conteúdo autoral baseado em expressões recorrentes de inglês C1.",
   sections: [

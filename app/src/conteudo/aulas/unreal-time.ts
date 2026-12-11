@@ -1,7 +1,9 @@
-import { lessonContents, type LessonContent } from "@/conteudo/conteudo"
+import { lessonContents, type LessonContent } from "../conteudo.ts"
 
 const unrealTime: LessonContent = {
   id: "unreal-time",
+  title: "Unreal Time",
+  description: "Hipóteses, arrependimentos e pedidos educados: wish, it's time e as if",
   intro:
     "Unreal time é a gramática das hipóteses, dos arrependimentos e dos pedidos educados — o que mais sinaliza C1 na fala. Conteúdo baseado na Unit 13 (Unreal time) do livro Destination C1–C2.",
   sections: [

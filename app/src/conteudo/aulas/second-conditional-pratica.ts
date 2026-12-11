@@ -1,7 +1,9 @@
-import { lessonContents, type LessonContent } from "@/conteudo/conteudo"
+import { lessonContents, type LessonContent } from "../conteudo.ts"
 
 const secondConditionalPractice: LessonContent = {
   id: "second-conditional-pratica",
+  title: "Second Conditional na prática",
+  description: "Treino pesado com correção imediata: aquecimento, quiz e reescritas",
   intro:
     "Treino pesado de second conditional com correção imediata: aquecimento, quiz de múltipla escolha e reescritas. Conteúdo baseado nos exercícios G, H e J da Unit 11 (Conditionals) do livro Destination C1–C2.",
   sections: [

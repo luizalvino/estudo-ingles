@@ -1,7 +1,9 @@
-import { lessonContents, type LessonContent } from "@/conteudo/conteudo"
+import { lessonContents, type LessonContent } from "../conteudo.ts"
 
 const pastTimePractice: LessonContent = {
   id: "past-time-pratica",
+  title: "Past Time na prática",
+  description: "Treino pesado com correção imediata: aquecimento, quiz e completions",
   intro:
     "Treino de past time com correção imediata: aquecimento, quiz de múltipla escolha e completions longas. Conteúdo baseado nos exercícios A, B, D, F e H da Unit 3 (Past time) do livro Destination C1–C2.",
   sections: [

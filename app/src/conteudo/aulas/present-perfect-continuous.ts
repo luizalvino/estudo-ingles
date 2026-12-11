@@ -1,7 +1,9 @@
-import { lessonContents, type LessonContent } from "@/conteudo/conteudo"
+import { lessonContents, type LessonContent } from "../conteudo.ts"
 
 const presentPerfectContinuous: LessonContent = {
   id: "present-perfect-continuous",
+  title: "Present Perfect Continuous",
+  description: "Ações em duração até o presente: forma, since/for e simple vs continuous",
   intro:
     "O present perfect continuous fala de ações e situações que vêm acontecendo até o presente — com ênfase na duração. Conteúdo baseado na Unit 1 (Present time) do livro Destination C1–C2.",
   sections: [

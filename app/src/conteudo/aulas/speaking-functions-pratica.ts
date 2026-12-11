@@ -1,7 +1,9 @@
-import { lessonContents, type LessonContent } from "@/conteudo/conteudo"
+import { lessonContents, type LessonContent } from "../conteudo.ts"
 
 const speakingFunctionsPractice: LessonContent = {
   id: "speaking-functions-pratica",
+  title: "Fala funcional na prática",
+  description: "Quiz de adequação e bloco de fala para conversar em C1",
   intro:
     "Treino das funções de fala C1: hedging, discordância educada, ganhar tempo, reformular e conectar. Aquecimento, quiz de adequação e bloco de fala.",
   sections: [

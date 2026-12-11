@@ -1,71 +1,46 @@
-export interface LessonMeta {
-  id: string
-  title: string
-  description: string
-}
+import { lessonContents, type LessonMeta } from "./conteudo.ts"
 
-export const lessons: LessonMeta[] = [
-  {
-    id: "second-conditional",
-    title: "Second Conditional",
-    description: "Situações hipotéticas no presente e no futuro",
-  },
-  {
-    id: "second-conditional-pratica",
-    title: "Second Conditional na prática",
-    description: "Treino pesado com correção imediata: aquecimento, quiz e reescritas",
-  },
-  {
-    id: "present-perfect-continuous",
-    title: "Present Perfect Continuous",
-    description: "Ações em duração até o presente: forma, since/for e simple vs continuous",
-  },
-  {
-    id: "present-perfect-continuous-pratica",
-    title: "Present Perfect Continuous na prática",
-    description: "Treino pesado com correção imediata: aquecimento, quiz e diálogos",
-  },
-  {
-    id: "past-time",
-    title: "Past Time",
-    description: "Past simple, continuous e perfect: narrar o que aconteceu antes de agora",
-  },
-  {
-    id: "past-time-pratica",
-    title: "Past Time na prática",
-    description: "Treino pesado com correção imediata: aquecimento, quiz e completions",
-  },
-  {
-    id: "unreal-time",
-    title: "Unreal Time",
-    description: "Hipóteses, arrependimentos e pedidos educados: wish, it's time e as if",
-  },
-  {
-    id: "unreal-time-pratica",
-    title: "Unreal Time na prática",
-    description: "Aquecimento, quiz e bloco de fala para treinar hipóteses e polidez",
-  },
-  {
-    id: "modals",
-    title: "Modals",
-    description: "Habilidade, permissão, obrigação e certeza: nuance para falar",
-  },
-  {
-    id: "modals-pratica",
-    title: "Modals na prática",
-    description: "Aquecimento, quiz e bloco de fala com modais e semi-modais",
-  },
-  {
-    id: "speaking-functions",
-    title: "Fala funcional",
-    description: "Hedging, discordância educada, ganhar tempo e reformular",
-  },
-  {
-    id: "speaking-functions-pratica",
-    title: "Fala funcional na prática",
-    description: "Quiz de adequação e bloco de fala para conversar em C1",
-  },
-]
+import "./aulas/second-conditional.ts"
+import "./aulas/second-conditional-pratica.ts"
+import "./aulas/present-perfect-continuous.ts"
+import "./aulas/present-perfect-continuous-pratica.ts"
+import "./aulas/past-time.ts"
+import "./aulas/past-time-pratica.ts"
+import "./aulas/unreal-time.ts"
+import "./aulas/unreal-time-pratica.ts"
+import "./aulas/modals.ts"
+import "./aulas/modals-pratica.ts"
+import "./aulas/speaking-functions.ts"
+import "./aulas/speaking-functions-pratica.ts"
+
+export type { LessonMeta }
+
+const ORDEM_DAS_AULAS = [
+  "second-conditional",
+  "second-conditional-pratica",
+  "present-perfect-continuous",
+  "present-perfect-continuous-pratica",
+  "past-time",
+  "past-time-pratica",
+  "unreal-time",
+  "unreal-time-pratica",
+  "modals",
+  "modals-pratica",
+  "speaking-functions",
+  "speaking-functions-pratica",
+] as const
+
+export const lessons: LessonMeta[] = ORDEM_DAS_AULAS.map((id) => {
+  const content = lessonContents[id]
+  if (!content) {
+    throw new Error(`Aula registrada sem conteúdo: ${id}`)
+  }
+  return {
+    id: content.id,
+    title: content.title,
+    description: content.description,
+  }
+})
 
 export function getLesson(id: string): LessonMeta | undefined {
   return lessons.find((lesson) => lesson.id === id)

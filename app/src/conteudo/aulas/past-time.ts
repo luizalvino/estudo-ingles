@@ -1,7 +1,9 @@
-import { lessonContents, type LessonContent } from "@/conteudo/conteudo"
+import { lessonContents, type LessonContent } from "../conteudo.ts"
 
 const pastTime: LessonContent = {
   id: "past-time",
+  title: "Past Time",
+  description: "Past simple, continuous e perfect: narrar o que aconteceu antes de agora",
   intro:
     "O past time cobre o que aconteceu antes de agora: past simple, past continuous, past perfect (simple e continuous) e hábitos no passado. Conteúdo baseado na Unit 3 (Past time) do livro Destination C1–C2.",
   sections: [

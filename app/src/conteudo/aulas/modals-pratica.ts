@@ -1,7 +1,9 @@
-import { lessonContents, type LessonContent } from "@/conteudo/conteudo"
+import { lessonContents, type LessonContent } from "../conteudo.ts"
 
 const modalsPractice: LessonContent = {
   id: "modals-pratica",
+  title: "Modals na prática",
+  description: "Aquecimento, quiz e bloco de fala com modais e semi-modais",
   intro:
     "Treino de modais com correção imediata e bloco de fala: aquecimento, quiz e prompts para dizer em voz alta. Conteúdo baseado na Unit 9 (Modals and semi-modals) do livro Destination C1–C2.",
   sections: [

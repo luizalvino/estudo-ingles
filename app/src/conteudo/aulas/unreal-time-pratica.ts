@@ -1,7 +1,9 @@
-import { lessonContents, type LessonContent } from "@/conteudo/conteudo"
+import { lessonContents, type LessonContent } from "../conteudo.ts"
 
 const unrealTimePractice: LessonContent = {
   id: "unreal-time-pratica",
+  title: "Unreal Time na prática",
+  description: "Aquecimento, quiz e bloco de fala para treinar hipóteses e polidez",
   intro:
     "Treino de unreal time com correção imediata e bloco de fala: aquecimento, quiz e prompts para dizer em voz alta. Conteúdo baseado na Unit 13 (Unreal time) do livro Destination C1–C2.",
   sections: [

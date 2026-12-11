@@ -32,8 +32,13 @@ export interface LessonSection {
   exercises?: LessonExercise[]
 }
 
-export interface LessonContent {
+export interface LessonMeta {
   id: string
+  title: string
+  description: string
+}
+
+export interface LessonContent extends LessonMeta {
   intro: string
   sections: LessonSection[]
 }

@@ -1,7 +1,9 @@
-import { lessonContents, type LessonContent } from "@/conteudo/conteudo"
+import { lessonContents, type LessonContent } from "../conteudo.ts"
 
 const presentPerfectContinuousPractice: LessonContent = {
   id: "present-perfect-continuous-pratica",
+  title: "Present Perfect Continuous na prática",
+  description: "Treino pesado com correção imediata: aquecimento, quiz e diálogos",
   intro:
     "Treino pesado de present perfect continuous com correção imediata: aquecimento, quiz de múltipla escolha e diálogos. Conteúdo baseado nos exercícios E, G e H da Unit 1 (Present time) do livro Destination C1–C2.",
   sections: [

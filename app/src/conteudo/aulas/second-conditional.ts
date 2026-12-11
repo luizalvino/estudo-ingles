@@ -1,7 +1,9 @@
-import { lessonContents, type LessonContent } from "@/conteudo/conteudo"
+import { lessonContents, type LessonContent } from "../conteudo.ts"
 
 const secondConditional: LessonContent = {
   id: "second-conditional",
+  title: "Second Conditional",
+  description: "Situações hipotéticas no presente e no futuro",
   intro:
     "O second conditional fala de situações hipotéticas no presente ou no futuro — coisas imaginárias, improváveis ou conselhos. Conteúdo baseado na Unit 11 (Conditionals) do livro Destination C1–C2.",
   sections: [
