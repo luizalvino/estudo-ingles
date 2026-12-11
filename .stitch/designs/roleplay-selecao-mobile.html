@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Estudo de Inglês — Prática de fala (Mobile)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../design-systems/light-theme/tailwind.config.js"></script>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body text-body-md antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- 1. Slim Top Bar -->
+  <header class="w-full bg-surface-bright border-b border-outline-variant sticky top-0 z-30">
+    <div class="w-full max-w-md mx-auto px-space-md py-space-sm flex items-center justify-between gap-space-sm">
+      <a href="../plano-de-estudo-c1-light-v2/index.html" class="min-h-11 inline-flex items-center gap-space-sm font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change">
+        <span class="w-2.5 h-2.5 rounded-full bg-primary-container inline-block shrink-0"></span>
+        <span data-design-text-token="title-md">Estudo de Inglês</span>
+      </a>
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Alternar tema"
+        onclick="toggleThemeHint()"
+        class="min-h-11 inline-flex items-center gap-space-sm px-3 py-2 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md hover:text-on-surface hover:border-primary transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dark_mode</span>
+        <span data-design-text-token="label-md" id="theme-toggle-label">Tema claro</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Single-Column Mobile Content -->
+  <main class="w-full max-w-md mx-auto px-space-md pt-space-md pb-space-xl flex-1 flex flex-col gap-space-lg">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-x-space-sm gap-y-space-xs font-label text-label-md text-on-surface-variant">
+      <a href="../plano-de-estudo-c1-light-v2/index.html" class="min-h-11 inline-flex items-center hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Plano de Estudo</a>
+      <span aria-hidden="true">/</span>
+      <a href="../plano-de-estudo-c1-light-v2/index.html#roleplay" class="min-h-11 inline-flex items-center hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Conversação</a>
+      <span aria-hidden="true">/</span>
+      <span class="min-h-11 inline-flex items-center text-on-surface" data-design-text-token="label-md">Prática de fala</span>
+    </nav>
+
+    <!-- 2. Hero Split (Stacked Single Column on Mobile) -->
+    <section class="grid grid-cols-1 gap-space-md">
+      <!-- Top: Headline + Explanation -->
+      <div class="flex flex-col gap-space-sm">
+        <span class="font-mono text-mono-sm text-tertiary uppercase tracking-widest" data-design-text-token="mono-sm">ROLE-PLAY C1</span>
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">Prática de fala</h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          Converse em cenários reais sem interrupções. O feedback completo chega apenas no debrief final, após 6 turnos de diálogo.
+        </p>
+      </div>
+
+      <!-- Below: Foco atual Card -->
+      <aside
+        id="focus-card"
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="bg-surface-container-low border border-tertiary/40 rounded-xl p-space-md flex flex-col gap-space-md shadow-sm"
+      >
+        <div class="flex flex-col gap-space-sm">
+          <div class="flex items-center justify-between gap-space-sm">
+            <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="mono-sm">FOCO ATUAL</span>
+            <span
+              id="focus-source"
+              data-component-id="badge-success"
+              data-component-type="badge"
+              data-component-variant="success"
+              role="status"
+              class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-fixed border border-tertiary/30 text-tertiary font-label text-label-sm shrink-0"
+            >
+              <span data-design-text-token="label-sm">Reunião de equipe</span>
+            </span>
+          </div>
+          <p id="focus-text" class="font-display italic text-pull-quote text-on-surface text-pretty" data-design-text-token="pull-quote">
+            Use “I suppose” e “sort of” ao discordar
+          </p>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Foco salvo para suavizar discordâncias e manter o tom diplomático durante a conversa.
+          </p>
+        </div>
+
+        <div id="focus-actions" class="pt-space-md border-t border-outline-variant flex flex-col gap-space-sm">
+          <button
+            type="button"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="w-full min-h-11 inline-flex items-center justify-center gap-space-sm px-5 py-2.5 rounded-lg bg-tertiary-container text-on-tertiary-container font-label text-label-lg hover:brightness-105 active:scale-95 transition-all duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Praticar com foco</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+          </button>
+          <button
+            type="button"
+            onclick="clearFocus()"
+            data-component-id="button-tertiary"
+            data-component-type="button"
+            data-component-variant="tertiary"
+            class="w-full min-h-11 inline-flex items-center justify-center px-3 py-2 rounded-lg text-on-surface-variant font-label text-label-md hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-md">Limpar foco</span>
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 3. Scenario Grid (Collapsed to Single Column on Mobile) -->
+    <section class="flex flex-col gap-space-md">
+      <div class="flex items-baseline justify-between gap-space-sm">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Escolha um cenário</h2>
+        <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">4 cenários disponíveis</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-space-md">
+        <!-- Scenario 1: Entrevista de emprego -->
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm hover:border-primary transition-colors duration-state-change"
+        >
+          <div class="flex items-start gap-space-md">
+            <div class="w-11 h-11 rounded-xl bg-primary-fixed border border-primary/30 flex items-center justify-center text-primary shrink-0">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">work</span>
+            </div>
+            <div class="flex flex-col gap-space-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Entrevista de emprego</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Defenda conquistas anteriores e responda perguntas comportamentais com impacto.
+              </p>
+            </div>
+          </div>
+          <div class="pt-space-md border-t border-outline-variant flex flex-col gap-space-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">6 turnos · microfone opcional</span>
+            <button type="button" class="w-full min-h-11 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label text-label-md hover:brightness-105 active:scale-95 transition-all duration-state-change">
+              <span data-design-text-token="label-md">Iniciar conversa</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Scenario 2: Reunião de equipe -->
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm hover:border-tertiary transition-colors duration-state-change"
+        >
+          <div class="flex items-start gap-space-md">
+            <div class="w-11 h-11 rounded-xl bg-tertiary-fixed border border-tertiary/30 flex items-center justify-center text-tertiary shrink-0">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">groups</span>
+            </div>
+            <div class="flex flex-col gap-space-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Reunião de equipe</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Negocie prazos, alinhe prioridades e discorde de forma diplomática em equipe.
+              </p>
+            </div>
+          </div>
+          <div class="pt-space-md border-t border-outline-variant flex flex-col gap-space-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">6 turnos · microfone opcional</span>
+            <button type="button" class="w-full min-h-11 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label text-label-md hover:brightness-105 active:scale-95 transition-all duration-state-change">
+              <span data-design-text-token="label-md">Iniciar conversa</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Scenario 3: Problema com atendimento -->
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm hover:border-secondary transition-colors duration-state-change"
+        >
+          <div class="flex items-start gap-space-md">
+            <div class="w-11 h-11 rounded-xl bg-secondary-fixed border border-secondary/30 flex items-center justify-center text-secondary shrink-0">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">support_agent</span>
+            </div>
+            <div class="flex flex-col gap-space-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Problema com atendimento</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Resolva cobranças indevidas ou atrasos mantendo firmeza, clareza e polidez.
+              </p>
+            </div>
+          </div>
+          <div class="pt-space-md border-t border-outline-variant flex flex-col gap-space-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">6 turnos · microfone opcional</span>
+            <button type="button" class="w-full min-h-11 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label text-label-md hover:brightness-105 active:scale-95 transition-all duration-state-change">
+              <span data-design-text-token="label-md">Iniciar conversa</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Scenario 4: Small talk profissional -->
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm hover:border-primary transition-colors duration-state-change"
+        >
+          <div class="flex items-start gap-space-md">
+            <div class="w-11 h-11 rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface shrink-0">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">forum</span>
+            </div>
+            <div class="flex flex-col gap-space-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Small talk profissional</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Quebre o gelo antes de reuniões e conduza conversas naturais em networking.
+              </p>
+            </div>
+          </div>
+          <div class="pt-space-md border-t border-outline-variant flex flex-col gap-space-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">6 turnos · microfone opcional</span>
+            <button type="button" class="w-full min-h-11 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label text-label-md hover:brightness-105 active:scale-95 transition-all duration-state-change">
+              <span data-design-text-token="label-md">Iniciar conversa</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. How-It-Works Strip (Single Column on Mobile) -->
+    <section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm">
+      <h2 class="font-label text-label-sm text-on-surface-variant uppercase tracking-widest" data-design-text-token="label-sm">COMO FUNCIONA</h2>
+      <div class="grid grid-cols-1 gap-space-md">
+        <div class="flex items-start gap-space-sm">
+          <span class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface inline-flex items-center justify-center font-label text-label-md shrink-0" data-design-text-token="label-md">1</span>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            <strong class="text-on-surface">Converse por 6 turnos</strong> sem interrupções para testar sua fluidez real.
+          </p>
+        </div>
+
+        <div class="flex items-start gap-space-sm">
+          <span class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface inline-flex items-center justify-center font-label text-label-md shrink-0" data-design-text-token="label-md">2</span>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            <strong class="text-on-surface">Receba o debrief</strong> com correções pontuais e nível estimado.
+          </p>
+        </div>
+
+        <div class="flex items-start gap-space-sm">
+          <span class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface inline-flex items-center justify-center font-label text-label-md shrink-0" data-design-text-token="label-md">3</span>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            <strong class="text-on-surface">Salve um foco</strong> para praticar o ponto exato na próxima conversa.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function clearFocus() {
+      const card = document.getElementById('focus-card');
+      const source = document.getElementById('focus-source');
+      const text = document.getElementById('focus-text');
+      const actions = document.getElementById('focus-actions');
+      if (card && source && text && actions) {
+        source.textContent = 'Nenhum foco ativo';
+        text.textContent = 'Nenhum foco salvo no momento. Escolha um cenário abaixo para começar.';
+        actions.innerHTML = '<span class="font-body text-body-sm text-on-surface-variant">Você pode salvar um novo foco ao final do próximo debrief.</span>';
+      }
+    }
+
+    function toggleThemeHint() {
+      const label = document.getElementById('theme-toggle-label');
+      if (label) {
+        label.textContent = label.textContent === 'Tema claro' ? 'Tema claro ativo' : 'Tema claro';
+      }
+    }
+  </script>
+</body>
+</html>

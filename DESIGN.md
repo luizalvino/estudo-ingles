@@ -180,8 +180,10 @@ via MCP v2) foram geradas as telas que faltavam, em desktop/light:
 - Debrief (nível estimado, correções, próximo foco) — `node_4870325224951848085`
 
 HTMLs salvos em `.stitch/designs/` e inventário em `.stitch/metadata.json`.
-Ainda faltam: variantes mobile/dark das telas novas e os estados dedicados
-(loading/erro/vazio/desabilitado) como telas próprias.
+Na sequência foram geradas as variantes das 6 telas — mobile (390px) e dark
+(desktop), 12 telas com HTMLs `-mobile`/`-dark` em `.stitch/designs/`.
+Ainda faltam: os estados dedicados (loading/erro/vazio/desabilitado) como
+telas próprias e a comparação visual final PNG × app.
 
 ## 10. Divergências Stitch × código (decisões antes do congelamento)
 
@@ -193,8 +195,9 @@ Ainda faltam: variantes mobile/dark das telas novas e os estados dedicados
 - **D2 Dark:** papéis idênticos, valores diferentes — Stitch usa hex nomeados
   (#0a0e16, #181c24, #4cd7f6…); o código usa `oklch` próprios e acentos
   Tailwind sky/amber/emerald no dark.
-- **D3 Cobertura:** Stitch só tem o catálogo; aula/coach/role-play/debrief e
-  estados não existem como telas — gerar nas fases seguintes.
+- **D3 Cobertura:** PARCIAL — telas principais (aula, prática+coach, treino,
+  role-play seleção/sessão/debrief) e variantes mobile/dark já existem no
+  Stitch; faltam telas dedicadas de estados (loading/erro/vazio) e QA visual PNG.
 - **D4 Design system no Stitch:** `designTheme` vazio; este `DESIGN.md` é a
   primeira especificação (candidato a upload futuro via `upload_design_md`).
 - **D5 Raio:** RESOLVIDA na fase 3 — dark normalizado para 0.7rem, igual ao claro.

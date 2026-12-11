@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Estudo de Inglês — Treino rápido (Mobile)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../design-systems/light-theme/tailwind.config.js"></script>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body text-body-md antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- 1. Focused Session Header -->
+  <header class="w-full bg-surface-bright border-b border-outline-variant sticky top-0 z-30">
+    <div class="w-full max-w-md mx-auto px-space-md py-space-sm flex flex-col gap-space-sm">
+      <div class="flex items-center justify-between gap-space-sm">
+        <div class="flex items-center gap-space-sm">
+          <a
+            href="../second-conditional-practice-mobile/index.html"
+            aria-label="Fechar treino rápido"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            class="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors duration-state-change shrink-0"
+          >
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </a>
+          <div class="flex flex-col">
+            <h1 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Treino rápido</h1>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Base sólida · Second Conditional</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Score Line -->
+      <div class="w-full inline-flex items-center justify-center gap-space-sm px-3.5 py-1.5 rounded-lg bg-surface-container border border-outline-variant tabular-nums">
+        <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Acertos: 4</span>
+        <span class="text-on-surface-variant" aria-hidden="true">·</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Erros: 1</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Single-Column Mobile Drill Container -->
+  <main class="w-full max-w-md mx-auto px-space-md py-space-lg flex-1 flex flex-col justify-center gap-space-lg">
+
+    <!-- 2. Per-Question Countdown -->
+    <section aria-label="Temporizador por questão" class="flex flex-col gap-space-sm">
+      <div class="flex items-baseline justify-between gap-space-md">
+        <div class="inline-flex items-center gap-1.5 text-on-surface-variant">
+          <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">timer</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Tempo por questão</span>
+        </div>
+        <span class="font-mono text-mono-lg text-primary tabular-nums" style="font-variant-numeric: tabular-nums;" data-design-text-token="mono-lg">0:17</span>
+      </div>
+      <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+        <div class="h-full bg-primary-container rounded-full" style="width: 57%;"></div>
+      </div>
+    </section>
+
+    <!-- 3. Current Exercise Card (Centered, Large) -->
+    <section
+      data-component-id="card-elevated"
+      data-component-type="card"
+      data-component-variant="elevated"
+      class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm"
+    >
+      <div class="flex items-center justify-between gap-space-sm">
+        <span class="font-mono text-mono-sm text-primary uppercase tracking-widest tabular-nums" data-design-text-token="mono-sm">
+          QUESTÃO 3 DE 12
+        </span>
+        <span
+          data-component-id="badge-status"
+          data-component-type="badge"
+          data-component-variant="status"
+          role="status"
+          class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-fixed border border-primary/30 text-primary font-label text-label-sm shrink-0"
+        >
+          <span data-design-text-token="label-sm">Complete a lacuna</span>
+        </span>
+      </div>
+
+      <!-- English Prompt with Blank -->
+      <div class="py-space-xs">
+        <p class="font-headline text-headline-sm text-on-surface text-pretty" data-design-text-token="headline-sm">
+          If the board <span class="inline-block min-w-24 border-b-2 border-primary px-space-xs text-center text-primary">________</span> the proposal today, we would launch the pilot next quarter.
+        </p>
+      </div>
+
+      <!-- Large Tappable Answer Option Rows (One visually focused, >= 44px tall) -->
+      <div class="flex flex-col gap-space-sm" role="radiogroup" aria-label="Opções de resposta">
+        <!-- Visually Focused Option -->
+        <button
+          type="button"
+          role="radio"
+          aria-checked="true"
+          onclick="selectDrillOption(this)"
+          class="drill-option w-full min-h-11 text-left px-space-md py-space-md rounded-xl bg-primary-fixed/60 border-2 border-primary ring-2 ring-primary/20 text-on-surface flex items-center justify-between gap-space-sm transition-all duration-state-change"
+        >
+          <div class="flex items-center gap-space-md">
+            <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center font-mono text-mono-md shrink-0" data-design-text-token="mono-md">1</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">approved</span>
+          </div>
+          <span class="font-label text-label-sm text-primary shrink-0" data-design-text-token="label-sm">Selecionada</span>
+        </button>
+
+        <button
+          type="button"
+          role="radio"
+          aria-checked="false"
+          onclick="selectDrillOption(this)"
+          class="drill-option w-full min-h-11 text-left px-space-md py-space-md rounded-xl bg-surface-container border border-outline-variant text-on-surface hover:border-primary transition-all duration-state-change flex items-center justify-between gap-space-sm"
+        >
+          <div class="flex items-center gap-space-md">
+            <span class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant inline-flex items-center justify-center font-mono text-mono-md shrink-0" data-design-text-token="mono-md">2</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">would approve</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          role="radio"
+          aria-checked="false"
+          onclick="selectDrillOption(this)"
+          class="drill-option w-full min-h-11 text-left px-space-md py-space-md rounded-xl bg-surface-container border border-outline-variant text-on-surface hover:border-primary transition-all duration-state-change flex items-center justify-between gap-space-sm"
+        >
+          <div class="flex items-center gap-space-md">
+            <span class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant inline-flex items-center justify-center font-mono text-mono-md shrink-0" data-design-text-token="mono-md">3</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">approves</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          role="radio"
+          aria-checked="false"
+          onclick="selectDrillOption(this)"
+          class="drill-option w-full min-h-11 text-left px-space-md py-space-md rounded-xl bg-surface-container border border-outline-variant text-on-surface hover:border-primary transition-all duration-state-change flex items-center justify-between gap-space-sm"
+        >
+          <div class="flex items-center gap-space-md">
+            <span class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant inline-flex items-center justify-center font-mono text-mono-md shrink-0" data-design-text-token="mono-md">4</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">had approved</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Footer: Streak Indicator & Auto-Advance Hint -->
+    <footer class="flex flex-col items-center justify-center gap-space-sm pt-space-xs">
+      <div
+        data-component-id="badge-warning"
+        data-component-type="badge"
+        data-component-variant="warning"
+        role="status"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-fixed border border-secondary/30 text-secondary font-mono text-mono-sm tabular-nums"
+      >
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+        <span data-design-text-token="mono-sm">Sequência atual: 3 acertos</span>
+      </div>
+
+      <p class="font-body text-body-sm text-on-surface-variant text-center" data-design-text-token="body-sm">
+        Tempo esgotado avança automaticamente
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    function selectDrillOption(selectedBtn) {
+      const options = document.querySelectorAll('.drill-option');
+      options.forEach((btn) => {
+        btn.setAttribute('aria-checked', 'false');
+        btn.classList.remove('bg-primary-fixed/60', 'border-2', 'border-primary', 'ring-2', 'ring-primary/20');
+        btn.classList.add('bg-surface-container', 'border', 'border-outline-variant');
+        const badge = btn.querySelector('span:last-child');
+        if (badge && badge.textContent.trim() === 'Selecionada') {
+          badge.remove();
+        }
+      });
+
+      selectedBtn.setAttribute('aria-checked', 'true');
+      selectedBtn.classList.remove('bg-surface-container', 'border', 'border-outline-variant');
+      selectedBtn.classList.add('bg-primary-fixed/60', 'border-2', 'border-primary', 'ring-2', 'ring-primary/20');
+
+      const tag = document.createElement('span');
+      tag.className = 'font-label text-label-sm text-primary shrink-0';
+      tag.setAttribute('data-design-text-token', 'label-sm');
+      tag.textContent = 'Selecionada';
+      selectedBtn.appendChild(tag);
+    }
+  </script>
+</body>
+</html>

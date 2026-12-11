@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Estudo de Inglês — Second Conditional (Aula Mobile)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../design-systems/light-theme/tailwind.config.js"></script>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body text-body-md antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- 1. Slim Top Bar -->
+  <header class="w-full bg-surface-bright border-b border-outline-variant sticky top-0 z-30">
+    <div class="w-full max-w-md mx-auto px-space-md py-space-sm flex items-center justify-between gap-space-sm">
+      <a href="../plano-de-estudo-c1-light-v2/index.html" class="min-h-11 inline-flex items-center gap-space-sm font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change">
+        <span class="w-2.5 h-2.5 rounded-full bg-primary-container inline-block shrink-0"></span>
+        <span data-design-text-token="title-md">Estudo de Inglês</span>
+      </a>
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Alternar tema"
+        onclick="toggleThemeHint()"
+        class="min-h-11 inline-flex items-center gap-space-sm px-3 py-2 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md hover:text-on-surface hover:border-primary transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dark_mode</span>
+        <span data-design-text-token="label-md" id="theme-toggle-label">Tema claro</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Single-Column Mobile Editorial Container -->
+  <main class="w-full max-w-md mx-auto px-space-md pt-space-md pb-space-xl flex-1 flex flex-col gap-space-lg">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-x-space-sm gap-y-space-xs font-label text-label-md text-on-surface-variant">
+      <a href="../plano-de-estudo-c1-light-v2/index.html" class="min-h-11 inline-flex items-center hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Plano de Estudo</a>
+      <span aria-hidden="true">/</span>
+      <a href="../plano-de-estudo-c1-light-v2/index.html#tracks" class="min-h-11 inline-flex items-center hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Base sólida</a>
+      <span aria-hidden="true">/</span>
+      <span class="min-h-11 inline-flex items-center text-on-surface" data-design-text-token="label-md">Second Conditional</span>
+    </nav>
+
+    <!-- 2. Lesson Header -->
+    <section class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm">
+      <div class="flex flex-col gap-space-sm">
+        <p class="font-mono text-mono-sm text-primary uppercase tracking-widest" data-design-text-token="mono-sm">AULA — TEORIA</p>
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">Second Conditional</h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          Hipóteses improváveis ou imaginárias no presente e no futuro com precisão C1.
+        </p>
+      </div>
+
+      <!-- Unit Progress & Actions (Single Column) -->
+      <div class="pt-space-md border-t border-outline-variant flex flex-col gap-space-md">
+        <div class="flex flex-wrap items-center gap-space-sm">
+          <span
+            data-component-id="badge-status"
+            data-component-type="badge"
+            data-component-variant="status"
+            role="status"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed border border-primary/30 text-primary font-label text-label-sm"
+          >
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            <span data-design-text-token="label-sm">Teoria concluída</span>
+          </span>
+          <span
+            data-component-id="badge-warning"
+            data-component-type="badge"
+            data-component-variant="warning"
+            role="status"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed border border-secondary/30 text-secondary font-label text-label-sm"
+          >
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">pending</span>
+            <span data-design-text-token="label-sm">Prática pendente</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <button
+            id="complete-lesson-btn"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="button"
+            onclick="markLessonComplete()"
+            class="w-full min-h-11 inline-flex items-center justify-center gap-space-sm px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label text-label-lg hover:brightness-105 active:scale-95 transition-all duration-state-change"
+          >
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">task_alt</span>
+            <span data-design-text-token="label-lg" id="complete-lesson-label">Marcar como concluída</span>
+          </button>
+          <a
+            href="#next-lesson"
+            class="w-full min-h-11 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-surface-container border border-outline-variant text-primary font-label text-label-lg hover:border-primary transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Próxima aula</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Lesson Body: Numbered Theory Sections -->
+    <article class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-lg shadow-sm">
+      <section class="flex flex-col gap-space-sm">
+        <h2 class="font-headline text-headline-sm text-on-surface text-balance" data-design-text-token="headline-sm">
+          1. Quando usar a Second Conditional
+        </h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Usamos a Second Conditional para falar de situações hipotéticas, improváveis ou contrárias aos fatos no presente ou no futuro. Em contextos profissionais ou entrevistas C1, ela permite apresentar recomendações diplomáticas e analisar cenários sem soar categórico demais.
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-space-sm">
+        <h2 class="font-headline text-headline-sm text-on-surface text-balance" data-design-text-token="headline-sm">
+          2. Estrutura base e variações naturais
+        </h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          A estrutura padrão segue o padrão <span class="inline-block px-2 py-0.5 rounded bg-primary-fixed text-primary font-mono text-mono-sm">if + past simple, would + infinitive</span>. Embora a oração com <em>if</em> use o verbo no passado simples, o sentido temporal é presente ou futuro — o passado indica distanciamento da realidade, não tempo decorrido.
+        </p>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          No registro formal e escrito do nível C1, prefira <em>were</em> para todas as pessoas após <em>if</em> (como em <em>If I were in charge</em>) e alterne <em>would</em> com <em>could</em> ou <em>might</em> quando quiser expressar possibilidade ou capacidade em vez de certeza.
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-space-sm">
+        <h2 class="font-headline text-headline-sm text-on-surface text-balance" data-design-text-token="headline-sm">
+          3. Atenção ao interferente do português
+        </h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Em português, combinamos o pretérito imperfeito do subjuntivo com o futuro do pretérito (“Se eu tivesse..., viajaria...”). Um erro comum é repetir <em>would</em> dentro da oração iniciada por <em>if</em>. Mantenha sempre o Past Simple na condição e reserve <em>would</em> apenas para a consequência.
+        </p>
+      </section>
+    </article>
+
+    <!-- 4. Examples (Single Column) -->
+    <section class="flex flex-col gap-space-md">
+      <div class="flex items-baseline justify-between gap-space-sm">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Exemplos em contexto</h2>
+        <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">Inglês ↔ Português</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-space-md">
+        <!-- Example 1 (Required pair) -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm"
+        >
+          <div class="flex flex-col gap-space-sm">
+            <span class="font-mono text-mono-sm text-primary uppercase tracking-wider" data-design-text-token="mono-sm">USO COTIDIANO</span>
+            <p class="font-display italic text-pull-quote text-on-surface text-pretty" data-design-text-token="pull-quote">
+              “If I had more time, I would travel more.”
+            </p>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant pt-space-sm border-t border-outline-variant text-pretty" data-design-text-token="body-md">
+            Se eu tivesse mais tempo, viajaria mais.
+          </p>
+        </article>
+
+        <!-- Example 2 -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm"
+        >
+          <div class="flex flex-col gap-space-sm">
+            <span class="font-mono text-mono-sm text-primary uppercase tracking-wider" data-design-text-token="mono-sm">REGISTRO C1 · WERE</span>
+            <p class="font-display italic text-pull-quote text-on-surface text-pretty" data-design-text-token="pull-quote">
+              “If she were leading the negotiation, the terms would be far clearer.”
+            </p>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant pt-space-sm border-t border-outline-variant text-pretty" data-design-text-token="body-md">
+            Se ela estivesse conduzindo a negociação, os termos seriam bem mais claros.
+          </p>
+        </article>
+
+        <!-- Example 3 -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm"
+        >
+          <div class="flex flex-col gap-space-sm">
+            <span class="font-mono text-mono-sm text-primary uppercase tracking-wider" data-design-text-token="mono-sm">POSSIBILIDADE · COULD</span>
+            <p class="font-display italic text-pull-quote text-on-surface text-pretty" data-design-text-token="pull-quote">
+              “If we reduced manual handoffs, the team could ship updates twice as fast.”
+            </p>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant pt-space-sm border-t border-outline-variant text-pretty" data-design-text-token="body-md">
+            Se reduzíssemos as passagens manuais, a equipe poderia entregar atualizações duas vezes mais rápido.
+          </p>
+        </article>
+
+        <!-- Example 4 -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm"
+        >
+          <div class="flex flex-col gap-space-sm">
+            <span class="font-mono text-mono-sm text-primary uppercase tracking-wider" data-design-text-token="mono-sm">CONSELHO DIPLOMÁTICO</span>
+            <p class="font-display italic text-pull-quote text-on-surface text-pretty" data-design-text-token="pull-quote">
+              “If I were you, I would clarify the scope before signing.”
+            </p>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant pt-space-sm border-t border-outline-variant text-pretty" data-design-text-token="body-md">
+            Se eu estivesse no seu lugar, esclareceria o escopo antes de assinar.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. First Exercise (Model Answer Revealed Open + Short Explanation) -->
+    <section class="flex flex-col gap-space-md">
+      <div class="flex items-baseline justify-between gap-space-sm">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Primeiro exercício</h2>
+        <span class="font-label text-label-md text-secondary shrink-0" data-design-text-token="label-md">Resposta comentada</span>
+      </div>
+
+      <article class="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-md shadow-sm">
+        <!-- Portuguese Prompt -->
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">TRADUZA PARA O INGLÊS</span>
+          <p class="font-title text-title-md text-on-surface text-pretty" data-design-text-token="title-md">
+            “Se eu morasse mais perto do escritório, não perderia tanto tempo no trânsito.”
+          </p>
+        </div>
+
+        <!-- Model Answer Revealed Open -->
+        <div class="bg-surface-container border border-primary/30 rounded-lg p-space-md flex flex-col gap-space-xs">
+          <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">RESPOSTA MODELO</span>
+          <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+            “If I lived closer to the office, I wouldn’t waste so much time in traffic.”
+          </p>
+        </div>
+
+        <!-- Short Explanation -->
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          <strong>Por que funciona:</strong> A condição hipotética usa o Past Simple (<em>lived</em>) após <em>if</em>, enquanto o resultado usa <em>wouldn’t</em> + infinitivo sem <em>to</em> (<em>waste</em>). Como “perder tempo” em inglês pede o verbo <em>waste</em>, evite traduzir literalmente com <em>lose</em>.
+        </p>
+      </article>
+    </section>
+
+    <!-- 6. Footer Navigation (Single Column, >= 44px touch targets) -->
+    <footer class="pt-space-md border-t border-outline-variant flex flex-col gap-space-sm" id="next-lesson">
+      <a
+        href="../plano-de-estudo-c1-light-v2/index.html"
+        class="w-full min-h-11 inline-flex items-center gap-space-sm px-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-body-lg text-on-surface-variant shrink-0" aria-hidden="true">arrow_back</span>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Aula anterior</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Plano de Estudo C1</span>
+        </div>
+      </a>
+
+      <a
+        href="../plano-de-estudo-c1-light-v2/index.html#tracks"
+        class="w-full min-h-11 inline-flex items-center justify-between gap-space-sm px-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change"
+      >
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Próxima aula</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Present Perfect Continuous</span>
+        </div>
+        <span class="material-symbols-outlined text-body-lg text-primary shrink-0" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+
+  </main>
+
+  <script>
+    function markLessonComplete() {
+      const btn = document.getElementById('complete-lesson-btn');
+      const label = document.getElementById('complete-lesson-label');
+      if (btn && label) {
+        const isDone = btn.dataset.completed === 'true';
+        if (!isDone) {
+          btn.dataset.completed = 'true';
+          label.textContent = 'Aula concluída';
+          btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+          btn.classList.add('bg-primary-fixed', 'text-primary', 'border', 'border-primary/30');
+        } else {
+          btn.dataset.completed = 'false';
+          label.textContent = 'Marcar como concluída';
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+          btn.classList.remove('bg-primary-fixed', 'text-primary', 'border', 'border-primary/30');
+        }
+      }
+    }
+
+    function toggleThemeHint() {
+      const label = document.getElementById('theme-toggle-label');
+      if (label) {
+        label.textContent = label.textContent === 'Tema claro' ? 'Tema claro ativo' : 'Tema claro';
+      }
+    }
+  </script>
+</body>
+</html>
