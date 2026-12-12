@@ -11,10 +11,10 @@ import {
 import { anexarTextoDitado, useDitado } from "@/funcionalidades/ditado/usarDitado"
 
 const TEXTAREA_CLASS =
-  "min-h-24 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
+  "min-h-24 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
 
 const SELECT_CLASS =
-  "h-9 w-full cursor-pointer rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
+  "h-9 w-full cursor-pointer rounded-md border border-input bg-transparent px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
 
 function looksLikeJson(text: string): boolean {
   const trimmed = text.trim()
@@ -85,7 +85,7 @@ export function PainelCoach({
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="text-lg font-semibold">Coach de fala</h2>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm font-medium text-muted-foreground">
               Sugestão de IA — não é um gabarito. Seu texto não é salvo.
             </p>
           </div>
@@ -95,13 +95,13 @@ export function PainelCoach({
         </div>
 
         {!hasKey && (
-          <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
+          <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-base leading-relaxed">
             Configure <code>OPENCODE_API_KEY</code> no <code>.env</code> e
             reinicie o <code>make coach</code> para usar o coach.
           </p>
         )}
 
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="flex flex-col gap-1 text-base">
           <span className="font-medium">Situação</span>
           <select
             className={SELECT_CLASS}
@@ -121,7 +121,7 @@ export function PainelCoach({
           </select>
         </label>
 
-        <div className="flex flex-col gap-1 text-sm">
+        <div className="flex flex-col gap-1 text-base">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label htmlFor={answerId} className="font-medium">
               O que você diria em voz alta?
@@ -152,7 +152,7 @@ export function PainelCoach({
           {(dictation.starting ||
             dictation.recording ||
             dictation.transcribing) && (
-            <p className="text-xs text-muted-foreground" role="status">
+            <p className="text-sm text-muted-foreground" role="status">
               {dictation.starting
                 ? "Abrindo microfone..."
                 : dictation.recording
@@ -161,7 +161,7 @@ export function PainelCoach({
             </p>
           )}
           {dictation.error && (
-            <p className="text-xs text-red-600" role="alert">
+            <p className="text-sm text-red-600" role="alert">
               {dictation.error}
             </p>
           )}
@@ -187,7 +187,7 @@ export function PainelCoach({
         </div>
 
         {error && (
-          <p className="rounded-md border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-700 dark:text-red-300">
+          <p className="rounded-md border border-red-500/40 bg-red-500/10 p-3 text-base leading-relaxed text-red-700 dark:text-red-300">
             {error}
           </p>
         )}
@@ -205,14 +205,14 @@ export function PainelCoach({
                   </p>
                 </div>
                 {feedback.levelReason && (
-                  <p className="mt-2 text-sm">{feedback.levelReason}</p>
+                  <p className="mt-2 text-base leading-relaxed">{feedback.levelReason}</p>
                 )}
-                <p className="mt-2 text-xs text-muted-foreground">
+                <p className="mt-2 text-sm text-muted-foreground">
                   Estimativa para este texto, não uma avaliação oficial de
                   proficiência.
                 </p>
                 {shortSample && (
-                  <p className="mt-1 text-xs text-muted-foreground">
+                  <p className="mt-1 text-sm text-muted-foreground">
                     Amostra curta: a estimativa é menos precisa.
                   </p>
                 )}
@@ -223,7 +223,7 @@ export function PainelCoach({
               <p className="text-xs font-medium text-muted-foreground">
                 Versão C1 sugerida
               </p>
-              <p className="text-sm">
+              <p className="text-base font-medium leading-relaxed">
                 {looksLikeJson(feedback.modelAnswer)
                   ? "O coach retornou um formato inesperado. Tente de novo."
                   : feedback.modelAnswer}
@@ -237,14 +237,14 @@ export function PainelCoach({
                 </p>
                 <ul className="mt-2 flex flex-col gap-2">
                   {feedback.corrections.map((item, index) => (
-                    <li key={index} className="text-sm">
+                    <li key={index} className="text-base leading-relaxed">
                       <p>
                         <span className="text-red-600 line-through">
                           {item.original}
                         </span>{" "}
                         → <span className="text-green-700">{item.corrected}</span>
                       </p>
-                      <p className="text-xs text-muted-foreground">{item.why}</p>
+                      <p className="text-sm text-muted-foreground">{item.why}</p>
                     </li>
                   ))}
                 </ul>
@@ -256,7 +256,7 @@ export function PainelCoach({
                 <p className="text-xs font-medium text-muted-foreground">
                   Continue a conversa
                 </p>
-                <p className="text-sm">{feedback.followUp}</p>
+                <p className="text-base font-medium leading-relaxed">{feedback.followUp}</p>
               </div>
             )}
           </div>
