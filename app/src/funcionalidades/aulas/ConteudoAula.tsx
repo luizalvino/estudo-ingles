@@ -27,7 +27,7 @@ function TimerLabel({ seconds }: { seconds: number }) {
   return (
     <span
       role="timer"
-      className={`text-sm font-medium ${seconds <= 5 ? "text-red-600" : "text-muted-foreground"}`}
+      className={`text-base font-medium ${seconds <= 5 ? "text-red-600" : "text-muted-foreground"}`}
     >
       Tempo: {seconds}s
     </span>
@@ -50,11 +50,11 @@ function RevealItem({
   return (
     <Card className="shadow-none">
       <CardContent className="flex flex-col gap-2 pt-6">
-        <p className="text-sm font-medium">{exercise.prompt}</p>
+        <p className="text-base font-medium">{exercise.prompt}</p>
         {open ? (
           <>
-            <p className="text-sm text-green-700">{exercise.answer}</p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-base font-medium text-green-700">{exercise.answer}</p>
+            <p className="text-base font-medium leading-relaxed text-muted-foreground">
               {exercise.explanation}
             </p>
             <Button
@@ -136,11 +136,12 @@ function TypedExerciseItem({
     <Card className="shadow-none">
       <CardContent className="flex flex-col gap-2 pt-6">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-sm font-medium">{exercise.prompt}</p>
+          <p className="text-base font-medium">{exercise.prompt}</p>
           {timed && !locked && <TimerLabel seconds={secondsLeft} />}
         </div>
         <div className="flex flex-col gap-2 sm:flex-row">
           <Input
+            className="text-base md:text-base"
             value={value}
             onChange={(event) => {
               setValue(event.target.value)
@@ -165,32 +166,32 @@ function TypedExerciseItem({
         </div>
         {result === "correct" && (
           <>
-            <p className="text-sm font-medium text-green-700">
+            <p className="text-base font-medium text-green-700">
               Correto! {exercise.answer}
             </p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-base font-medium leading-relaxed text-muted-foreground">
               {exercise.explanation}
             </p>
           </>
         )}
         {result === "incorrect" && !timedOut && (
           <>
-            <p className="text-sm font-medium text-red-600">
+            <p className="text-base font-medium text-red-600">
               {oneShot
                 ? `Não foi dessa vez. Resposta: ${exercise.answer}`
                 : "Não foi dessa vez — tente de novo."}
             </p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-base font-medium leading-relaxed text-muted-foreground">
               {exercise.explanation}
             </p>
           </>
         )}
         {timedOut && (
           <>
-            <p className="text-sm font-medium text-red-600">
+            <p className="text-base font-medium text-red-600">
               Tempo esgotado! {exercise.answer}
             </p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-base font-medium leading-relaxed text-muted-foreground">
               {exercise.explanation}
             </p>
           </>
@@ -249,7 +250,7 @@ function QuizItem({
     <Card className="shadow-none">
       <CardContent className="flex flex-col gap-2 pt-6">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-sm font-medium">{exercise.prompt}</p>
+          <p className="text-base font-medium">{exercise.prompt}</p>
           {timed && !locked && <TimerLabel seconds={secondsLeft} />}
         </div>
         <RadioGroup
@@ -267,7 +268,7 @@ function QuizItem({
               <label
                 htmlFor={`${baseId}-${index}`}
                 className={cn(
-                  "flex-1 text-sm",
+                  "flex-1 text-base font-medium",
                   locked ? "cursor-not-allowed" : "cursor-pointer",
                 )}
               >
@@ -279,7 +280,7 @@ function QuizItem({
         {selected !== null && (
           <>
             <p
-              className={`text-sm font-medium ${correct ? "text-green-700" : "text-red-600"}`}
+              className={`text-base font-medium ${correct ? "text-green-700" : "text-red-600"}`}
             >
               {correct
                 ? "Correto!"
@@ -287,17 +288,17 @@ function QuizItem({
                   ? "Não foi dessa vez."
                   : "Não foi dessa vez — tente outra opção."}
             </p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-base font-medium leading-relaxed text-muted-foreground">
               {exercise.explanation}
             </p>
           </>
         )}
         {timedOut && (
           <>
-            <p className="text-sm font-medium text-red-600">
+            <p className="text-base font-medium text-red-600">
               Tempo esgotado!
             </p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-base font-medium leading-relaxed text-muted-foreground">
               {exercise.explanation}
             </p>
           </>
@@ -397,9 +398,9 @@ export function ConteudoAula({
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <p className="text-muted-foreground">{content.intro}</p>
+        <p className="text-base font-medium leading-relaxed text-muted-foreground">{content.intro}</p>
         {exerciseKeys.length > 0 && (
-          <p className="text-sm text-muted-foreground" role="status">
+          <p className="text-base font-medium leading-relaxed text-muted-foreground" role="status">
             Exercícios: {completed} de {exerciseKeys.length} concluídos
             {gradedCount > 0 && completed > 0
               ? ` · ${correct} ${correct === 1 ? "correto" : "corretos"}`
@@ -411,7 +412,7 @@ export function ConteudoAula({
         <section key={section.id} className="flex flex-col gap-4">
           <h2 className="border-b pb-2 text-xl font-semibold">{section.title}</h2>
           {section.body.map((paragraph, index) => (
-            <p key={index} className="text-sm leading-relaxed">
+            <p key={index} className="text-base font-medium leading-relaxed">
               {paragraph}
             </p>
           ))}
@@ -420,12 +421,12 @@ export function ConteudoAula({
               {section.examples.map((example, index) => (
                 <li
                   key={index}
-                  className="rounded-md border p-3 text-sm"
+                  className="rounded-md border p-3 text-base leading-relaxed"
                 >
                   <p className="font-medium">{example.en}</p>
                   <p className="text-muted-foreground">{example.pt}</p>
                   {example.note && (
-                    <p className="mt-1 text-xs text-muted-foreground">
+                    <p className="mt-1 text-sm font-medium text-muted-foreground">
                       {example.note}
                     </p>
                   )}

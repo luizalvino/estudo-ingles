@@ -27,11 +27,11 @@ function Summary({
     <Card className="shadow-none">
       <CardContent className="flex flex-col gap-3 pt-6">
         <h2 className="text-lg font-semibold">Sessão concluída</h2>
-        <p className="text-sm">
+        <p className="text-base font-medium">
           Acertos: {counts.correct} · Erros: {counts.incorrect} · Tempo
           esgotado: {counts.timeout}
         </p>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-base text-muted-foreground">
           de {total} questões no treino
         </p>
         <div className="flex flex-wrap gap-2">
@@ -107,7 +107,7 @@ export function SessaoTreino({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-sm font-medium" role="status">
+        <p className="text-base font-medium" role="status">
           Questão {index + 1} de {questions.length}
         </p>
         <Button type="button" variant="outline" size="sm" onClick={onExit}>

@@ -81,7 +81,7 @@ export function Aula({ id }: { id: string }) {
             <h1 className="mt-2 text-3xl font-bold tracking-tight">
               {lesson.title}
             </h1>
-            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+            <p className="mt-1 max-w-2xl text-base font-medium leading-relaxed text-muted-foreground">
               {lesson.description}
             </p>
           </div>
@@ -113,7 +113,7 @@ export function Aula({ id }: { id: string }) {
           </div>
         </div>
         {content && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm font-medium text-muted-foreground">
             {content.sections.length} seções
             {exerciseCount > 0 ? ` · ${exerciseCount} exercícios` : ""}
           </p>
@@ -138,7 +138,7 @@ export function Aula({ id }: { id: string }) {
           <ConteudoAula key={id} lessonId={id} content={content} />
         )
       ) : (
-        <p className="text-sm text-muted-foreground">Conteúdo em breve.</p>
+        <p className="text-base font-medium text-muted-foreground">Conteúdo em breve.</p>
       )}
       <nav className="flex items-center justify-between border-t pt-6">
         <div>
