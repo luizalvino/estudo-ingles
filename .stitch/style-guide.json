@@ -3,7 +3,7 @@
   "source": "tokens extraidos dos HTMLs do projeto migrado (fase 3 react-components, adaptado)",
   "extractedAt": "2026-12-11",
   "fonts": {
-    "sans": "Rajdhani",
+    "sans": "Plus Jakarta Sans",
     "serif": "Instrument Serif",
     "mono": "JetBrains Mono"
   },

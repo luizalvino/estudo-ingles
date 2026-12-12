@@ -72,7 +72,7 @@ Tailwind — papéis equivalentes aos hex do Stitch, valores diferentes (**D2**)
 
 ## 3. Typography Rules
 
-- **Intencão declarada no código:** Rajdhani (400–700) como sans de interface,
+- **Intencão declarada no código:** Plus Jakarta Sans (400–700) como sans de interface,
   Instrument Serif (incl. itálico) para realces editoriais/display e JetBrains
   Mono (400/500) para números e metadados. Base de leitura ampliada:
   `font-size: 20px` no elemento raiz, letter-spacing −0.01em.
@@ -82,11 +82,11 @@ Tailwind — papéis equivalentes aos hex do Stitch, valores diferentes (**D2**)
   fonte de display — Instrument Serif é a serif permitida, só em contexto
   editorial, nunca como fonte de UI densa.
 
-> **D1 — tipografia canônica (decidida em 2026-12-10):** Rajdhani +
+> **D1 — tipografia canônica (decidida em 2026-12-10, sans trocada em 2026-12-12):** Plus Jakarta Sans +
 > Instrument Serif + JetBrains Mono são as fontes oficiais do sistema.
 > O alinhamento já foi implementado: o DS Lexicon Light e o DS dark foram
 > atualizados, as fontes aplicadas às 14 telas (Inter zerado) e o `@theme`
-> do código foi corrigido na fase 3 — o CSS compilado agora resolve Rajdhani
+> do código foi corrigido na fase 3 — o CSS compilado agora resolve Plus Jakarta Sans
 > via `--default-font-family`. Inter está banida (ver seção 8).
 
 ## 4. Component Stylings
@@ -195,10 +195,12 @@ confunde o “C” com “Cl” e prejudica a leitura). Ainda faltam apenas as c
 ## 10. Divergências Stitch × código (decisões antes do congelamento)
 
 - **D1 Tipografia:** RESOLVIDA em 2026-12-11 — DS Lexicon Light e DS dark
-  atualizados para Rajdhani/Instrument Serif/JetBrains Mono; fontes aplicadas
+  atualizados para Plus Jakarta Sans/Instrument Serif/JetBrains Mono (sans trocada
+  no Stitch em 2026-12-12 — Rajdhani → Plus Jakarta Sans — e aplicada ao código);
+  fontes aplicadas
   às 14 telas do projeto (Inter zerado, verificado no HTML); código corrigido
   na fase 3 (`@theme` referencia as variáveis do `:root`; overrides system do
-  dark removidos; smoke visual confirma Rajdhani no app).
+  dark removidos; smoke visual confirma Plus Jakarta Sans no app).
 - **D2 Dark:** papéis idênticos, valores diferentes — Stitch usa hex nomeados
   (#0a0e16, #181c24, #4cd7f6…); o código usa `oklch` próprios e acentos
   Tailwind sky/amber/emerald no dark.

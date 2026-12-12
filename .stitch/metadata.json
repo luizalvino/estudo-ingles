@@ -9,7 +9,7 @@
       "nodeId": "node_14095176190538592596",
       "title": "Lexicon Light — Design System",
       "sourceUri": "design-systems/light-theme/DESIGN.md",
-      "typography": "Rajdhani + Instrument Serif + JetBrains Mono (atualizado em 2026-12-11)"
+      "typography": "Plus Jakarta Sans + Instrument Serif + JetBrains Mono (sans atualizada em 2026-12-12)"
     },
     {
       "nodeId": "node_assets_99abd89105354be290deab18ac59cf9f",
@@ -153,7 +153,8 @@
     "Screenshots PNG não baixados nesta fase (somente HTML via file_get).",
     "Variantes mobile (390px) e dark (desktop) das 6 telas da fase 2 geradas em 2026-12-11 via MCP v2 (12 telas); HTMLs salvos como .stitch/designs/*-mobile.html e *-dark.html; Inter zerado em todas (verificado).",
     "Telas de estado geradas em 2026-12-11: estado-coach (5 estados do Coach), estado-roleplay (4 estados), treino-resultado, catalogo-zero e catalogo-mobile (390px).",
-    "Comparacao visual Stitch x app (2026-12-11): PNGs renderizados localmente dos HTMLs do Stitch (projeto sem assets PNG) vs app a 1280x1024 light, em .stitch/designs/cmp-*.png. Divergencias corrigidas no codigo: hierarquia de botoes primarios (CartaoUnidade/SelecaoRolePlay) e acentos serif (CartaoFoco/TextoGradiente). Divergencias aceitas: chrome mock do Stitch, breadcrumb nas telas do app, meta de tempo no card Continuar."
+    "Comparacao visual Stitch x app (2026-12-11): PNGs renderizados localmente dos HTMLs do Stitch (projeto sem assets PNG) vs app a 1280x1024 light, em .stitch/designs/cmp-*.png. Divergencias corrigidas no codigo: hierarquia de botoes primarios (CartaoUnidade/SelecaoRolePlay) e acentos serif (CartaoFoco/TextoGradiente). Divergencias aceitas: chrome mock do Stitch, breadcrumb nas telas do app, meta de tempo no card Continuar.",
+    "Fontes atualizadas no Stitch em 2026-12-12: sans Rajdhani -> Plus Jakarta Sans (400-700) nos dois design systems e nas telas; aplicada ao codigo (index.css) na mesma data. Instrument Serif e JetBrains Mono mantidas."
   ],
   "variants": [
     {
