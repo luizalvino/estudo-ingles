@@ -39,7 +39,7 @@ export function PainelDebrief({
               </p>
             </div>
             {debrief.levelReason && (
-              <p className="mt-2 text-sm">{debrief.levelReason}</p>
+              <p className="mt-2 text-base leading-relaxed">{debrief.levelReason}</p>
             )}
             <p className="mt-2 text-xs text-muted-foreground">
               Estimativa para esta sessão, não uma avaliação oficial de
@@ -48,13 +48,13 @@ export function PainelDebrief({
           </div>
         )}
 
-        {debrief.summary && <p className="text-sm">{debrief.summary}</p>}
+        {debrief.summary && <p className="text-base leading-relaxed">{debrief.summary}</p>}
 
         {debrief.corrections.length > 0 && (
           <section className="flex flex-col gap-2">
             <h3 className="text-sm font-semibold">Correções</h3>
             {debrief.corrections.map((correction, index) => (
-              <div key={index} className="rounded-md border p-3 text-sm">
+              <div key={index} className="rounded-md border p-3 text-base leading-relaxed">
                 <p>
                   <span className="text-muted-foreground line-through">
                     {correction.original}
@@ -75,7 +75,7 @@ export function PainelDebrief({
           <section className="flex flex-col gap-2">
             <h3 className="text-sm font-semibold">Versões C1</h3>
             {debrief.rewrites.map((rewrite, index) => (
-              <div key={index} className="rounded-md border p-3 text-sm">
+              <div key={index} className="rounded-md border p-3 text-base leading-relaxed">
                 <p className="text-muted-foreground">{rewrite.original}</p>
                 <p className="mt-1 font-medium">{rewrite.c1}</p>
               </div>
@@ -84,7 +84,7 @@ export function PainelDebrief({
         )}
 
         {debrief.nextFocus && (
-          <div className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
+          <div className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-base leading-relaxed">
             <p>
               <span className="font-medium">Próximo foco: </span>
               {debrief.nextFocus}

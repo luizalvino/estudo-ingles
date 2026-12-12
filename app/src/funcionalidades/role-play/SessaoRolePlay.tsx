@@ -27,7 +27,7 @@ import { cn } from "@/compartilhado/utilitarios"
 import { getScenarioVisual } from "@/funcionalidades/role-play/cenarios-ui"
 
 const TEXTAREA_CLASS =
-  "min-h-24 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
+  "min-h-24 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
 
 const MAX_TURNS = 6
 
@@ -248,7 +248,7 @@ export function SessaoRolePlay({ id }: { id: string }) {
               </span>
               <div>
                 <CardTitle>{scenario.title}</CardTitle>
-                <CardDescription>{scenario.description}</CardDescription>
+                <CardDescription className="text-base font-medium leading-relaxed">{scenario.description}</CardDescription>
               </div>
             </div>
             <span className="rounded-md border px-3 py-1 text-xs font-medium">
@@ -256,7 +256,7 @@ export function SessaoRolePlay({ id }: { id: string }) {
             </span>
           </div>
         </CardHeader>
-        <CardContent className="flex flex-col gap-4 p-4 pt-0 text-sm">
+        <CardContent className="flex flex-col gap-4 p-4 pt-0 text-base leading-relaxed">
           <div
             className="flex gap-1"
             role="progressbar"
@@ -290,7 +290,7 @@ export function SessaoRolePlay({ id }: { id: string }) {
 
       {sessionFocus && (
         <Card className="border-amber-500/40 bg-amber-500/10 shadow-none">
-          <CardContent className="flex flex-col gap-1 p-3 text-sm">
+          <CardContent className="flex flex-col gap-1 p-3 text-base leading-relaxed">
             <p>
               <span className="font-medium">Foco desta sessão: </span>
               {sessionFocus}
@@ -312,8 +312,8 @@ export function SessaoRolePlay({ id }: { id: string }) {
             key={index}
             className={
               turn.role === "coach"
-                ? "mr-8 rounded-lg bg-muted p-3 text-sm"
-                : "ml-8 rounded-lg bg-primary p-3 text-sm text-primary-foreground"
+                ? "mr-8 rounded-lg bg-muted p-3 text-base leading-relaxed font-medium"
+                : "ml-8 rounded-lg bg-primary p-3 text-base leading-relaxed font-medium text-primary-foreground"
             }
           >
             <p className="mb-1 text-xs font-medium opacity-70">
@@ -324,7 +324,7 @@ export function SessaoRolePlay({ id }: { id: string }) {
         ))}
 
         {pendingMessage && (
-          <div className="ml-8 rounded-lg bg-primary p-3 text-sm text-primary-foreground">
+          <div className="ml-8 rounded-lg bg-primary p-3 text-base leading-relaxed font-medium text-primary-foreground">
             <p className="mb-1 text-xs font-medium opacity-70">Você</p>
             <p className="whitespace-pre-wrap">{pendingMessage}</p>
           </div>
@@ -351,7 +351,7 @@ export function SessaoRolePlay({ id }: { id: string }) {
       {!ended && (
         <Card className="shadow-none">
           <CardContent className="flex flex-col gap-3 pt-6">
-            <div className="flex flex-col gap-1 text-sm">
+            <div className="flex flex-col gap-1 text-base">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label htmlFor={draftId} className="font-medium">
                   Sua resposta em inglês

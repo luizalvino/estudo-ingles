@@ -49,7 +49,7 @@ export function SelecaoRolePlay() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Role-play</h1>
-            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+            <p className="mt-1 max-w-2xl text-base font-medium leading-relaxed text-muted-foreground">
               Converse por 6 turnos com um personagem. As correções aparecem
               só no debrief final, e nada é salvo.
             </p>
@@ -107,12 +107,12 @@ export function SelecaoRolePlay() {
                       <CardTitle className="text-base">
                         {scenario.title}
                       </CardTitle>
-                      <CardDescription>{scenario.description}</CardDescription>
+                      <CardDescription className="text-base font-medium leading-relaxed">{scenario.description}</CardDescription>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent className="mt-auto flex flex-col gap-3 p-4 pt-2">
-                  <p className="text-sm">
+                  <p className="text-base leading-relaxed">
                     <span className="font-medium">Objetivo: </span>
                     {scenario.goal}
                   </p>
