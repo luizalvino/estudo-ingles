@@ -76,7 +76,7 @@ export function Catalogo() {
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight">
               Seu caminho para o{" "}
-              <TextoGradiente className="font-serif italic">C1</TextoGradiente>
+              <TextoGradiente>C1</TextoGradiente>
             </h1>
             <p className="mt-2 max-w-md text-sm text-muted-foreground">
               Trilhas curtas de teoria, prática e fala. O progresso fica só

@@ -188,8 +188,9 @@ e a variante mobile do catálogo (390px). A comparação visual Stitch × app
 (3 pares a 1280×1024 light, PNGs em `.stitch/designs/cmp-*.png`) confirmou o
 alinhamento de tokens e gerou dois ajustes de hierarquia no código: botão
 primário preenchido só na unidade em andamento (cards de unidade e cenários
-de role-play usam outline) e acentos em Instrument Serif itálica no texto do
-foco salvo e no “C1” do hero. Ainda faltam apenas as combinações mobile+dark.
+de role-play usam outline) e acento em Instrument Serif itálica no texto do
+foco salvo (o “C1” do hero ficou na sans com gradiente: a serif itálica
+confunde o “C” com “Cl” e prejudica a leitura). Ainda faltam apenas as combinações mobile+dark.
 
 ## 10. Divergências Stitch × código (decisões antes do congelamento)
 
