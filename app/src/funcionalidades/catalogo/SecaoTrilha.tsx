@@ -100,7 +100,7 @@ function RoleplayCard({ accent }: { accent: StudyTrack["accent"] }) {
               </p>
             </div>
             <h3 className="mt-2 text-base font-semibold">Role-play</h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-base font-medium leading-relaxed text-muted-foreground">
               4 cenários · 6 turnos · debrief no final. Nada é salvo.
             </p>
           </div>
@@ -181,12 +181,12 @@ export function SecaoTrilha({
             <h2 id={`track-${track.id}`} className="text-xl font-semibold">
               {track.title}
             </h2>
-            <p className="max-w-2xl text-sm text-muted-foreground">
+            <p className="max-w-2xl text-base font-medium leading-relaxed text-muted-foreground">
               {track.description}
             </p>
           </div>
         </div>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm font-medium text-muted-foreground">
           {completedUnits} de {track.units.length} unidades
         </p>
       </div>

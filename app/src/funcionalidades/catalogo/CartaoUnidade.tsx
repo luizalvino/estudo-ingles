@@ -64,11 +64,11 @@ export function CartaoUnidade({
               {STATUS_LABEL[status]}
             </span>
           </div>
-          <CardDescription>{unit.description}</CardDescription>
+          <CardDescription className="text-base font-medium leading-relaxed">{unit.description}</CardDescription>
         </CardHeader>
         <CardContent className="mt-auto flex flex-col gap-3 p-4 pt-2">
           {drill && drill.total > 0 && (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm font-medium text-muted-foreground">
               Último drill: {drill.correct}/{drill.total}
             </p>
           )}

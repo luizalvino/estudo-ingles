@@ -78,7 +78,7 @@ export function Catalogo() {
               Seu caminho para o{" "}
               <TextoGradiente>C1</TextoGradiente>
             </h1>
-            <p className="mt-2 max-w-md text-sm text-muted-foreground">
+            <p className="mt-2 max-w-md text-base font-medium leading-relaxed text-muted-foreground">
               Trilhas curtas de teoria, prática e fala. O progresso fica só
               neste navegador.
             </p>
@@ -86,7 +86,7 @@ export function Catalogo() {
 
           <Card>
             <CardContent className="flex flex-col gap-2 p-4">
-              <div className="flex items-center justify-between gap-2 text-sm">
+              <div className="flex items-center justify-between gap-2 text-base">
                 <p>
                   <ContadorAnimado
                     value={completedLessons}
@@ -104,7 +104,7 @@ export function Catalogo() {
                 label="Aulas concluídas"
               />
               {latestDrill && (
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm font-medium text-muted-foreground">
                   Último treino: {latestDrill.drill.correct}/
                   {latestDrill.drill.total} em{" "}
                   {getLesson(latestDrill.id)?.title ?? latestDrill.id}
@@ -128,7 +128,7 @@ export function Catalogo() {
                     <h2 className="text-lg font-semibold">
                       {continueLesson.title}
                     </h2>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-base font-medium leading-relaxed text-muted-foreground">
                       {continueLesson.description}
                     </p>
                   </div>
