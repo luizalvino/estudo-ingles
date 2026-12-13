@@ -1,0 +1,16 @@
+[Unit]
+Description=Estudo de Ingles (app + coach local)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/estudo-ingles
+ExecStart=/usr/bin/node coach/server.mjs
+Restart=on-failure
+RestartSec=3
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
