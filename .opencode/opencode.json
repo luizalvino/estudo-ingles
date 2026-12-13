@@ -9,6 +9,16 @@
         "headers": {
           "X-Goog-Api-Key": "{file:~/.config/opencode/stitch.key}"
         }
+      },
+      "oracle": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "oracle.oci-cloud-mcp-server"
+        ],
+        "environment": {
+          "OCI_MCP_AUTH_TYPE": "api_key"
+        }
       }
     }
   }
