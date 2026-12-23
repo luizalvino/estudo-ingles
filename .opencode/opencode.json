@@ -18,7 +18,8 @@
         ],
         "environment": {
           "OCI_MCP_AUTH_TYPE": "api_key"
-        }
+        },
+        "protocol": "2026-07-28"
       }
     }
   }
