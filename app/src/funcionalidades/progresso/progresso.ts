@@ -33,6 +33,8 @@ export interface LessonProgress {
   completed: boolean
   lastDrill?: DrillResult
   exercises?: Record<string, ExerciseProgress>
+  /** Seções marcadas como lidas: id da seção → timestamp da marcação. */
+  readSections?: Record<string, number>
 }
 
 export interface ProgressState {
@@ -51,6 +53,7 @@ export const PROGRESS_STORAGE_KEY = "estudo-ingles:progress:v1"
 const VERSION = 1
 const MAX_EXERCISE_KEY_LENGTH = 200
 const MAX_EXERCISE_VALUE_LENGTH = 500
+const MAX_SECTION_ID_LENGTH = 120
 
 export function emptyProgress(): ProgressState {
   return { version: VERSION, lastLessonId: null, lessons: {} }
@@ -100,6 +103,20 @@ function sanitizeExercises(
   return Object.keys(exercises).length > 0 ? exercises : undefined
 }
 
+function sanitizeReadSections(
+  value: unknown,
+): Record<string, number> | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return undefined
+  }
+  const readSections: Record<string, number> = {}
+  for (const [id, at] of Object.entries(value)) {
+    if (!id || id.length > MAX_SECTION_ID_LENGTH || !isCount(at)) continue
+    readSections[id] = at
+  }
+  return Object.keys(readSections).length > 0 ? readSections : undefined
+}
+
 function sanitizeDrill(value: unknown): DrillResult | undefined {
   if (!value || typeof value !== "object") return undefined
   const item = value as Record<string, unknown>
@@ -135,12 +152,16 @@ function sanitizeLesson(value: unknown): LessonProgress | null {
   const visited = item.visited === true || completed
   const lastDrill = sanitizeDrill(item.lastDrill)
   const exercises = sanitizeExercises(item.exercises)
-  if (!visited && !completed && !lastDrill && !exercises) return null
+  const readSections = sanitizeReadSections(item.readSections)
+  if (!visited && !completed && !lastDrill && !exercises && !readSections) {
+    return null
+  }
   return {
     visited,
     completed,
     ...(lastDrill ? { lastDrill } : {}),
     ...(exercises ? { exercises } : {}),
+    ...(readSections ? { readSections } : {}),
   }
 }
 
@@ -297,6 +318,31 @@ export function createProgressStore(storage: StorageLike | null) {
     return state
   }
 
+  const setSectionRead = (
+    id: string,
+    sectionId: string,
+    marked: boolean,
+  ): ProgressState => {
+    if (!sectionId || sectionId.length > MAX_SECTION_ID_LENGTH) return read()
+    const state = read()
+    const previous = state.lessons[id] ?? { visited: false, completed: false }
+    const next = { ...(previous.readSections ?? {}) }
+    if (marked) {
+      next[sectionId] = Date.now()
+    } else {
+      delete next[sectionId]
+    }
+    const updated: LessonProgress = { ...previous, visited: true }
+    if (Object.keys(next).length > 0) {
+      updated.readSections = next
+    } else {
+      delete updated.readSections
+    }
+    state.lessons[id] = updated
+    write(state)
+    return state
+  }
+
   const lastLesson = (): string | null => read().lastLessonId
   const getLesson = (id: string): LessonProgress | null =>
     read().lessons[id] ?? null
@@ -305,6 +351,7 @@ export function createProgressStore(storage: StorageLike | null) {
     read,
     recordVisit,
     setCompleted,
+    setSectionRead,
     recordDrill,
     recordExercise,
     recordReveal,

@@ -10,7 +10,7 @@ Progresso de estudo local por aula: visita, conclusão explícita e resultado do
 The system SHALL persist lesson progress in the browser's local storage and SHALL NOT send it to the coach server or include it in provider requests.
 
 #### Scenario: Student studies a lesson
-- **WHEN** the student opens, completes, drills, answers, or reveals an exercise in a lesson
+- **WHEN** the student opens, completes, marks a section as read, drills, answers, or reveals an exercise in a lesson
 - **THEN** the progress is written locally and no progress data is sent over the network
 
 ### Requirement: Lesson visits update the last visited lesson
@@ -92,12 +92,35 @@ The system SHALL show, for lessons with exercises, how many exercises have a sav
 - **WHEN** the student returns to a lesson with saved exercise state
 - **THEN** the lesson summary reflects the saved states
 
+### Requirement: Reading checkpoints are remembered per section
+The system SHALL let the student mark and unmark each lesson section as read while studying, SHALL persist those checkpoints per lesson in the browser alongside exercise progress, and SHALL restore them when the lesson is reopened.
+
+#### Scenario: Student marks a section as read
+- **WHEN** the student activates a section's reading checkpoint
+- **THEN** the section is stored as read for that lesson and the lesson reading summary updates
+
+#### Scenario: Student unmarks a section as read
+- **WHEN** the student activates the same section's checkpoint again
+- **THEN** the section is removed from the saved checkpoints and the reading summary updates
+
+#### Scenario: Student reopens the lesson or reloads the page
+- **WHEN** the student returns to a lesson with saved reading checkpoints
+- **THEN** the marked sections show as read and the reading summary reflects them
+
+#### Scenario: Section list changes
+- **WHEN** a saved reading checkpoint no longer matches a current section id
+- **THEN** the system ignores that record and keeps the lesson usable
+
+#### Scenario: Local storage is unavailable or invalid
+- **WHEN** the browser blocks local storage or the saved checkpoints are corrupt
+- **THEN** the system continues without reading progress, does not crash, and lessons remain usable
+
 ### Requirement: Progress survives reloads and degrades safely
 The system SHALL restore saved progress after a page reload and SHALL keep lessons usable when local storage is unavailable or contains invalid data.
 
 #### Scenario: Student reloads the catalog
 - **WHEN** the student reloads the page
-- **THEN** completed lessons, last visited lesson, last drill results, and exercise states are restored
+- **THEN** completed lessons, last visited lesson, last drill results, exercise states, and reading checkpoints are restored
 
 #### Scenario: Local storage is unavailable
 - **WHEN** the browser blocks local storage or the stored value is invalid

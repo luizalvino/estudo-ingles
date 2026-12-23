@@ -368,6 +368,9 @@ export function ConteudoAula({
   const [answers, setAnswers] = useState<Record<string, ExerciseProgress>>(
     () => progress.getLesson(lessonId)?.exercises ?? {},
   )
+  const [readSections, setReadSections] = useState<Record<string, number>>(
+    () => progress.getLesson(lessonId)?.readSections ?? {},
+  )
   const exerciseKeys = content.sections.flatMap((section) =>
     (section.exercises ?? []).map((exercise) =>
       exerciseKey(section.id, exercise.prompt),
@@ -379,6 +382,9 @@ export function ConteudoAula({
   const completed = exerciseKeys.filter((key) => answers[key]).length
   const correct = exerciseKeys.filter(
     (key) => answers[key]?.result === "correct",
+  ).length
+  const readCount = content.sections.filter(
+    (section) => readSections[section.id] !== undefined,
   ).length
 
   const record = (
@@ -395,10 +401,18 @@ export function ConteudoAula({
     setAnswers(progress.getLesson(lessonId)?.exercises ?? {})
   }
 
+  const toggleSectionRead = (sectionId: string, marked: boolean) => {
+    progress.setSectionRead(lessonId, sectionId, marked)
+    setReadSections(progress.getLesson(lessonId)?.readSections ?? {})
+  }
+
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
         <p className="text-base font-medium leading-relaxed text-muted-foreground">{content.intro}</p>
+        <p className="text-base font-medium leading-relaxed text-muted-foreground" role="status">
+          Leitura: {readCount} de {content.sections.length} seções lidas
+        </p>
         {exerciseKeys.length > 0 && (
           <p className="text-base font-medium leading-relaxed text-muted-foreground" role="status">
             Exercícios: {completed} de {exerciseKeys.length} concluídos
@@ -408,50 +422,64 @@ export function ConteudoAula({
           </p>
         )}
       </div>
-      {content.sections.map((section) => (
-        <section key={section.id} className="flex flex-col gap-4">
-          <h2 className="border-b pb-2 text-xl font-semibold">{section.title}</h2>
-          {section.body.map((paragraph, index) => (
-            <p key={index} className="text-base font-medium leading-relaxed">
-              {paragraph}
-            </p>
-          ))}
-          {section.examples && (
-            <ul className="flex flex-col gap-2">
-              {section.examples.map((example, index) => (
-                <li
-                  key={index}
-                  className="rounded-md border p-3 text-base leading-relaxed"
-                >
-                  <p className="font-medium">{example.en}</p>
-                  <p className="text-muted-foreground">{example.pt}</p>
-                  {example.note && (
-                    <p className="mt-1 text-sm font-medium text-muted-foreground">
-                      {example.note}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-          {section.exercises && (
-            <div className="flex flex-col gap-3">
-              {section.exercises.map((exercise, index) => {
-                const key = exerciseKey(section.id, exercise.prompt)
-                return (
-                  <ExecutorExercicio
-                    key={`${key}-${index}`}
-                    exercise={exercise}
-                    initialProgress={answers[key]}
-                    onResult={(result, detail) => record(key, result, detail)}
-                    onReveal={(open) => recordReveal(key, open)}
-                  />
-                )
-              })}
+      {content.sections.map((section) => {
+        const sectionRead = readSections[section.id] !== undefined
+        return (
+          <section key={section.id} className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+              <h2 className="text-xl font-semibold">{section.title}</h2>
+              <Button
+                type="button"
+                size="sm"
+                variant={sectionRead ? "secondary" : "outline"}
+                aria-pressed={sectionRead}
+                onClick={() => toggleSectionRead(section.id, !sectionRead)}
+              >
+                {sectionRead ? "Lida ✓" : "Marcar como lida"}
+              </Button>
             </div>
-          )}
-        </section>
-      ))}
+            {section.body.map((paragraph, index) => (
+              <p key={index} className="text-base font-medium leading-relaxed">
+                {paragraph}
+              </p>
+            ))}
+            {section.examples && (
+              <ul className="flex flex-col gap-2">
+                {section.examples.map((example, index) => (
+                  <li
+                    key={index}
+                    className="rounded-md border p-3 text-base leading-relaxed"
+                  >
+                    <p className="font-medium">{example.en}</p>
+                    <p className="text-muted-foreground">{example.pt}</p>
+                    {example.note && (
+                      <p className="mt-1 text-sm font-medium text-muted-foreground">
+                        {example.note}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {section.exercises && (
+              <div className="flex flex-col gap-3">
+                {section.exercises.map((exercise, index) => {
+                  const key = exerciseKey(section.id, exercise.prompt)
+                  return (
+                    <ExecutorExercicio
+                      key={`${key}-${index}`}
+                      exercise={exercise}
+                      initialProgress={answers[key]}
+                      onResult={(result, detail) => record(key, result, detail)}
+                      onReveal={(open) => recordReveal(key, open)}
+                    />
+                  )
+                })}
+              </div>
+            )}
+          </section>
+        )
+      })}
     </div>
   )
 }

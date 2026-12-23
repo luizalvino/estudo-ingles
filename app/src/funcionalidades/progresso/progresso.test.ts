@@ -221,6 +221,72 @@ test("a graded answer replaces a previous reveal record", () => {
   assert.equal(exercise?.open, undefined)
 })
 
+test("marks and unmarks section reading checkpoints", () => {
+  const storage = fakeStorage()
+  const first = createProgressStore(storage)
+  first.recordExercise("greetings-farewells", "quiz:one", {
+    result: "correct",
+    selected: 2,
+  })
+  first.setSectionRead("greetings-farewells", "saudacoes", true)
+  first.setSectionRead("greetings-farewells", "how-are-you", true)
+
+  const stored = createProgressStore(storage).getLesson("greetings-farewells")
+  assert.equal(stored?.visited, true)
+  assert.equal(stored?.completed, false)
+  assert.equal(stored?.exercises?.["quiz:one"]?.result, "correct")
+  assert.ok((stored?.readSections?.saudacoes ?? 0) > 0)
+  assert.ok((stored?.readSections?.["how-are-you"] ?? 0) > 0)
+
+  first.setSectionRead("greetings-farewells", "saudacoes", false)
+  const after = first.getLesson("greetings-farewells")
+  assert.equal(after?.readSections?.saudacoes, undefined)
+  assert.ok(after?.readSections?.["how-are-you"])
+  assert.equal(after?.visited, true)
+
+  first.setSectionRead("greetings-farewells", "how-are-you", false)
+  assert.equal(first.getLesson("greetings-farewells")?.readSections, undefined)
+})
+
+test("drops invalid reading checkpoints but keeps valid ones", () => {
+  const storage = fakeStorage()
+  storage.setItem(
+    PROGRESS_STORAGE_KEY,
+    JSON.stringify({
+      version: 1,
+      lastLessonId: null,
+      lessons: {
+        reading: {
+          visited: true,
+          completed: false,
+          readSections: {
+            ok: 10,
+            zero: 0,
+            negative: -1,
+            text: "10",
+            "": 20,
+            ["x".repeat(121)]: 30,
+          },
+        },
+        readOnly: { readSections: { intro: 5 } },
+      },
+    }),
+  )
+
+  const state = createProgressStore(storage).read()
+  assert.deepEqual(state.lessons.reading.readSections, { ok: 10, zero: 0 })
+  assert.equal(state.lessons.readOnly.visited, false)
+  assert.equal(state.lessons.readOnly.readSections?.intro, 5)
+})
+
+test("ignores invalid reading checkpoint writes", () => {
+  const store = createProgressStore(fakeStorage())
+  const before = store.read()
+  store.setSectionRead("modals", "", true)
+  store.setSectionRead("modals", "x".repeat(121), true)
+  assert.deepEqual(store.read(), before)
+})
+
 test("drops invalid exercise entries but keeps valid ones", () => {
   const storage = fakeStorage()
   storage.setItem(
