@@ -4,9 +4,9 @@ import { test } from "node:test"
 import { lessons } from "./catalogo-aulas.ts"
 import { studyTracks, studyUnits, trackedLessonIds } from "./trilhas.ts"
 
-test("has three tracks and six theory-practice units", () => {
+test("has three tracks and seven theory-practice units", () => {
   assert.equal(studyTracks.length, 3)
-  assert.equal(studyUnits.length, 6)
+  assert.equal(studyUnits.length, 7)
   assert.deepEqual(
     studyTracks.map((track) => track.id),
     ["base", "c1", "conversa"],
@@ -28,8 +28,8 @@ test("every unit is complete and unique", () => {
       lessonIds.add(lessonId)
     }
   }
-  assert.equal(unitIds.size, 6)
-  assert.equal(lessonIds.size, 12)
+  assert.equal(unitIds.size, 7)
+  assert.equal(lessonIds.size, 14)
 })
 
 test("all referenced lessons exist in the registry", () => {
@@ -46,6 +46,9 @@ test("role-play belongs to the conversation track", () => {
   assert.equal(withRoleplay[0].id, "conversa")
   assert.ok(
     withRoleplay[0].units.some((unit) => unit.id === "speaking-functions"),
+  )
+  assert.ok(
+    withRoleplay[0].units.some((unit) => unit.id === "greetings-farewells"),
   )
 })
 

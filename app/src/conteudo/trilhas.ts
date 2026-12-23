@@ -89,6 +89,13 @@ const trilhasBase: TrilhaBase[] = [
     icon: "mic",
     units: [
       {
+        id: "greetings-farewells",
+        description:
+          "Saudações e despedidas naturais: registro, respostas e encerramento.",
+        theoryId: "greetings-farewells",
+        practiceId: "greetings-farewells-pratica",
+      },
+      {
         id: "speaking-functions",
         description:
           "Hedging, discordância educada, ganhar tempo e reformular em tempo real.",

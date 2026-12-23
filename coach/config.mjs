@@ -20,6 +20,8 @@ export const LESSON_TARGETS = {
     "wish/if only (present and past), it's time, would rather/sooner, as if/as though",
   "modals-pratica":
     "ability, permission, advice/criticism, obligation, degrees of certainty",
+  "greetings-farewells-pratica":
+    "greetings and farewells by register and time of day, natural replies to how are you, graceful closings and email openings",
   "speaking-functions-pratica":
     "hedging, polite disagreement, buying time, reformulation, discourse markers",
 }

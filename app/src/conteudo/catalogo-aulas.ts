@@ -10,6 +10,8 @@ import "./aulas/unreal-time.ts"
 import "./aulas/unreal-time-pratica.ts"
 import "./aulas/modals.ts"
 import "./aulas/modals-pratica.ts"
+import "./aulas/greetings-farewells.ts"
+import "./aulas/greetings-farewells-pratica.ts"
 import "./aulas/speaking-functions.ts"
 import "./aulas/speaking-functions-pratica.ts"
 
@@ -26,6 +28,8 @@ const ORDEM_DAS_AULAS = [
   "unreal-time-pratica",
   "modals",
   "modals-pratica",
+  "greetings-farewells",
+  "greetings-farewells-pratica",
   "speaking-functions",
   "speaking-functions-pratica",
 ] as const
