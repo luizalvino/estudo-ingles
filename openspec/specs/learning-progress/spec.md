@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Progresso de estudo local por aula: visita, conclusão explícita e resultado do último drill, guardados apenas no navegador para orientar o próximo passo sem criar contas nem enviar dados ao servidor.
+Progresso de estudo local por aula: visita, conclusão explícita, checkpoints de leitura por seção, resultado do último drill e estado dos exercícios, guardados apenas no navegador para orientar o próximo passo sem criar contas nem enviar dados ao servidor.
 
 ## Requirements
 
@@ -92,20 +92,24 @@ The system SHALL show, for lessons with exercises, how many exercises have a sav
 - **WHEN** the student returns to a lesson with saved exercise state
 - **THEN** the lesson summary reflects the saved states
 
-### Requirement: Reading checkpoints are remembered per section
-The system SHALL let the student mark and unmark each lesson section as read while studying, SHALL persist those checkpoints per lesson in the browser alongside exercise progress, and SHALL restore them when the lesson is reopened.
+### Requirement: Reading checkpoints are shown at the end of each section and remembered per lesson
+The system SHALL show a reading checkpoint at the end of every lesson section, after its content and exercises, SHALL let the student toggle the section between read and not read, SHALL display how many sections are marked as read in the lesson, SHALL persist those checkpoints per lesson in the browser alongside exercise progress without changing lesson completion, and SHALL restore them when the lesson is reopened.
 
-#### Scenario: Student marks a section as read
-- **WHEN** the student activates a section's reading checkpoint
-- **THEN** the section is stored as read for that lesson and the lesson reading summary updates
+#### Scenario: Student finishes a section and marks it as read
+- **WHEN** the student activates the reading checkpoint shown at the end of a section
+- **THEN** the section is stored as read for that lesson, the checkpoint shows the read state, and the lesson reading summary updates
 
 #### Scenario: Student unmarks a section as read
 - **WHEN** the student activates the same section's checkpoint again
-- **THEN** the section is removed from the saved checkpoints and the reading summary updates
+- **THEN** the section is removed from the saved checkpoints, the checkpoint returns to not read, and the reading summary updates
 
 #### Scenario: Student reopens the lesson or reloads the page
 - **WHEN** the student returns to a lesson with saved reading checkpoints
 - **THEN** the marked sections show as read and the reading summary reflects them
+
+#### Scenario: Reading checkpoints do not complete the lesson
+- **WHEN** the student marks sections as read without activating the lesson completion control
+- **THEN** the lesson remains in progress and is not counted as completed
 
 #### Scenario: Section list changes
 - **WHEN** a saved reading checkpoint no longer matches a current section id
