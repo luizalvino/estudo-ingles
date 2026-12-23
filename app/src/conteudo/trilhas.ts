@@ -91,7 +91,7 @@ const trilhasBase: TrilhaBase[] = [
       {
         id: "greetings-farewells",
         description:
-          "Saudações e despedidas naturais: registro, respostas e encerramento.",
+          "Registro, small talk e despedida idiomática em conversa e mensagem.",
         theoryId: "greetings-farewells",
         practiceId: "greetings-farewells-pratica",
       },
