@@ -426,18 +426,7 @@ export function ConteudoAula({
         const sectionRead = readSections[section.id] !== undefined
         return (
           <section key={section.id} className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
-              <h2 className="text-xl font-semibold">{section.title}</h2>
-              <Button
-                type="button"
-                size="sm"
-                variant={sectionRead ? "secondary" : "outline"}
-                aria-pressed={sectionRead}
-                onClick={() => toggleSectionRead(section.id, !sectionRead)}
-              >
-                {sectionRead ? "Lida ✓" : "Marcar como lida"}
-              </Button>
-            </div>
+            <h2 className="border-b pb-2 text-xl font-semibold">{section.title}</h2>
             {section.body.map((paragraph, index) => (
               <p key={index} className="text-base font-medium leading-relaxed">
                 {paragraph}
@@ -477,6 +466,17 @@ export function ConteudoAula({
                 })}
               </div>
             )}
+            <div className="flex justify-end border-t pt-3">
+              <Button
+                type="button"
+                size="sm"
+                variant={sectionRead ? "secondary" : "outline"}
+                aria-pressed={sectionRead}
+                onClick={() => toggleSectionRead(section.id, !sectionRead)}
+              >
+                {sectionRead ? "Lida ✓" : "Marcar como lida"}
+              </Button>
+            </div>
           </section>
         )
       })}
